@@ -106,8 +106,8 @@
     }
   },
   "LANDING": {
-    "HERO_TITLE": "Vaš online market",
-    "HERO_DESCRIPTION": "Pregledajte ponudu, dodajte proizvode u korpu i naručite u nekoliko koraka. Cijene možete vidjeti i u drugim valutama.",
+    "HERO_TITLE": "Suveniri iz Starog grada u Mostaru",
+    "HERO_DESCRIPTION": "Bakrorezi, bakreni setovi i ručni rad iz Kujundžiluka. Napravite i svoj suvenir: vaš tekst ili slika na bakrorezu, majici ili šolji.",
     "BROWSE_PRODUCTS": "Pregledaj proizvode",
     "STATS_PRODUCTS": "{{count}} proizvoda",
     "STATS_CATEGORIES": "{{count}} kategorija",

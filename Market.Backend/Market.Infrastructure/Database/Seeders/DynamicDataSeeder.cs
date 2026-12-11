@@ -41,35 +41,54 @@ public static class DynamicDataSeeder
     {
         if (!await context.ProductCategories.AnyAsync())
         {
+            // Kategorije suvenirnice Handicrafts (Stari grad, Mostar)
             context.ProductCategories.AddRange(
                 new ProductCategoryEntity
                 {
-                    Name = "Računari",
+                    Name = "Bakrorezi i bakrene slike",
                     IsEnabled = true,
                     CreatedAtUtc = DateTime.UtcNow
                 },
                 new ProductCategoryEntity
                 {
-                    Name = "Mobilni uređaji",
+                    Name = "Bakreni setovi",
                     IsEnabled = true,
                     CreatedAtUtc = DateTime.UtcNow
                 },
                 new ProductCategoryEntity
                 {
-                    Name = "Periferija",
+                    Name = "Ručni rad",
                     IsEnabled = true,
                     CreatedAtUtc = DateTime.UtcNow
                 },
                 new ProductCategoryEntity
                 {
-                    Name = "Komponente",
+                    Name = "Lampe",
                     IsEnabled = true,
                     CreatedAtUtc = DateTime.UtcNow
                 },
                 new ProductCategoryEntity
                 {
-                    Name = "Audio oprema",
-                    IsEnabled = false,
+                    Name = "Magneti",
+                    IsEnabled = true,
+                    CreatedAtUtc = DateTime.UtcNow
+                },
+                new ProductCategoryEntity
+                {
+                    Name = "Narukvice",
+                    IsEnabled = true,
+                    CreatedAtUtc = DateTime.UtcNow
+                },
+                new ProductCategoryEntity
+                {
+                    Name = "Standardni suveniri",
+                    IsEnabled = true,
+                    CreatedAtUtc = DateTime.UtcNow
+                },
+                new ProductCategoryEntity
+                {
+                    Name = "Personalizacija",
+                    IsEnabled = true,
                     CreatedAtUtc = DateTime.UtcNow
                 }
             );
@@ -233,215 +252,51 @@ public static class DynamicDataSeeder
         if (await context.Products.AnyAsync())
             return;
 
-        // Učitaj kategorije
         var categories = await context.ProductCategories
             .Where(c => c.IsEnabled)
-            .ToListAsync();
+            .ToDictionaryAsync(c => c.Name, c => c.Id);
 
-        if (!categories.Any())
+        if (categories.Count == 0)
         {
             Console.WriteLine("⚠️  No categories found. Skipping product seed.");
             return;
         }
 
-        var racunariCat = categories.FirstOrDefault(c => c.Name.Contains("Računari"));
-        var mobilniCat = categories.FirstOrDefault(c => c.Name.Contains("Mobilni"));
-        var periferijaCat = categories.FirstOrDefault(c => c.Name.Contains("Periferija"));
-        var komponenteCat = categories.FirstOrDefault(c => c.Name.Contains("Komponente"));
-
-        var products = new List<ProductEntity>();
-
-        // Računari
-        if (racunariCat != null)
+        // Pravi proizvod u kategoriji s datim nazivom; daysAgo određuje redoslijed "najnovijih" na početnoj.
+        ProductEntity Product(string name, string description, decimal price, int stock, string category, int daysAgo) => new()
         {
-            products.AddRange(new[]
-            {
-                new ProductEntity
-                {
-                    Name = "Lenovo ThinkPad X1 Carbon Gen 11",
-                    Description = "14\" FHD+ IPS, Intel i7-1365U, 16GB RAM, 512GB SSD, Windows 11 Pro",
-                    Price = 2899.00m,
-                    StockQuantity = 15,
-                    CategoryId = racunariCat.Id,
-                    IsEnabled = true,
-                    CreatedAtUtc = DateTime.UtcNow.AddDays(-20)
-                },
-                new ProductEntity
-                {
-                    Name = "Dell XPS 15 9530",
-                    Description = "15.6\" 4K OLED Touch, Intel i9-13900H, 32GB RAM, 1TB SSD, RTX 4070",
-                    Price = 3499.00m,
-                    StockQuantity = 8,
-                    CategoryId = racunariCat.Id,
-                    IsEnabled = true,
-                    CreatedAtUtc = DateTime.UtcNow.AddDays(-18)
-                },
-                new ProductEntity
-                {
-                    Name = "HP Pavilion Gaming Desktop",
-                    Description = "AMD Ryzen 7 5700G, 16GB RAM, 512GB SSD, RTX 3060 Ti, Windows 11",
-                    Price = 1899.00m,
-                    StockQuantity = 12,
-                    CategoryId = racunariCat.Id,
-                    IsEnabled = true,
-                    CreatedAtUtc = DateTime.UtcNow.AddDays(-15)
-                },
-                new ProductEntity
-                {
-                    Name = "ASUS ROG Zephyrus G14",
-                    Description = "14\" QHD 165Hz, AMD Ryzen 9 7940HS, 32GB RAM, 1TB SSD, RTX 4060",
-                    Price = 2699.00m,
-                    StockQuantity = 6,
-                    CategoryId = racunariCat.Id,
-                    IsEnabled = true,
-                    CreatedAtUtc = DateTime.UtcNow.AddDays(-12)
-                }
-            });
-        }
+            Name = name,
+            Description = description,
+            Price = price,
+            StockQuantity = stock,
+            CategoryId = categories[category],
+            IsEnabled = true,
+            CreatedAtUtc = DateTime.UtcNow.AddDays(-daysAgo)
+        };
 
-        // Mobilni uređaji
-        if (mobilniCat != null)
+        // Cijene su u KM (bazna valuta)
+        var products = new List<ProductEntity>
         {
-            products.AddRange(new[]
-            {
-                new ProductEntity
-                {
-                    Name = "Samsung Galaxy S24 Ultra",
-                    Description = "6.8\" AMOLED 2X, 12GB RAM, 512GB, Snapdragon 8 Gen 3, S Pen",
-                    Price = 1699.00m,
-                    StockQuantity = 25,
-                    CategoryId = mobilniCat.Id,
-                    IsEnabled = true,
-                    CreatedAtUtc = DateTime.UtcNow.AddDays(-10)
-                },
-                new ProductEntity
-                {
-                    Name = "Apple iPhone 15 Pro Max",
-                    Description = "6.7\" Super Retina XDR, A17 Pro, 256GB, Titanium Design",
-                    Price = 1899.00m,
-                    StockQuantity = 18,
-                    CategoryId = mobilniCat.Id,
-                    IsEnabled = true,
-                    CreatedAtUtc = DateTime.UtcNow.AddDays(-9)
-                },
-                new ProductEntity
-                {
-                    Name = "Google Pixel 8 Pro",
-                    Description = "6.7\" LTPO OLED, Google Tensor G3, 12GB RAM, 256GB",
-                    Price = 1299.00m,
-                    StockQuantity = 20,
-                    CategoryId = mobilniCat.Id,
-                    IsEnabled = true,
-                    CreatedAtUtc = DateTime.UtcNow.AddDays(-8)
-                },
-                new ProductEntity
-                {
-                    Name = "Xiaomi 14 Pro",
-                    Description = "6.73\" AMOLED, Snapdragon 8 Gen 3, 12GB RAM, 512GB, Leica Camera",
-                    Price = 1099.00m,
-                    StockQuantity = 30,
-                    CategoryId = mobilniCat.Id,
-                    IsEnabled = true,
-                    CreatedAtUtc = DateTime.UtcNow.AddDays(-7)
-                }
-            });
-        }
-
-        // Periferija
-        if (periferijaCat != null)
-        {
-            products.AddRange(new[]
-            {
-                new ProductEntity
-                {
-                    Name = "Logitech MX Master 3S",
-                    Description = "Wireless Performance Mouse, 8K DPI, USB-C, Bluetooth",
-                    Price = 149.00m,
-                    StockQuantity = 50,
-                    CategoryId = periferijaCat.Id,
-                    IsEnabled = true,
-                    CreatedAtUtc = DateTime.UtcNow.AddDays(-6)
-                },
-                new ProductEntity
-                {
-                    Name = "Keychron K8 Pro Mechanical Keyboard",
-                    Description = "Wireless TKL, Hot-swappable, RGB Backlight, Gateron Switch",
-                    Price = 189.00m,
-                    StockQuantity = 35,
-                    CategoryId = periferijaCat.Id,
-                    IsEnabled = true,
-                    CreatedAtUtc = DateTime.UtcNow.AddDays(-5)
-                },
-                new ProductEntity
-                {
-                    Name = "Dell UltraSharp U2723DE",
-                    Description = "27\" QHD IPS Monitor, USB-C Hub, 90W Power Delivery",
-                    Price = 749.00m,
-                    StockQuantity = 22,
-                    CategoryId = periferijaCat.Id,
-                    IsEnabled = true,
-                    CreatedAtUtc = DateTime.UtcNow.AddDays(-4)
-                },
-                new ProductEntity
-                {
-                    Name = "Blue Yeti USB Microphone",
-                    Description = "Professional USB Condenser Microphone, Multiple Patterns",
-                    Price = 169.00m,
-                    StockQuantity = 40,
-                    CategoryId = periferijaCat.Id,
-                    IsEnabled = true,
-                    CreatedAtUtc = DateTime.UtcNow.AddDays(-3)
-                }
-            });
-        }
-
-        // Komponente
-        if (komponenteCat != null)
-        {
-            products.AddRange(new[]
-            {
-                new ProductEntity
-                {
-                    Name = "AMD Ryzen 9 7950X",
-                    Description = "16-Core, 32-Thread Desktop Processor, 5.7 GHz Max Boost",
-                    Price = 899.00m,
-                    StockQuantity = 15,
-                    CategoryId = komponenteCat.Id,
-                    IsEnabled = true,
-                    CreatedAtUtc = DateTime.UtcNow.AddDays(-2)
-                },
-                new ProductEntity
-                {
-                    Name = "NVIDIA GeForce RTX 4080",
-                    Description = "16GB GDDR6X, Ray Tracing, DLSS 3, Ada Lovelace Architecture",
-                    Price = 1899.00m,
-                    StockQuantity = 10,
-                    CategoryId = komponenteCat.Id,
-                    IsEnabled = true,
-                    CreatedAtUtc = DateTime.UtcNow.AddDays(-1)
-                },
-                new ProductEntity
-                {
-                    Name = "Corsair Vengeance DDR5 32GB",
-                    Description = "2x16GB DDR5-6000 CL30, Intel XMP 3.0, AMD EXPO",
-                    Price = 249.00m,
-                    StockQuantity = 45,
-                    CategoryId = komponenteCat.Id,
-                    IsEnabled = true,
-                    CreatedAtUtc = DateTime.UtcNow
-                },
-                new ProductEntity
-                {
-                    Name = "Samsung 990 PRO NVMe SSD 2TB",
-                    Description = "PCIe 4.0, 7450/6900 MB/s Read/Write, V-NAND Technology",
-                    Price = 299.00m,
-                    StockQuantity = 38,
-                    CategoryId = komponenteCat.Id,
-                    IsEnabled = true,
-                    CreatedAtUtc = DateTime.UtcNow
-                }
-            });
-        }
+            Product("Bakrorez Stari most", "Bakrena povelja s motivom Starog mosta, ručni rad iz Kujundžiluka.", 40.00m, 25, "Bakrorezi i bakrene slike", 19),
+            Product("Bakrena slika Kujundžiluk 20 x 30 cm", "Bakrena slika s motivom čaršije, ručno kucana.", 35.00m, 12, "Bakrorezi i bakrene slike", 18),
+            Product("Bakrena slika Stari most 40 x 60 cm", "Velika bakrena slika Starog mosta u drvenom ramu.", 120.00m, 4, "Bakrorezi i bakrene slike", 17),
+            Product("Bakreni set za kafu", "Džezva, dva fildžana sa zarfovima, šećerluk i tacna.", 120.00m, 8, "Bakreni setovi", 16),
+            Product("Bakrena džezva", "Ručno rađena bakrena džezva za dvije kafe.", 35.00m, 15, "Bakreni setovi", 15),
+            Product("Keramička vaza Mostar", "Ručno oslikana keramička vaza s motivima Mostara.", 45.00m, 6, "Ručni rad", 14),
+            Product("Drvena kutija Stari most", "Drvena kutija s graviranim motivom Starog mosta.", 30.00m, 10, "Ručni rad", 13),
+            Product("Stakleni privjesak", "Privjesak od obojenog stakla, ručni rad.", 8.00m, 40, "Ručni rad", 12),
+            Product("Bakrena orijentalna lampa", "Bakrena lampa s orijentalnim šarama, visina 30 cm.", 60.00m, 5, "Lampe", 11),
+            Product("Mozaik lampa", "Stona lampa od staklenog mozaika.", 90.00m, 4, "Lampe", 10),
+            Product("Magnet Stari most", "Magnet za frižider s motivom Starog mosta.", 6.00m, 120, "Magneti", 9),
+            Product("Keramički magnet Mostar", "Ručno oslikan keramički magnet.", 7.00m, 80, "Magneti", 8),
+            Product("Kožna narukvica s bakrenim detaljem", "Kožna narukvica s ugraviranim bakrenim motivom.", 15.00m, 30, "Narukvice", 7),
+            Product("Šolja Stari most", "Keramička šolja s motivom Starog mosta, 330 ml.", 12.00m, 35, "Standardni suveniri", 6),
+            Product("Majica Mostar", "Pamučna majica s natpisom Mostar.", 25.00m, 40, "Standardni suveniri", 5),
+            Product("Privjesak za ključeve Stari most", "Metalni privjesak s motivom Starog mosta.", 5.00m, 100, "Standardni suveniri", 4),
+            Product("Personalizovani bakrorez", "Bakrena povelja s vašim tekstom, slikom ili izabranim motivom.", 60.00m, 20, "Personalizacija", 3),
+            Product("Majica s vlastitim printom", "Pamučna majica sa štampom vaše slike ili teksta.", 20.00m, 50, "Personalizacija", 2),
+            Product("Šolja s vlastitim printom", "Keramička šolja sa štampom vaše slike ili teksta.", 12.00m, 50, "Personalizacija", 1)
+        };
 
         context.Products.AddRange(products);
         await context.SaveChangesAsync();
@@ -484,9 +339,9 @@ public static class DynamicDataSeeder
 
         var order1Items = new List<OrderItemEntity>
         {
-            CreateOrderItem(order1Products[0], 1, 0m), // Laptop
-            CreateOrderItem(order1Products[1], 1, 10m), // Desktop sa 10% popustom
-            CreateOrderItem(order1Products[2], 2, 0m)  // 2x monitor
+            CreateOrderItem(order1Products[0], 1, 0m), // proizvod 1
+            CreateOrderItem(order1Products[1], 1, 10m), // proizvod 2 sa 10% popustom
+            CreateOrderItem(order1Products[2], 2, 0m)  // 2 komada
         };
 
         var order1 = new OrderEntity
@@ -507,12 +362,12 @@ public static class DynamicDataSeeder
         // Order 2 - Paid (customer2, 10 dana prije)
         var customer2 = customers.Single(c => c.Email == CustomerEmails[1]);
         var order2Date = DateTime.UtcNow.AddDays(-10);
-        var order2Products = products.Skip(4).Take(2).ToList(); // Phone + accessories
+        var order2Products = products.Skip(4).Take(2).ToList();
 
         var order2Items = new List<OrderItemEntity>
         {
-            CreateOrderItem(order2Products[0], 1, 5m), // Phone sa 5% popustom
-            CreateOrderItem(order2Products[1], 1, 0m)  // Accessories
+            CreateOrderItem(order2Products[0], 1, 5m), // sa 5% popustom
+            CreateOrderItem(order2Products[1], 1, 0m)
         };
 
         var order2 = new OrderEntity
@@ -533,14 +388,14 @@ public static class DynamicDataSeeder
         // Order 3 - Confirmed (customer3, 5 dana prije)
         var customer3 = customers.Single(c => c.Email == CustomerEmails[2]);
         var order3Date = DateTime.UtcNow.AddDays(-5);
-        var order3Products = products.Skip(8).Take(4).ToList(); // PC components
+        var order3Products = products.Skip(8).Take(4).ToList();
 
         var order3Items = new List<OrderItemEntity>
         {
-            CreateOrderItem(order3Products[0], 1, 0m), // CPU
-            CreateOrderItem(order3Products[1], 1, 0m), // GPU
-            CreateOrderItem(order3Products[2], 2, 15m), // 2x RAM sa 15% popustom
-            CreateOrderItem(order3Products[3], 1, 0m)  // SSD
+            CreateOrderItem(order3Products[0], 1, 0m),
+            CreateOrderItem(order3Products[1], 1, 0m),
+            CreateOrderItem(order3Products[2], 2, 15m), // 2 komada sa 15% popustom
+            CreateOrderItem(order3Products[3], 1, 0m)
         };
 
         var order3 = new OrderEntity
@@ -565,7 +420,7 @@ public static class DynamicDataSeeder
         var order4Items = new List<OrderItemEntity>
         {
             CreateOrderItem(order4Products[0], 1, 0m),
-            CreateOrderItem(order4Products[1], 3, 20m) // 3x keyboards sa 20% popustom
+            CreateOrderItem(order4Products[1], 3, 20m) // 3 komada sa 20% popustom
         };
 
         var order4 = new OrderEntity
@@ -650,48 +505,39 @@ public static class DynamicDataSeeder
         {
             new PromotionEntity
             {
-                Title = "Zimska rasprodaja - Do 50% popusta!",
-                ImageUrl = "https://images.unsplash.com/photo-1491002052546-bf38f186af56?w=800&h=300&fit=crop",
-                TargetUrl = "/products?category=zimska-oprema",
+                Title = "Napravi svoj suvenir – tvoj tekst na bakrorezu",
+                ImageUrl = "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=800&h=300&fit=crop",
+                TargetUrl = "/search",
                 SortOrder = 1,
                 IsActive = true,
                 CreatedAtUtc = DateTime.UtcNow.AddDays(-30)
             },
             new PromotionEntity
             {
-                Title = "Novi proizvodi - Pogledajte kolekciju",
-                ImageUrl = "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=800&h=300&fit=crop",
-                TargetUrl = "/products?sort=newest",
+                Title = "Tvoja fotografija na šolji ili majici",
+                ImageUrl = "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&h=300&fit=crop",
+                TargetUrl = "/search",
                 SortOrder = 2,
                 IsActive = true,
                 CreatedAtUtc = DateTime.UtcNow.AddDays(-25)
             },
             new PromotionEntity
             {
-                Title = "Besplatna dostava za narudžbe preko 50 BAM",
+                Title = "Besplatna dostava za narudžbe preko 100 KM",
                 ImageUrl = "https://images.unsplash.com/photo-1566576721346-d4a3b4eaeb55?w=800&h=300&fit=crop",
-                TargetUrl = null,
+                TargetUrl = "/search",
                 SortOrder = 3,
                 IsActive = true,
                 CreatedAtUtc = DateTime.UtcNow.AddDays(-20)
             },
             new PromotionEntity
             {
-                Title = "Akcija - Brendirana oprema -30%",
-                ImageUrl = "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&h=300&fit=crop",
-                TargetUrl = "/products?brand=premium",
+                Title = "Ručni rad iz Kujundžiluka – bakar i bakrorez",
+                ImageUrl = "https://images.unsplash.com/photo-1556742393-d75f468bfcb0?w=800&h=300&fit=crop",
+                TargetUrl = "/search",
                 SortOrder = 4,
                 IsActive = true,
                 CreatedAtUtc = DateTime.UtcNow.AddDays(-15)
-            },
-            new PromotionEntity
-            {
-                Title = "Loyalty program - Sakupljajte bodove",
-                ImageUrl = "https://images.unsplash.com/photo-1556742393-d75f468bfcb0?w=800&h=300&fit=crop",
-                TargetUrl = "/loyalty",
-                SortOrder = 5,
-                IsActive = true,
-                CreatedAtUtc = DateTime.UtcNow.AddDays(-10)
             }
         };
 
@@ -788,4 +634,4 @@ public static class DynamicDataSeeder
             CreatedAtUtc = DateTime.UtcNow
         };
     }
-}
+}
