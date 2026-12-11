@@ -106,8 +106,8 @@
     }
   },
   "LANDING": {
-    "HERO_TITLE": "Your online market",
-    "HERO_DESCRIPTION": "Browse our products, add them to your cart and order in a few steps. Prices can also be shown in other currencies.",
+    "HERO_TITLE": "Souvenirs from the Old Town of Mostar",
+    "HERO_DESCRIPTION": "Copper engravings, copper sets and handicrafts from Kujundžiluk. Create your own souvenir: your text or photo on a copper plaque, T-shirt or mug.",
     "BROWSE_PRODUCTS": "Browse products",
     "STATS_PRODUCTS": "{{count}} products",
     "STATS_CATEGORIES": "{{count}} categories",
