@@ -34,7 +34,59 @@ public static class DynamicDataSeeder
         await SeedProductsAsync(context);
         await SeedOrdersAsync(context);
         await SeedPromotionsAsync(context);
+        await SeedPersonalizationTypesAsync(context);
         await SeedExchangeRatesAsync(context);
+    }
+
+    /// <summary>
+    /// Vrste personalizacije koje radnja nudi (cijene u KM, rok izrade u danima).
+    /// </summary>
+    private static async Task SeedPersonalizationTypesAsync(DatabaseContext context)
+    {
+        if (await context.PersonalizationTypes.AnyAsync())
+            return;
+
+        context.PersonalizationTypes.AddRange(
+            new PersonalizationTypeEntity
+            {
+                Name = "Bakrorez",
+                Description = "Bakrena povelja s vašim tekstom, slikom ili gotovim motivom.",
+                PriceKm = 60.00m,
+                ProductionDays = 5,
+                AllowsText = true,
+                AllowsImage = true,
+                MaxTextLength = 40,
+                MinImageWidthPx = 1000,
+                IsEnabled = true
+            },
+            new PersonalizationTypeEntity
+            {
+                Name = "Štampa na majicu",
+                Description = "Pamučna majica sa štampom vaše slike ili teksta.",
+                PriceKm = 20.00m,
+                ProductionDays = 3,
+                AllowsText = true,
+                AllowsImage = true,
+                MaxTextLength = 60,
+                MinImageWidthPx = 1000,
+                IsEnabled = true
+            },
+            new PersonalizationTypeEntity
+            {
+                Name = "Štampa na šolju",
+                Description = "Keramička šolja sa štampom vaše slike ili teksta.",
+                PriceKm = 12.00m,
+                ProductionDays = 2,
+                AllowsText = true,
+                AllowsImage = true,
+                MaxTextLength = 30,
+                MinImageWidthPx = 800,
+                IsEnabled = true
+            }
+        );
+
+        await context.SaveChangesAsync();
+        Console.WriteLine("✅ Dynamic seed: personalization types added.");
     }
 
     private static async Task SeedProductCategoriesAsync(DatabaseContext context)
