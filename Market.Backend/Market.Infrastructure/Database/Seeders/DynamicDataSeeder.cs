@@ -686,4 +686,4 @@ public static class DynamicDataSeeder
             CreatedAtUtc = DateTime.UtcNow
         };
     }
-}
+}
