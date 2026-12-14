@@ -1,0 +1,124 @@
+<div class="container">
+  <!-- Header -->
+  <div class="header-card">
+    <div class="title-section">
+      <div class="title-icon"><mat-icon>brush</mat-icon></div>
+      <h1>{{ 'PERSONALIZATION_TYPES.TITLE' | translate }}</h1>
+    </div>
+
+    <div class="actions">
+      <mat-form-field appearance="outline" subscriptSizing="dynamic" class="search-field">
+        <mat-label>{{ 'PERSONALIZATION_TYPES.SEARCH' | translate }}</mat-label>
+        <input matInput type="search" [formControl]="searchControl" autocomplete="off" />
+        <mat-icon matSuffix>search</mat-icon>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" subscriptSizing="dynamic" class="filter-field">
+        <mat-label>{{ 'COMMON.STATUS' | translate }}</mat-label>
+        <mat-select [formControl]="enabledControl">
+          <mat-option [value]="null">{{ 'COMMON.ALL' | translate }}</mat-option>
+          <mat-option [value]="true">{{ 'PERSONALIZATION_TYPES.ENABLED' | translate }}</mat-option>
+          <mat-option [value]="false">{{ 'PERSONALIZATION_TYPES.DISABLED' | translate }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <button mat-raised-button color="primary" type="button" (click)="onCreate()">
+        <mat-icon>add</mat-icon>
+        {{ 'PERSONALIZATION_TYPES.NEW' | translate }}
+      </button>
+    </div>
+  </div>
+
+  @if (isLoading && items.length === 0) {
+    <app-fit-table-skeleton [rows]="3" [columns]="5" [showActions]="true" />
+  } @else if (errorMessage) {
+    <div class="state">
+      <mat-icon class="error-icon">error_outline</mat-icon>
+      <p>{{ errorMessage }}</p>
+      <button mat-stroked-button color="primary" type="button" (click)="loadPagedData()">
+        <mat-icon>refresh</mat-icon>
+        {{ 'COMMON.RETRY' | translate }}
+      </button>
+    </div>
+  } @else {
+    <div class="table-card">
+      <!-- matSort: klik na naslov kolone šalje (matSortChange); sortiranje radi backend -->
+      <table
+        mat-table
+        [dataSource]="items"
+        [class.loading]="isLoading"
+        matSort
+        [matSortActive]="request.sortBy"
+        [matSortDirection]="request.sortDirection"
+        matSortDisableClear
+        (matSortChange)="onSortChange($event)"
+      >
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'PERSONALIZATION_TYPES.TABLE.NAME' | translate }}</th>
+          <td mat-cell *matCellDef="let type"><span class="name">{{ type.name }}</span></td>
+        </ng-container>
+
+        <ng-container matColumnDef="priceKm">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'PERSONALIZATION_TYPES.TABLE.PRICE' | translate }}</th>
+          <td mat-cell *matCellDef="let type">{{ type.priceKm | number: '1.2-2' }} KM</td>
+        </ng-container>
+
+        <ng-container matColumnDef="productionDays">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'PERSONALIZATION_TYPES.TABLE.PRODUCTION_DAYS' | translate }}</th>
+          <td mat-cell *matCellDef="let type">
+            {{ 'PERSONALIZATION_TYPES.DAYS' | translate: { count: type.productionDays } }}
+          </td>
+        </ng-container>
+
+        <!-- šta kupac smije dodati: tekst i/ili sliku -->
+        <ng-container matColumnDef="content">
+          <th mat-header-cell *matHeaderCellDef>{{ 'PERSONALIZATION_TYPES.TABLE.CONTENT' | translate }}</th>
+          <td mat-cell *matCellDef="let type">
+            @if (type.allowsText) {
+              <span class="chip"><mat-icon>text_fields</mat-icon>{{ 'PERSONALIZATION_TYPES.TEXT' | translate }}</span>
+            }
+            @if (type.allowsImage) {
+              <span class="chip"><mat-icon>image</mat-icon>{{ 'PERSONALIZATION_TYPES.IMAGE' | translate }}</span>
+            }
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="isEnabled">
+          <th mat-header-cell *matHeaderCellDef>{{ 'COMMON.STATUS' | translate }}</th>
+          <td mat-cell *matCellDef="let type">
+            <mat-icon
+              [class.icon-active]="type.isEnabled"
+              [class.icon-inactive]="!type.isEnabled"
+              [matTooltip]="(type.isEnabled ? 'PERSONALIZATION_TYPES.ENABLED' : 'PERSONALIZATION_TYPES.DISABLED') | translate"
+            >
+              {{ type.isEnabled ? 'check_circle' : 'cancel' }}
+            </mat-icon>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef>{{ 'COMMON.ACTIONS' | translate }}</th>
+          <td mat-cell *matCellDef="let type">
+            <button mat-icon-button color="primary" type="button" (click)="onEdit(type)" [matTooltip]="'COMMON.EDIT' | translate">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button mat-icon-button color="warn" type="button" (click)="onDelete(type)" [matTooltip]="'COMMON.DELETE' | translate">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+        <tr class="mat-row" *matNoDataRow>
+          <td class="mat-cell no-data" [attr.colspan]="displayedColumns.length">
+            {{ 'PERSONALIZATION_TYPES.NO_DATA' | translate }}
+          </td>
+        </tr>
+      </table>
+
+      <app-fit-paginator-bar [vm]="this" />
+    </div>
+  }
+</div>

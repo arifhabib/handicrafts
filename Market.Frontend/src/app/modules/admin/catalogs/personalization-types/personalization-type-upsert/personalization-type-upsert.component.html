@@ -1,0 +1,95 @@
+<h2 mat-dialog-title>
+  {{ (isEditMode ? 'PERSONALIZATION_TYPES.FORM.EDIT_TITLE' : 'PERSONALIZATION_TYPES.FORM.CREATE_TITLE') | translate }}
+</h2>
+
+<mat-dialog-content>
+  @if (form) {
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" id="personalization-type-form">
+      @if (errorMessage) {
+        <div class="error-banner">
+          <mat-icon>error</mat-icon>
+          <span>{{ errorMessage }}</span>
+        </div>
+      }
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>{{ 'PERSONALIZATION_TYPES.FORM.NAME' | translate }}</mat-label>
+        <input matInput formControlName="name" [maxlength]="formService.nameMaxLength" autocomplete="off" />
+        <mat-error><app-fit-field-error [control]="form.controls.name" /></mat-error>
+        <mat-hint align="end">{{ form.controls.name.value.length }}/{{ formService.nameMaxLength }}</mat-hint>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>{{ 'PERSONALIZATION_TYPES.FORM.DESCRIPTION' | translate }}</mat-label>
+        <textarea matInput formControlName="description" rows="2" [maxlength]="formService.descriptionMaxLength"></textarea>
+        <mat-error><app-fit-field-error [control]="form.controls.description" /></mat-error>
+        <mat-hint align="end">{{ form.controls.description.value.length }}/{{ formService.descriptionMaxLength }}</mat-hint>
+      </mat-form-field>
+
+      <div class="row">
+        <mat-form-field appearance="outline">
+          <mat-label>{{ 'PERSONALIZATION_TYPES.FORM.PRICE' | translate }}</mat-label>
+          <input matInput type="number" formControlName="priceKm" step="0.01" min="0" />
+          <span matTextSuffix>KM</span>
+          <mat-error><app-fit-field-error [control]="form.controls.priceKm" /></mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>{{ 'PERSONALIZATION_TYPES.FORM.PRODUCTION_DAYS' | translate }}</mat-label>
+          <input matInput type="number" formControlName="productionDays" step="1" min="1" />
+          <mat-error><app-fit-field-error [control]="form.controls.productionDays" /></mat-error>
+        </mat-form-field>
+      </div>
+
+      <!-- Tekst: checkbox + maksimalna dužina (polje se isključi kad tekst nije dozvoljen) -->
+      <div class="row option-row">
+        <mat-checkbox formControlName="allowsText">{{ 'PERSONALIZATION_TYPES.FORM.ALLOWS_TEXT' | translate }}</mat-checkbox>
+        <mat-form-field appearance="outline">
+          <mat-label>{{ 'PERSONALIZATION_TYPES.FORM.MAX_TEXT_LENGTH' | translate }}</mat-label>
+          <input matInput type="number" formControlName="maxTextLength" step="1" />
+          <mat-error><app-fit-field-error [control]="form.controls.maxTextLength" /></mat-error>
+        </mat-form-field>
+      </div>
+
+      <!-- Slika: checkbox + minimalna širina u pikselima (da štampa ne bude mutna) -->
+      <div class="row option-row">
+        <mat-checkbox formControlName="allowsImage">{{ 'PERSONALIZATION_TYPES.FORM.ALLOWS_IMAGE' | translate }}</mat-checkbox>
+        <mat-form-field appearance="outline">
+          <mat-label>{{ 'PERSONALIZATION_TYPES.FORM.MIN_IMAGE_WIDTH' | translate }}</mat-label>
+          <input matInput type="number" formControlName="minImageWidthPx" step="1" />
+          <span matTextSuffix>px</span>
+          <mat-error><app-fit-field-error [control]="form.controls.minImageWidthPx" /></mat-error>
+        </mat-form-field>
+      </div>
+
+      @if (form.hasError('textOrImageRequired')) {
+        <p class="form-error">{{ 'PERSONALIZATION_TYPES.FORM.TEXT_OR_IMAGE' | translate }}</p>
+      }
+
+      <mat-checkbox formControlName="isEnabled">{{ 'PERSONALIZATION_TYPES.FORM.IS_ENABLED' | translate }}</mat-checkbox>
+    </form>
+  }
+
+  @if (isLoading && !form) {
+    <div class="state">
+      <mat-spinner diameter="40"></mat-spinner>
+      <p>{{ 'COMMON.LOADING' | translate }}</p>
+    </div>
+  }
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button type="button" (click)="onCancel()" [disabled]="isLoading">
+    {{ 'COMMON.CANCEL' | translate }}
+  </button>
+  <button
+    mat-raised-button
+    color="primary"
+    type="submit"
+    form="personalization-type-form"
+    [disabled]="!form || form.invalid || isLoading"
+  >
+    <mat-icon>save</mat-icon>
+    {{ (isEditMode ? 'COMMON.UPDATE' : 'COMMON.SAVE') | translate }}
+  </button>
+</mat-dialog-actions>
