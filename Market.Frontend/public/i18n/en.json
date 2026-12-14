@@ -233,7 +233,8 @@
       "MY_PROFILE": "My profile",
       "LOGOUT": "Logout",
       "PROMOTIONS": "Promotions",
-      "EXCHANGE_RATES": "Exchange rates"
+      "EXCHANGE_RATES": "Exchange rates",
+      "PERSONALIZATION_TYPES": "Personalization types"
     }
   },
   "ADMIN_SETTINGS": {
@@ -289,6 +290,42 @@
       "ERROR_TOGGLE": "Error changing status of category \"{{name}}\".",
       "ERROR_LOAD": "Error loading the category.",
       "ERROR_LOAD_LIST": "Error loading categories."
+    }
+  },
+  "PERSONALIZATION_TYPES": {
+    "TITLE": "Personalization types",
+    "SEARCH": "Search by name",
+    "NEW": "New type",
+    "ENABLED": "Active",
+    "DISABLED": "Inactive",
+    "TEXT": "Text",
+    "IMAGE": "Image",
+    "DAYS": "{{count}} days",
+    "NO_DATA": "No personalization types to show",
+    "CREATED": "Personalization type added.",
+    "UPDATED": "Personalization type saved.",
+    "DELETED": "Personalization type deleted.",
+    "DELETE_MESSAGE": "Are you sure you want to delete the personalization type \"{{name}}\"?",
+    "ERROR_LOAD": "Error loading the personalization type.",
+    "TABLE": {
+      "NAME": "Name",
+      "PRICE": "Price",
+      "PRODUCTION_DAYS": "Production time",
+      "CONTENT": "Customer adds"
+    },
+    "FORM": {
+      "CREATE_TITLE": "New personalization type",
+      "EDIT_TITLE": "Edit personalization type",
+      "NAME": "Name",
+      "DESCRIPTION": "Description",
+      "PRICE": "Price",
+      "PRODUCTION_DAYS": "Production time (days)",
+      "ALLOWS_TEXT": "Customer can add text",
+      "MAX_TEXT_LENGTH": "Maximum characters",
+      "ALLOWS_IMAGE": "Customer can add an image",
+      "MIN_IMAGE_WIDTH": "Minimum image width",
+      "TEXT_OR_IMAGE": "Text, image or both must be allowed.",
+      "IS_ENABLED": "Active (visible to customers)"
     }
   },
   "PRODUCTS": {

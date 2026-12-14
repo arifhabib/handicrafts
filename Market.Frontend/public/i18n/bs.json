@@ -233,7 +233,8 @@
       "MY_PROFILE": "Moj profil",
       "LOGOUT": "Odjava",
       "PROMOTIONS": "Promocije",
-      "EXCHANGE_RATES": "Kursna lista"
+      "EXCHANGE_RATES": "Kursna lista",
+      "PERSONALIZATION_TYPES": "Vrste personalizacije"
     }
   },
   "ADMIN_SETTINGS": {
@@ -289,6 +290,42 @@
       "ERROR_TOGGLE": "Greška pri promjeni statusa kategorije \"{{name}}\".",
       "ERROR_LOAD": "Greška pri učitavanju kategorije.",
       "ERROR_LOAD_LIST": "Greška pri učitavanju kategorija."
+    }
+  },
+  "PERSONALIZATION_TYPES": {
+    "TITLE": "Vrste personalizacije",
+    "SEARCH": "Pretraži po nazivu",
+    "NEW": "Nova vrsta",
+    "ENABLED": "Aktivna",
+    "DISABLED": "Neaktivna",
+    "TEXT": "Tekst",
+    "IMAGE": "Slika",
+    "DAYS": "{{count}} dana",
+    "NO_DATA": "Nema vrsta personalizacije za prikaz",
+    "CREATED": "Vrsta personalizacije je dodana.",
+    "UPDATED": "Vrsta personalizacije je sačuvana.",
+    "DELETED": "Vrsta personalizacije je obrisana.",
+    "DELETE_MESSAGE": "Da li ste sigurni da želite obrisati vrstu personalizacije \"{{name}}\"?",
+    "ERROR_LOAD": "Greška pri učitavanju vrste personalizacije.",
+    "TABLE": {
+      "NAME": "Naziv",
+      "PRICE": "Cijena",
+      "PRODUCTION_DAYS": "Rok izrade",
+      "CONTENT": "Kupac dodaje"
+    },
+    "FORM": {
+      "CREATE_TITLE": "Nova vrsta personalizacije",
+      "EDIT_TITLE": "Uredi vrstu personalizacije",
+      "NAME": "Naziv",
+      "DESCRIPTION": "Opis",
+      "PRICE": "Cijena",
+      "PRODUCTION_DAYS": "Rok izrade (dana)",
+      "ALLOWS_TEXT": "Kupac može dodati tekst",
+      "MAX_TEXT_LENGTH": "Najviše znakova",
+      "ALLOWS_IMAGE": "Kupac može dodati sliku",
+      "MIN_IMAGE_WIDTH": "Najmanja širina slike",
+      "TEXT_OR_IMAGE": "Mora biti dozvoljen tekst, slika ili oboje.",
+      "IS_ENABLED": "Aktivna (vidljiva kupcima)"
     }
   },
   "PRODUCTS": {
