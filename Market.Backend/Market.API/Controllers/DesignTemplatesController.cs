@@ -2,6 +2,7 @@
 using Market.Shared.Constants;
 using Market.Application.Modules.Catalog.DesignTemplates.Commands.Delete;
 using Market.Application.Modules.Catalog.DesignTemplates.Queries.GetById;
+using Market.Application.Modules.Catalog.DesignTemplates.Commands.Update;
 namespace Market.API.Controllers
 {
     [ApiController]
@@ -28,6 +29,15 @@ namespace Market.API.Controllers
         public async Task<GetDesignTemplateByIdQueryDto>GetById(int id,CancellationToken ct)
         {
             return await sender.Send(new GetDesignTemplateByIdQuery { Id = id }, ct);
+        }
+
+        [HttpPut("{id:int}")]
+        [Authorize(Policy =PolicyNames.Admin)]
+        public async Task Update (int id, UpdateDesignTemplateCommand command, CancellationToken ct)
+        {
+            command.Id=id;
+            await sender.Send(command, ct);
+
         }
     }
 }
