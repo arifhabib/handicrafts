@@ -1,6 +1,6 @@
 ﻿using Market.Application.Modules.Catalog.DesignTemplates.Commands.Create;
 using Market.Shared.Constants;
-
+using Market.Application.Modules.Catalog.DesignTemplates.Commands.Delete;
 namespace Market.API.Controllers
 {
     [ApiController]
@@ -13,6 +13,13 @@ namespace Market.API.Controllers
         {
             int id = await sender.Send(command, ct);
             return Created($"/DesignTemplates/{id}", new { id });
+        }
+
+        [HttpDelete("{id:int}")]
+        [Authorize(Policy =PolicyNames.Admin)]
+        public async Task Delete (int id, CancellationToken ct)
+        {
+            await sender.Send(new DeleteDesignTemplateCommand { Id = id }, ct);
         }
 
     }
