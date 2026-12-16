@@ -1,0 +1,118 @@
+<div class="container">
+  <!-- Header -->
+  <div class="header-card">
+    <div class="title-section">
+      <div class="title-icon"><mat-icon>collections</mat-icon></div>
+      <h1>{{ 'DESIGN_TEMPLATES.TITLE' | translate }}</h1>
+    </div>
+
+    <div class="actions">
+      <mat-form-field appearance="outline" subscriptSizing="dynamic" class="filter-field">
+        <mat-label>{{ 'DESIGN_TEMPLATES.TYPE' | translate }}</mat-label>
+        <mat-select [formControl]="typeControl">
+          <mat-option [value]="null">{{ 'COMMON.ALL' | translate }}</mat-option>
+          @for (type of personalizationTypes; track type.id) {
+            <mat-option [value]="type.id">{{ type.name }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" subscriptSizing="dynamic" class="search-field">
+        <mat-label>{{ 'DESIGN_TEMPLATES.SEARCH' | translate }}</mat-label>
+        <input matInput type="search" [formControl]="searchControl" autocomplete="off" />
+        <mat-icon matSuffix>search</mat-icon>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" subscriptSizing="dynamic" class="status-field">
+        <mat-label>{{ 'COMMON.STATUS' | translate }}</mat-label>
+        <mat-select [formControl]="enabledControl">
+          <mat-option [value]="null">{{ 'COMMON.ALL' | translate }}</mat-option>
+          <mat-option [value]="true">{{ 'DESIGN_TEMPLATES.ENABLED' | translate }}</mat-option>
+          <mat-option [value]="false">{{ 'DESIGN_TEMPLATES.DISABLED' | translate }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <button mat-raised-button color="primary" type="button" (click)="onCreate()">
+        <mat-icon>add</mat-icon>
+        {{ 'DESIGN_TEMPLATES.NEW' | translate }}
+      </button>
+    </div>
+  </div>
+
+  @if (isLoading && items.length === 0) {
+    <app-fit-table-skeleton [rows]="3" [columns]="4" [showActions]="true" />
+  } @else if (errorMessage) {
+    <div class="state">
+      <mat-icon class="error-icon">error_outline</mat-icon>
+      <p>{{ errorMessage }}</p>
+      <button mat-stroked-button color="primary" type="button" (click)="loadPagedData()">
+        <mat-icon>refresh</mat-icon>
+        {{ 'COMMON.RETRY' | translate }}
+      </button>
+    </div>
+  } @else {
+    <div class="table-card">
+      <table mat-table [dataSource]="items" [class.loading]="isLoading">
+        <ng-container matColumnDef="image">
+          <th mat-header-cell *matHeaderCellDef>{{ 'DESIGN_TEMPLATES.TABLE.IMAGE' | translate }}</th>
+          <td mat-cell *matCellDef="let template">
+            <div class="thumb">
+              <mat-icon aria-hidden="true">image</mat-icon>
+              @if (template.imageUrl | apiUrl; as src) {
+                <img [src]="src" [alt]="template.name" loading="lazy" (error)="onImageError($event)" />
+              }
+            </div>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef>{{ 'DESIGN_TEMPLATES.TABLE.NAME' | translate }}</th>
+          <td mat-cell *matCellDef="let template"><span class="name">{{ template.name }}</span></td>
+        </ng-container>
+
+        <ng-container matColumnDef="personalizationTypeName">
+          <th mat-header-cell *matHeaderCellDef>{{ 'DESIGN_TEMPLATES.TABLE.TYPE' | translate }}</th>
+          <td mat-cell *matCellDef="let template">
+            <span class="chip">{{ template.personalizationTypeName }}</span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="isEnabled">
+          <th mat-header-cell *matHeaderCellDef>{{ 'COMMON.STATUS' | translate }}</th>
+          <td mat-cell *matCellDef="let template">
+            <mat-icon
+              [class.icon-active]="template.isEnabled"
+              [class.icon-inactive]="!template.isEnabled"
+              [matTooltip]="(template.isEnabled ? 'DESIGN_TEMPLATES.ENABLED' : 'DESIGN_TEMPLATES.DISABLED') | translate"
+            >
+              {{ template.isEnabled ? 'check_circle' : 'cancel' }}
+            </mat-icon>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef>{{ 'COMMON.ACTIONS' | translate }}</th>
+          <td mat-cell *matCellDef="let template">
+            <button mat-icon-button color="primary" type="button" (click)="onEdit(template)" [matTooltip]="'COMMON.EDIT' | translate">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button mat-icon-button color="warn" type="button" (click)="onDelete(template)" [matTooltip]="'COMMON.DELETE' | translate">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+        <tr class="mat-row" *matNoDataRow>
+          <td class="mat-cell no-data" [attr.colspan]="displayedColumns.length">
+            {{ 'DESIGN_TEMPLATES.NO_DATA' | translate }}
+          </td>
+        </tr>
+      </table>
+
+      <app-fit-paginator-bar [vm]="this" />
+    </div>
+  }
+</div>

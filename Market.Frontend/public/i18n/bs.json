@@ -234,7 +234,8 @@
       "LOGOUT": "Odjava",
       "PROMOTIONS": "Promocije",
       "EXCHANGE_RATES": "Kursna lista",
-      "PERSONALIZATION_TYPES": "Vrste personalizacije"
+      "PERSONALIZATION_TYPES": "Vrste personalizacije",
+      "DESIGN_TEMPLATES": "Gotovi motivi"
     }
   },
   "ADMIN_SETTINGS": {
@@ -326,6 +327,36 @@
       "MIN_IMAGE_WIDTH": "Najmanja širina slike",
       "TEXT_OR_IMAGE": "Mora biti dozvoljen tekst, slika ili oboje.",
       "IS_ENABLED": "Aktivna (vidljiva kupcima)"
+    }
+  },
+  "DESIGN_TEMPLATES": {
+    "TITLE": "Gotovi motivi",
+    "TYPE": "Vrsta personalizacije",
+    "SEARCH": "Pretraži po nazivu",
+    "NEW": "Novi motiv",
+    "ENABLED": "Aktivan",
+    "DISABLED": "Neaktivan",
+    "NO_DATA": "Nema motiva za prikaz",
+    "CREATED": "Motiv je dodan.",
+    "UPDATED": "Motiv je sačuvan.",
+    "DELETED": "Motiv je obrisan.",
+    "DELETE_MESSAGE": "Da li ste sigurni da želite obrisati motiv \"{{name}}\"?",
+    "ERROR_LOAD": "Greška pri učitavanju motiva.",
+    "TABLE": {
+      "IMAGE": "Slika",
+      "NAME": "Naziv",
+      "TYPE": "Vrsta"
+    },
+    "FORM": {
+      "CREATE_TITLE": "Novi motiv",
+      "EDIT_TITLE": "Uredi motiv",
+      "TYPE": "Vrsta personalizacije",
+      "NAME": "Naziv",
+      "CHOOSE_IMAGE": "Odaberi sliku",
+      "REPLACE_IMAGE": "Zamijeni sliku",
+      "IMAGE_HINT": "JPG, PNG ili WEBP, najviše {{max}} MB",
+      "IMAGE_REQUIRED": "Slika je obavezna.",
+      "IS_ENABLED": "Aktivan (vidljiv kupcima)"
     }
   },
   "PRODUCTS": {

@@ -25,6 +25,8 @@ import { PersonalizationTypesComponent } from './catalogs/personalization-types/
 import {
   PersonalizationTypeUpsertComponent
 } from './catalogs/personalization-types/personalization-type-upsert/personalization-type-upsert.component';
+import { DesignTemplatesComponent } from './catalogs/design-templates/design-templates.component';
+import { DesignTemplateUpsertComponent } from './catalogs/design-templates/design-template-upsert/design-template-upsert.component';
 
 
 @NgModule({
@@ -47,6 +49,8 @@ import {
     AdminSettingsComponent,
     PersonalizationTypesComponent,
     PersonalizationTypeUpsertComponent,
+    DesignTemplatesComponent,
+    DesignTemplateUpsertComponent,
   ],
   imports: [
     AdminRoutingModule,

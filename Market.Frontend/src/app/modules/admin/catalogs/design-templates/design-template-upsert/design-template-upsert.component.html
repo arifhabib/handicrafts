@@ -1,0 +1,85 @@
+<h2 mat-dialog-title>
+  {{ (isEditMode ? 'DESIGN_TEMPLATES.FORM.EDIT_TITLE' : 'DESIGN_TEMPLATES.FORM.CREATE_TITLE') | translate }}
+</h2>
+
+<mat-dialog-content>
+  @if (form) {
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" id="design-template-form">
+      @if (errorMessage) {
+        <div class="error-banner">
+          <mat-icon>error</mat-icon>
+          <span>{{ errorMessage }}</span>
+        </div>
+      }
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>{{ 'DESIGN_TEMPLATES.FORM.TYPE' | translate }}</mat-label>
+        <mat-select formControlName="personalizationTypeId">
+          @for (type of data.personalizationTypes; track type.id) {
+            <mat-option [value]="type.id">{{ type.name }}</mat-option>
+          }
+        </mat-select>
+        <mat-error><app-fit-field-error [control]="form.controls.personalizationTypeId" /></mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>{{ 'DESIGN_TEMPLATES.FORM.NAME' | translate }}</mat-label>
+        <input matInput formControlName="name" [maxlength]="nameMaxLength" autocomplete="off" />
+        <mat-error><app-fit-field-error [control]="form.controls.name" /></mat-error>
+        <mat-hint align="end">{{ form.controls.name.value.length }}/{{ nameMaxLength }}</mat-hint>
+      </mat-form-field>
+
+      <!-- Slika: pregled + dugme za odabir (upload ide odmah nakon odabira) -->
+      <div class="image-row">
+        <div class="image-box" [class.invalid]="form.controls.imageUrl.touched && form.controls.imageUrl.invalid">
+          @if (isUploading) {
+            <mat-spinner diameter="32"></mat-spinner>
+          } @else if (form.controls.imageUrl.value | apiUrl; as src) {
+            <img [src]="src" [alt]="form.controls.name.value" />
+          } @else {
+            <mat-icon aria-hidden="true">add_photo_alternate</mat-icon>
+          }
+        </div>
+
+        <div class="image-actions">
+          <input #fileInput type="file" hidden [accept]="accept" (change)="onFileSelected(fileInput)" />
+          <button mat-stroked-button type="button" (click)="fileInput.click()" [disabled]="isUploading || isLoading">
+            <mat-icon>upload</mat-icon>
+            {{ (form.controls.imageUrl.value ? 'DESIGN_TEMPLATES.FORM.REPLACE_IMAGE' : 'DESIGN_TEMPLATES.FORM.CHOOSE_IMAGE') | translate }}
+          </button>
+          <span class="hint">{{ 'DESIGN_TEMPLATES.FORM.IMAGE_HINT' | translate: { max: maxImageSizeMb } }}</span>
+          @if (imageError) {
+            <span class="error" role="alert">{{ imageError }}</span>
+          } @else if (form.controls.imageUrl.touched && form.controls.imageUrl.invalid) {
+            <span class="error" role="alert">{{ 'DESIGN_TEMPLATES.FORM.IMAGE_REQUIRED' | translate }}</span>
+          }
+        </div>
+      </div>
+
+      <mat-checkbox formControlName="isEnabled">{{ 'DESIGN_TEMPLATES.FORM.IS_ENABLED' | translate }}</mat-checkbox>
+    </form>
+  }
+
+  @if (isLoading && !form) {
+    <div class="state">
+      <mat-spinner diameter="40"></mat-spinner>
+      <p>{{ 'COMMON.LOADING' | translate }}</p>
+    </div>
+  }
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button type="button" (click)="onCancel()" [disabled]="isLoading">
+    {{ 'COMMON.CANCEL' | translate }}
+  </button>
+  <button
+    mat-raised-button
+    color="primary"
+    type="submit"
+    form="design-template-form"
+    [disabled]="!form || form.invalid || isLoading || isUploading"
+  >
+    <mat-icon>save</mat-icon>
+    {{ (isEditMode ? 'COMMON.UPDATE' : 'COMMON.SAVE') | translate }}
+  </button>
+</mat-dialog-actions>

@@ -1,6 +1,6 @@
 ﻿namespace Market.Application.Modules.Catalog.DesignTemplates.Commands.Update;
 
-public sealed class UpdateDesignTemplateCommandHandler(IAppDbContext ctx)
+public sealed class UpdateDesignTemplateCommandHandler(IAppDbContext ctx, IFileStorage fileStorage)
     : IRequestHandler<UpdateDesignTemplateCommand, Unit>
 {
     public async Task<Unit> Handle(UpdateDesignTemplateCommand request, CancellationToken ct)
@@ -24,12 +24,20 @@ public sealed class UpdateDesignTemplateCommandHandler(IAppDbContext ctx)
         if (nameTaken)
             throw new MarketConflictException($"Motiv sa nazivom {name} već postoji");
 
+        var oldImageUrl = entity.ImageUrl;
+
         entity.Name = name;
         entity.ImageUrl = request.ImageUrl.Trim();
         entity.PersonalizationTypeId = request.PersonalizationTypeId;
         entity.IsEnabled = request.IsEnabled;
 
         await ctx.SaveChangesAsync(ct);
+
+        // Nova slika je sačuvana u bazi → stara uploadovana slika više ne treba.
+        // Brišu se samo fajlovi iz /uploads/ (seed slike u /images/ ostaju).
+        if (oldImageUrl != entity.ImageUrl && oldImageUrl.StartsWith("/uploads/"))
+            await fileStorage.DeleteAsync(oldImageUrl, ct);
+
         return Unit.Value;
     
     
