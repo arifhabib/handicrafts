@@ -3,6 +3,7 @@ using Market.Shared.Constants;
 using Market.Application.Modules.Catalog.DesignTemplates.Commands.Delete;
 using Market.Application.Modules.Catalog.DesignTemplates.Queries.GetById;
 using Market.Application.Modules.Catalog.DesignTemplates.Commands.Update;
+using Market.Application.Modules.Catalog.DesignTemplates.Queries.List;
 namespace Market.API.Controllers
 {
     [ApiController]
@@ -38,6 +39,12 @@ namespace Market.API.Controllers
             command.Id=id;
             await sender.Send(command, ct);
 
+        }
+        [HttpGet]
+        [AllowAnonymous]
+        public async Task<PageResult<ListDesignTemplatesQueryDto>> List([FromQuery] ListDesignTemplatesQuery query, CancellationToken ct)
+        {
+            return await sender.Send(query, ct);
         }
     }
 }
