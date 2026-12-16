@@ -35,6 +35,7 @@ public static class DynamicDataSeeder
         await SeedOrdersAsync(context);
         await SeedPromotionsAsync(context);
         await SeedPersonalizationTypesAsync(context);
+        await SeedDesignTemplatesAsync(context);
         await SeedExchangeRatesAsync(context);
     }
 
@@ -87,6 +88,40 @@ public static class DynamicDataSeeder
 
         await context.SaveChangesAsync();
         Console.WriteLine("✅ Dynamic seed: personalization types added.");
+    }
+
+    /// <summary>
+    /// Gotovi motivi za svaku vrstu personalizacije (vrste se traže po nazivu, ne po Id-u).
+    /// </summary>
+    private static async Task SeedDesignTemplatesAsync(DatabaseContext context)
+    {
+        if (await context.DesignTemplates.AnyAsync())
+            return;
+
+        var types = await context.PersonalizationTypes.ToDictionaryAsync(x => x.Name, x => x.Id);
+        if (types.Count == 0)
+            return;
+
+        DesignTemplateEntity Template(string name, string imageUrl, string typeName) => new()
+        {
+            Name = name,
+            ImageUrl = imageUrl,
+            PersonalizationTypeId = types[typeName],
+            IsEnabled = true
+        };
+
+        context.DesignTemplates.AddRange(
+            Template("Stari most", "/images/motivi/stari-most.png", "Bakrorez"),
+            Template("Kujundžiluk", "/images/motivi/kujundziluk.png", "Bakrorez"),
+            Template("Mostarski ornament", "/images/motivi/ornament.png", "Bakrorez"),
+            Template("Stari most – silueta", "/images/motivi/stari-most-silueta.png", "Štampa na majicu"),
+            Template("Neretva", "/images/motivi/neretva.png", "Štampa na majicu"),
+            Template("Mostarski ornament", "/images/motivi/ornament.png", "Štampa na šolju"),
+            Template("Stari most – akvarel", "/images/motivi/stari-most-akvarel.png", "Štampa na šolju")
+        );
+
+        await context.SaveChangesAsync();
+        Console.WriteLine("✅ Dynamic seed: design templates added.");
     }
 
     private static async Task SeedProductCategoriesAsync(DatabaseContext context)
