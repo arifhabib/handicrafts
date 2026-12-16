@@ -4,6 +4,7 @@ using Market.Application.Modules.Catalog.DesignTemplates.Commands.Delete;
 using Market.Application.Modules.Catalog.DesignTemplates.Queries.GetById;
 using Market.Application.Modules.Catalog.DesignTemplates.Commands.Update;
 using Market.Application.Modules.Catalog.DesignTemplates.Queries.List;
+using Market.Application.Modules.Catalog.DesignTemplates.Commands.Image.Upload;
 namespace Market.API.Controllers
 {
     [ApiController]
@@ -45,6 +46,33 @@ namespace Market.API.Controllers
         public async Task<PageResult<ListDesignTemplatesQueryDto>> List([FromQuery] ListDesignTemplatesQuery query, CancellationToken ct)
         {
             return await sender.Send(query, ct);
+        }
+
+        /// <summary>
+        /// Uploads a motif image (multipart/form-data, field "file") and returns { imageUrl }.
+        /// The form then sends that URL with Create/Update.
+        /// </summary>
+        [HttpPost("image")]
+        [Authorize(Policy = PolicyNames.Admin)]
+        [RequestSizeLimit(UploadDesignTemplateImageCommand.MaxRequestSizeBytes)]
+        [RequestFormLimits(MultipartBodyLengthLimit = UploadDesignTemplateImageCommand.MaxRequestSizeBytes)]
+        public async Task<UploadDesignTemplateImageCommandDto> UploadImage(IFormFile? file, CancellationToken ct)
+        {
+            // IFormFile stays in the API layer: the command gets plain bytes and the declared content type.
+            var command = new UploadDesignTemplateImageCommand
+            {
+                Content = file is null ? [] : await ReadAllBytesAsync(file, ct),
+                ContentType = file?.ContentType ?? string.Empty
+            };
+
+            return await sender.Send(command, ct);
+        }
+
+        private static async Task<byte[]> ReadAllBytesAsync(IFormFile file, CancellationToken ct)
+        {
+            using var buffer = new MemoryStream();
+            await file.CopyToAsync(buffer, ct);
+            return buffer.ToArray();
         }
     }
 }

@@ -234,7 +234,8 @@
       "LOGOUT": "Logout",
       "PROMOTIONS": "Promotions",
       "EXCHANGE_RATES": "Exchange rates",
-      "PERSONALIZATION_TYPES": "Personalization types"
+      "PERSONALIZATION_TYPES": "Personalization types",
+      "DESIGN_TEMPLATES": "Design templates"
     }
   },
   "ADMIN_SETTINGS": {
@@ -325,6 +326,36 @@
       "ALLOWS_IMAGE": "Customer can add an image",
       "MIN_IMAGE_WIDTH": "Minimum image width",
       "TEXT_OR_IMAGE": "Text, image or both must be allowed.",
+      "IS_ENABLED": "Active (visible to customers)"
+    }
+  },
+  "DESIGN_TEMPLATES": {
+    "TITLE": "Design templates",
+    "TYPE": "Personalization type",
+    "SEARCH": "Search by name",
+    "NEW": "New template",
+    "ENABLED": "Active",
+    "DISABLED": "Inactive",
+    "NO_DATA": "No design templates to show",
+    "CREATED": "Design template added.",
+    "UPDATED": "Design template saved.",
+    "DELETED": "Design template deleted.",
+    "DELETE_MESSAGE": "Are you sure you want to delete the design template \"{{name}}\"?",
+    "ERROR_LOAD": "Error loading the design template.",
+    "TABLE": {
+      "IMAGE": "Image",
+      "NAME": "Name",
+      "TYPE": "Type"
+    },
+    "FORM": {
+      "CREATE_TITLE": "New design template",
+      "EDIT_TITLE": "Edit design template",
+      "TYPE": "Personalization type",
+      "NAME": "Name",
+      "CHOOSE_IMAGE": "Choose image",
+      "REPLACE_IMAGE": "Replace image",
+      "IMAGE_HINT": "JPG, PNG or WEBP, up to {{max}} MB",
+      "IMAGE_REQUIRED": "Image is required.",
       "IS_ENABLED": "Active (visible to customers)"
     }
   },

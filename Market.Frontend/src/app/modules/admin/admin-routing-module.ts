@@ -7,6 +7,7 @@ import { ProductsAddComponent } from './catalogs/products/products-add/products-
 import { ProductsEditComponent } from './catalogs/products/products-edit/products-edit.component';
 import { ProductCategoriesComponent } from './catalogs/product-categories/product-categories.component';
 import { PersonalizationTypesComponent } from './catalogs/personalization-types/personalization-types.component';
+import { DesignTemplatesComponent } from './catalogs/design-templates/design-templates.component';
 import {AdminOrdersComponent} from './orders/admin-orders.component';
 import {MyProfileComponent} from '../account/my-profile/my-profile.component';
 import {AdminSettingsComponent} from './admin-settings/admin-settings.component';
@@ -45,6 +46,12 @@ const routes: Routes = [
       {
         path: 'personalization-types',
         component: PersonalizationTypesComponent,
+      },
+
+      // DESIGN TEMPLATES (gotovi motivi)
+      {
+        path: 'design-templates',
+        component: DesignTemplatesComponent,
       },
 
       // PROMOTIONS (baneri na početnoj stranici)

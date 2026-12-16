@@ -1,0 +1,34 @@
+namespace Market.Application.Modules.Catalog.DesignTemplates.Commands.Image.Upload;
+
+public sealed class UploadDesignTemplateImageCommandValidator : AbstractValidator<UploadDesignTemplateImageCommand>
+{
+    /// <summary>Name of the multipart form field; errors are reported on it.</summary>
+    private const string FileFieldName = "File";
+
+    public UploadDesignTemplateImageCommandValidator()
+    {
+        RuleFor(x => x.Content)
+            .Cascade(CascadeMode.Stop)
+            .NotEmpty().WithMessage("Odaberite sliku.")
+            .Must(content => content.Length <= UploadDesignTemplateImageCommand.MaxFileSizeBytes)
+                .WithMessage("Slika može imati najviše 2 MB.")
+            .OverridePropertyName(FileFieldName);
+
+        RuleFor(x => x.ContentType)
+            .Must(IsSupportedContentType)
+                .WithMessage("Dozvoljeni formati slike su JPEG, PNG i WEBP.")
+            .OverridePropertyName(FileFieldName);
+
+        // The declared type is chosen by the client; the first bytes of the file must confirm it.
+        RuleFor(x => x)
+            .Must(x => string.Equals(ImageFileSignature.DetectContentType(x.Content), x.ContentType, StringComparison.OrdinalIgnoreCase))
+                .WithMessage("Sadržaj fajla nije ispravna JPEG, PNG ili WEBP slika.")
+            .OverridePropertyName(FileFieldName)
+            .When(x => x.Content.Length > 0 && IsSupportedContentType(x.ContentType));
+    }
+
+    private static bool IsSupportedContentType(string contentType)
+    {
+        return ImageFileSignature.SupportedContentTypes.Contains(contentType, StringComparer.OrdinalIgnoreCase);
+    }
+}
