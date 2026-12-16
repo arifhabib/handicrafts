@@ -11,6 +11,7 @@ public interface IAppDbContext
     DbSet<PromotionEntity> Promotions { get; }
     DbSet<PersonalizationTypeEntity> PersonalizationTypes { get; }
     DbSet<DesignTemplateEntity> DesignTemplates { get; }
+    DbSet<ProductVariantEntity> ProductVariants { get; }
     DbSet<MarketUserEntity> Users { get; }
     DbSet<RefreshTokenEntity> RefreshTokens { get; }
     DbSet<PasswordResetTokenEntity> PasswordResetTokens { get; }
