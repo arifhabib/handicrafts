@@ -1,5 +1,7 @@
 ﻿using Market.Application.Modules.Catalog.ProductVariants.Commands.Create;
 using Market.Shared.Constants;
+using Market.Application.Modules.Catalog.ProductVariants.Commands.Delete;
+using Market.Application.Modules.Catalog.ProductVariants.Queries.GetById;
 
 namespace Market.API.Controllers
 {
@@ -15,5 +17,18 @@ namespace Market.API.Controllers
             int id = await sender.Send(command, ct);
             return Created($"/ProductVariants/{id}", new { id });
         }
-    }
+
+        [HttpDelete("{id:int}")]
+        [Authorize(Policy = PolicyNames.Admin)]
+        public async Task Delete(int id, CancellationToken ct)
+        {
+            await sender.Send(new DeleteProductVariantCommand { Id = id }, ct);
+        }
+        [HttpGet("{id:int}")]
+        [AllowAnonymous]
+        public async Task<GetProductVariantByIdQueryDto> GetById(int id, CancellationToken ct)
+        {
+            return await sender.Send(new GetProductVariantByIdQuery { Id = id }, ct);
+        }
+    }    
 }
