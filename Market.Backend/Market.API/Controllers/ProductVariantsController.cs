@@ -2,6 +2,7 @@
 using Market.Shared.Constants;
 using Market.Application.Modules.Catalog.ProductVariants.Commands.Delete;
 using Market.Application.Modules.Catalog.ProductVariants.Queries.GetById;
+using Market.Application.Modules.Catalog.ProductVariants.Commands.Update;
 
 namespace Market.API.Controllers
 {
@@ -29,6 +30,14 @@ namespace Market.API.Controllers
         public async Task<GetProductVariantByIdQueryDto> GetById(int id, CancellationToken ct)
         {
             return await sender.Send(new GetProductVariantByIdQuery { Id = id }, ct);
+        }
+
+        [HttpPut("{id:int}")]
+        [Authorize(Policy = PolicyNames.Admin)]
+        public async Task Update(int id, UpdateProductVariantCommand command, CancellationToken ct)
+        {
+            command.Id = id;
+            await sender.Send(command, ct);
         }
     }    
 }
