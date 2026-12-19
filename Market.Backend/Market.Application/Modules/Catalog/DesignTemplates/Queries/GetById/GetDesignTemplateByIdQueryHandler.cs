@@ -19,7 +19,7 @@ public sealed class GetDesignTemplateByIdQueryHandler (IAppDbContext ctx)
 
             })
             .FirstOrDefaultAsync(ct);
-        return dto ?? throw new MarketNotFoundException($"Varijanta (ID={request.Id} nije pronađen.");
+        return dto ?? throw new MarketNotFoundException($"Motiv (ID={request.Id} nije pronađen.");
 
     }
 }
