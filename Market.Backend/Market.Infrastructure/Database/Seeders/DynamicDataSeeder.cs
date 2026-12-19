@@ -36,6 +36,7 @@ public static class DynamicDataSeeder
         await SeedPromotionsAsync(context);
         await SeedPersonalizationTypesAsync(context);
         await SeedDesignTemplatesAsync(context);
+        await SeedProductVariantsAsync(context);
         await SeedExchangeRatesAsync(context);
     }
 
@@ -122,6 +123,61 @@ public static class DynamicDataSeeder
 
         await context.SaveChangesAsync();
         Console.WriteLine("✅ Dynamic seed: design templates added.");
+    }
+
+    /// <summary>
+    /// Varijante (veličina, boja, dimenzija) za proizvode koji ih imaju.
+    /// Proizvodi se traže po nazivu; cijena i zaliha su po varijanti.
+    /// </summary>
+    private static async Task SeedProductVariantsAsync(DatabaseContext context)
+    {
+        if (await context.ProductVariants.AnyAsync())
+            return;
+
+        var products = await context.Products.ToDictionaryAsync(x => x.Name, x => x.Id);
+
+        ProductVariantEntity Variant(string productName, string? size, string? color, string? dimension, decimal price, int stock) => new()
+        {
+            ProductId = products[productName],
+            Size = size,
+            Color = color,
+            Dimension = dimension,
+            Price = price,
+            StockQuantity = stock,
+            IsEnabled = true
+        };
+
+        var variants = new List<ProductVariantEntity>();
+
+        // bakrorez u dimenzijama – veća povelja je skuplja
+        if (products.ContainsKey("Bakrorez Stari most"))
+            variants.AddRange(
+            [
+                Variant("Bakrorez Stari most", null, null, "20 x 30 cm", 40.00m, 10),
+                Variant("Bakrorez Stari most", null, null, "30 x 40 cm", 55.00m, 6),
+                Variant("Bakrorez Stari most", null, null, "40 x 60 cm", 80.00m, 3)
+            ]);
+
+        if (products.ContainsKey("Personalizovani bakrorez"))
+            variants.AddRange(
+            [
+                Variant("Personalizovani bakrorez", null, null, "20 x 30 cm", 60.00m, 20),
+                Variant("Personalizovani bakrorez", null, null, "30 x 40 cm", 75.00m, 15)
+            ]);
+
+        // majice u veličinama i bojama
+        if (products.ContainsKey("Majica Mostar"))
+            foreach (var size in new[] { "S", "M", "L", "XL" })
+                variants.Add(Variant("Majica Mostar", size, "crna", null, 25.00m, 10));
+
+        if (products.ContainsKey("Majica s vlastitim printom"))
+            foreach (var color in new[] { "bijela", "crna" })
+                foreach (var size in new[] { "S", "M", "L", "XL" })
+                    variants.Add(Variant("Majica s vlastitim printom", size, color, null, 20.00m, 8));
+
+        context.ProductVariants.AddRange(variants);
+        await context.SaveChangesAsync();
+        Console.WriteLine("✅ Dynamic seed: product variants added.");
     }
 
     private static async Task SeedProductCategoriesAsync(DatabaseContext context)
