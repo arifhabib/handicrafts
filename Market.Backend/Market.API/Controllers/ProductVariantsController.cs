@@ -3,6 +3,7 @@ using Market.Shared.Constants;
 using Market.Application.Modules.Catalog.ProductVariants.Commands.Delete;
 using Market.Application.Modules.Catalog.ProductVariants.Queries.GetById;
 using Market.Application.Modules.Catalog.ProductVariants.Commands.Update;
+using Market.Application.Modules.Catalog.ProductVariants.Queries.List;
 
 namespace Market.API.Controllers
 {
@@ -39,5 +40,12 @@ namespace Market.API.Controllers
             command.Id = id;
             await sender.Send(command, ct);
         }
+        [HttpGet]
+        [AllowAnonymous]
+        public async Task<PageResult<ListProductVariantsQueryDto>> List([FromQuery] ListProductVariantsQuery query, CancellationToken ct)
+        {
+            return await sender.Send(query, ct);
+        }
+
     }    
 }
