@@ -25,7 +25,33 @@
         </mat-select>
       </mat-form-field>
 
-      @if (request.search || request.categoryId) {
+      @if (sizes.length > 0) {
+        <mat-form-field appearance="outline" class="option-field" subscriptSizing="dynamic">
+          <mat-label>{{ 'SEARCH.SIZE_LABEL' | translate }}</mat-label>
+          <mat-select [formControl]="sizeControl">
+            <mat-option [value]="null">{{ 'SEARCH.ALL' | translate }}</mat-option>
+            @for (size of sizes; track size) {
+              <mat-option [value]="size">{{ size }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      }
+
+      @if (colors.length > 0) {
+        <mat-form-field appearance="outline" class="option-field" subscriptSizing="dynamic">
+          <mat-label>{{ 'SEARCH.COLOR_LABEL' | translate }}</mat-label>
+          <mat-select [formControl]="colorControl">
+            <mat-option [value]="null">{{ 'SEARCH.ALL' | translate }}</mat-option>
+            @for (color of colors; track color) {
+              <mat-option [value]="color">{{ color }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      }
+
+      <mat-slide-toggle [formControl]="inStockControl">{{ 'SEARCH.IN_STOCK_ONLY' | translate }}</mat-slide-toggle>
+
+      @if (hasFilters) {
         <button mat-stroked-button type="button" (click)="clearFilters()">
           <mat-icon>clear_all</mat-icon>
           {{ 'SEARCH.CLEAR_FILTERS' | translate }}

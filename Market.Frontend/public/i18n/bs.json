@@ -125,7 +125,22 @@
     "CTA_TEXT": "Prijavite se da biste naručili i pratili svoje narudžbe.",
     "CTA_BUTTON": "Prijavite se"
   },
+  "PRODUCT_DETAILS": {
+    "BACK": "Nazad na pretragu",
+    "NOT_FOUND": "Proizvod nije pronađen.",
+    "FROM": "od",
+    "SIZE": "Veličina",
+    "COLOR": "Boja",
+    "DIMENSION": "Dimenzija",
+    "CHOOSE_OPTIONS": "Odaberite opcije da vidite zalihu.",
+    "IN_STOCK": "Na stanju ({{count}} kom)",
+    "OUT_OF_STOCK": "Nema na stanju"
+  },
   "SEARCH": {
+    "SIZE_LABEL": "Veličina",
+    "COLOR_LABEL": "Boja",
+    "ALL": "Sve",
+    "IN_STOCK_ONLY": "Samo na stanju",
     "TITLE": "Pretraga proizvoda",
     "SEARCH_LABEL": "Pretraga",
     "SEARCH_PLACEHOLDER": "Naziv proizvoda...",
@@ -136,6 +151,7 @@
     "NO_RESULTS": "Nema proizvoda koji odgovaraju pretrazi."
   },
   "PRODUCT_CARD": {
+    "CHOOSE_OPTIONS": "Odaberi opcije",
     "ADD_TO_CART": "Dodaj u korpu",
     "OUT_OF_STOCK": "Nema na stanju"
   },

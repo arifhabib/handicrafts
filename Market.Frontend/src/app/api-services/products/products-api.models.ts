@@ -14,6 +14,12 @@ export class ListProductsRequest extends BasePagedQuery {
   /** pretraga po nazivu */
   search?: string | null;
   categoryId?: number | null;
+  /** samo proizvodi sa aktivnom varijantom te veličine */
+  size?: string | null;
+  /** samo proizvodi sa aktivnom varijantom te boje */
+  color?: string | null;
+  /** samo ono što je na stanju (proizvod ili neka njegova varijanta) */
+  inStockOnly?: boolean | null;
 }
 
 /**
@@ -29,6 +35,8 @@ export interface ListProductsQueryDto {
   stockQuantity: number;
   categoryName: string;
   isEnabled: boolean;
+  /** proizvod ima varijante (veličina, boja, dimenzija) – bira se na stranici proizvoda */
+  hasVariants: boolean;
   /** relativna putanja, npr. "/uploads/products/{guid}.webp" (prikaz: pipe apiUrl) ili null */
   imageUrl: string | null;
 }

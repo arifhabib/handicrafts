@@ -11,6 +11,7 @@ import {CartItemsComponent} from './components/cart-items/cart-items.component';
 import {CartPageComponent} from './cart-page/cart-page.component';
 import {CheckoutComponent} from './checkout/checkout.component';
 import {ConverterComponent} from './converter/converter.component';
+import {ProductDetailsComponent} from './product-details/product-details.component';
 
 
 @NgModule({
@@ -21,6 +22,7 @@ import {ConverterComponent} from './converter/converter.component';
     CartPageComponent,
     CheckoutComponent,
     ConverterComponent,
+    ProductDetailsComponent,
     // dijelovi stranica
     ProductCardComponent,
     PromotionsCarouselComponent,

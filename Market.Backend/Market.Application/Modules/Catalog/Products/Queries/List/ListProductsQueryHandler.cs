@@ -25,6 +25,30 @@ public sealed class ListProductsQueryHandler(IAppDbContext ctx, IAppCurrentUser 
         {
             q = q.Where(x => x.CategoryId == request.CategoryId);
         }
+        // proizvod ima bar jednu aktivnu varijantu te veličine
+        if (!string.IsNullOrWhiteSpace(request.Size))
+        {
+            var size = request.Size.Trim();
+            q = q.Where(x => ctx.ProductVariants
+                .Any(v => v.ProductId == x.Id && v.IsEnabled && v.Size == size));
+        }
+
+        // proizvod ima bar jednu aktivnu varijantu te boje
+        if (!string.IsNullOrWhiteSpace(request.Color))
+        {
+            var color = request.Color.Trim();
+            q = q.Where(x => ctx.ProductVariants
+                .Any(v => v.ProductId == x.Id && v.IsEnabled && v.Color == color));
+        }
+        // na stanju: proizvod sam ima zalihu ILI ima aktivnu varijantu sa zalihom
+        if (request.InStockOnly == true)
+        {
+            q = q.Where(x => x.StockQuantity > 0
+                          || ctx.ProductVariants.Any(v => v.ProductId == x.Id
+                                                       && v.IsEnabled
+                                                       && v.StockQuantity > 0));
+        }
+
 
         // ThenBy(Id) makes the order stable (Name is not unique), so paging never skips or repeats rows.
         var projectedQuery = q.OrderBy(x => x.Name)
@@ -38,7 +62,8 @@ public sealed class ListProductsQueryHandler(IAppDbContext ctx, IAppCurrentUser 
                 Price = x.Price,
                 StockQuantity = x.StockQuantity,
                 CategoryName = x.Category!.Name,
-                ImageUrl = x.ImageUrl
+                ImageUrl = x.ImageUrl,
+                HasVariants = ctx.ProductVariants.Any(v => v.ProductId == x.Id && v.IsEnabled)
             });
 
         return await PageResult<ListProductsQueryDto>.FromQueryableAsync(projectedQuery, request.Paging, ct);

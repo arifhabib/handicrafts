@@ -38,6 +38,8 @@ export interface GetCatalogHomeQueryDtoProduct {
   categoryName: string;
   /** relativna putanja, npr. "/uploads/products/{guid}.webp" (prikaz: pipe apiUrl) ili null */
   imageUrl: string | null;
+  /** proizvod ima varijante (veličina, boja, dimenzija) */
+  hasVariants: boolean;
 }
 
 export interface GetCatalogHomeQueryDtoPromotion {

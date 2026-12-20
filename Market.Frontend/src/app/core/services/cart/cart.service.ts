@@ -1,5 +1,5 @@
 import { computed, Injectable, signal } from '@angular/core';
-import { CART_MAX_QUANTITY, CartItem, CartProduct } from './cart.models';
+import { CART_MAX_QUANTITY, CartItem, CartProduct, CartVariant, cartItemKey } from './cart.models';
 
 /**
  * Korpa kupca: stanje u signalu, kopija u localStorage (ostaje nakon refresha).
@@ -32,12 +32,16 @@ export class CartService {
 
   readonly isEmpty = computed(() => this._items().length === 0);
 
-  /** Dodaje proizvod; ako je već u korpi, povećava količinu. */
-  add(product: CartProduct, quantity = 1): void {
-    const existing = this._items().find((i) => i.productId === product.id);
+  /**
+   * Dodaje proizvod (i odabranu varijantu); ako je ista stavka već u korpi, povećava količinu.
+   * Cijena stavke je cijena varijante, ako je odabrana.
+   */
+  add(product: CartProduct, quantity = 1, variant: CartVariant | null = null): void {
+    const key = cartItemKey({ productId: product.id, variantId: variant?.id ?? null });
+    const existing = this._items().find((i) => cartItemKey(i) === key);
 
     if (existing) {
-      this.setQuantity(product.id, existing.quantity + quantity);
+      this.setQuantity(key, existing.quantity + quantity);
       return;
     }
 
@@ -45,25 +49,27 @@ export class CartService {
       ...this._items(),
       {
         productId: product.id,
+        variantId: variant?.id ?? null,
+        variantLabel: variant?.label ?? null,
         name: product.name,
-        price: product.price,
+        price: variant?.price ?? product.price,
         quantity: clampQuantity(quantity),
         imageUrl: product.imageUrl ?? null
       }
     ]);
   }
 
-  /** Postavlja tačnu količinu (1..999). */
-  setQuantity(productId: number, quantity: number): void {
+  /** Postavlja tačnu količinu (1..999) stavke sa tim ključem (vidi cartItemKey). */
+  setQuantity(key: string, quantity: number): void {
     this.update(
       this._items().map((item) =>
-        item.productId === productId ? { ...item, quantity: clampQuantity(quantity) } : item
+        cartItemKey(item) === key ? { ...item, quantity: clampQuantity(quantity) } : item
       )
     );
   }
 
-  remove(productId: number): void {
-    this.update(this._items().filter((item) => item.productId !== productId));
+  remove(key: string): void {
+    this.update(this._items().filter((item) => cartItemKey(item) !== key));
   }
 
   clear(): void {
@@ -98,7 +104,14 @@ export class CartService {
             typeof i.price === 'number' &&
             Number.isInteger(i.quantity)
         )
-        .map((i) => ({ ...i, quantity: clampQuantity(i.quantity), imageUrl: i.imageUrl ?? null }));
+        .map((i) => ({
+          ...i,
+          // stavke snimljene prije varijanti nemaju ova polja
+          variantId: Number.isInteger(i.variantId) ? i.variantId : null,
+          variantLabel: typeof i.variantLabel === 'string' ? i.variantLabel : null,
+          quantity: clampQuantity(i.quantity),
+          imageUrl: i.imageUrl ?? null
+        }));
     } catch {
       return [];
     }

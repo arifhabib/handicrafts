@@ -45,7 +45,8 @@ public sealed class GetCatalogHomeQueryHandler(IAppDbContext ctx, TimeProvider t
                 Price = p.Price,
                 CategoryId = p.CategoryId,
                 CategoryName = p.Category!.Name,
-                ImageUrl = p.ImageUrl
+                ImageUrl = p.ImageUrl,
+                HasVariants = ctx.ProductVariants.Any(v => v.ProductId == p.Id && v.IsEnabled)
             })
             .ToListAsync(ct);
 

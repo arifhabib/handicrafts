@@ -6,7 +6,8 @@ import {
   GetProductVariantByIdQueryDto,
   ListProductVariantsRequest,
   ListProductVariantsResponse,
-  UpsertProductVariantCommand
+  UpsertProductVariantCommand,
+  ProductVariantOptionsDto
 } from './product-variants-api.model';
 import { buildHttpParams } from '../../core/models/build-http-params';
 import { CreatedResponse } from '../../core/models/created-response';
@@ -45,6 +46,8 @@ export class ProductVariantsApiService {
     return this.http.delete<void>(`${this.baseUrl}/${id}`);
   }
 
-  
-  
+  /** GET /ProductVariants/options – veličine i boje za filtere u katalogu */
+  options(): Observable<ProductVariantOptionsDto> {
+    return this.http.get<ProductVariantOptionsDto>(`${this.baseUrl}/options`);
+  }
 }

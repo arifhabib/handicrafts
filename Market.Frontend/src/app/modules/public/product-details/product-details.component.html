@@ -1,0 +1,105 @@
+<div class="product-page">
+  @if (isLoading) {
+    <div class="state">
+      <mat-spinner diameter="48"></mat-spinner>
+    </div>
+  } @else if (errorMessage || !product) {
+    <div class="state">
+      <mat-icon class="state-icon error">error_outline</mat-icon>
+      <p>{{ errorMessage ?? ('PRODUCT_DETAILS.NOT_FOUND' | translate) }}</p>
+      <a mat-stroked-button routerLink="/search">
+        <mat-icon>arrow_back</mat-icon>
+        {{ 'PRODUCT_DETAILS.BACK' | translate }}
+      </a>
+    </div>
+  } @else {
+    <a class="back-link" routerLink="/search">
+      <mat-icon>arrow_back</mat-icon>
+      {{ 'PRODUCT_DETAILS.BACK' | translate }}
+    </a>
+
+    <div class="product">
+      <div class="image">
+        @if (product.imageUrl | apiUrl; as src) {
+          <img [src]="src" [alt]="product.name" />
+        } @else {
+          <mat-icon class="placeholder" aria-hidden="true">inventory_2</mat-icon>
+        }
+      </div>
+
+      <div class="info">
+        <span class="category">{{ product.categoryName }}</span>
+        <h1>{{ product.name }}</h1>
+
+        <div class="price">
+          @if (showsFromPrice) {
+            <span class="from">{{ 'PRODUCT_DETAILS.FROM' | translate }}</span>
+          }
+          {{ price | money }}
+        </div>
+
+        @if (product.description) {
+          <p class="description">{{ product.description }}</p>
+        }
+
+        <!-- izbor varijante: jedan red dugmadi po obilježju -->
+        @for (attribute of attributes; track attribute.key) {
+          <div class="attribute">
+            <span class="attribute-label">{{ attribute.labelKey | translate }}</span>
+            <div class="options">
+              @for (value of attribute.values; track value) {
+                <button
+                  type="button"
+                  class="option"
+                  [class.selected]="selected[attribute.key] === value"
+                  [disabled]="!isAvailable(attribute.key, value)"
+                  (click)="select(attribute.key, value)"
+                >
+                  {{ value }}
+                </button>
+              }
+            </div>
+          </div>
+        }
+
+        <!-- zaliha -->
+        <div class="stock">
+          @if (stock === null) {
+            <span class="hint">{{ 'PRODUCT_DETAILS.CHOOSE_OPTIONS' | translate }}</span>
+          } @else if (stock > 0) {
+            <span class="in-stock">
+              <mat-icon>check_circle</mat-icon>
+              {{ 'PRODUCT_DETAILS.IN_STOCK' | translate: { count: stock } }}
+            </span>
+          } @else {
+            <span class="out-of-stock">
+              <mat-icon>cancel</mat-icon>
+              {{ 'PRODUCT_DETAILS.OUT_OF_STOCK' | translate }}
+            </span>
+          }
+        </div>
+
+        <div class="buy">
+          <mat-form-field appearance="outline" class="quantity-field" subscriptSizing="dynamic">
+            <mat-label>{{ 'CART.QUANTITY' | translate }}</mat-label>
+            <input
+              #qty
+              matInput
+              type="number"
+              min="1"
+              [max]="maxQuantity"
+              [value]="quantity"
+              [disabled]="!stock"
+              (change)="setQuantity(qty.valueAsNumber); qty.value = '' + quantity"
+            />
+          </mat-form-field>
+
+          <button mat-flat-button type="button" [disabled]="!canAddToCart" (click)="addToCart()">
+            <mat-icon>add_shopping_cart</mat-icon>
+            {{ 'PRODUCT_CARD.ADD_TO_CART' | translate }}
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

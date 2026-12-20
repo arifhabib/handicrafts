@@ -46,6 +46,15 @@ export interface GetProductVariantByIdQueryDto {
   isEnabled: boolean;
 }
 
+/**
+ * Response for GET /ProductVariants/options
+ * Corresponds to: GetProductVariantOptionsQueryDto.cs
+ */
+export interface ProductVariantOptionsDto {
+  sizes: string[];
+  colors: string[];
+}
+
 export type ListProductVariantsResponse = PageResult<ListProductVariantsQueryDto>;
 
 // === COMMANDS (WRITE) ===

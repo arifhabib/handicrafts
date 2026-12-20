@@ -16,6 +16,8 @@ export interface ProductCardItem {
   imageUrl: string | null;
   /** nepoznato (undefined) → dugme "Dodaj u korpu" je uvijek omogućeno */
   stockQuantity?: number;
+  /** ima varijante → umjesto "Dodaj u korpu" ide na stranicu proizvoda da se izabere opcija */
+  hasVariants?: boolean;
 }
 
 /**
@@ -36,7 +38,8 @@ export class ProductCardComponent {
   private translate = inject(TranslateService);
 
   get outOfStock(): boolean {
-    return this.product.stockQuantity !== undefined && this.product.stockQuantity <= 0;
+    // proizvod sa varijantama ima zalihu po varijanti – to se vidi na stranici proizvoda
+    return !this.product.hasVariants && this.product.stockQuantity !== undefined && this.product.stockQuantity <= 0;
   }
 
   addToCart(): void {

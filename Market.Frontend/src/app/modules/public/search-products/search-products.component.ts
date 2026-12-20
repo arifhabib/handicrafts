@@ -10,6 +10,7 @@ import {
 } from '../../../api-services/products/products-api.models';
 import { ProductCategoriesApiService } from '../../../api-services/product-categories/product-categories-api.service';
 import { ListProductCategoriesQueryDto } from '../../../api-services/product-categories/product-categories-api.model';
+import { ProductVariantsApiService } from '../../../api-services/product-variants/product-variants-api.service';
 import { BaseListPagedComponent } from '../../../core/components/base-classes/base-list-paged-component';
 import { allItemsPaging } from '../../../core/models/paging/paging-utils';
 import { getErrorMessage } from '../../../core/interceptors/error-logging-interceptor.service';
@@ -17,7 +18,7 @@ import { getErrorMessage } from '../../../core/interceptors/error-logging-interc
 /**
  * Javna pretraga proizvoda (/search, anonimno).
  *
- * Filteri su u adresi: /search?search=mlijeko&categoryId=2. Adresa je izvor istine –
+ * Filteri su u adresi: /search?search=majica&categoryId=2&size=M&color=crna&inStock=true. Adresa je izvor istine –
  * link sa početne stranice, refresh i back/forward daju isti rezultat. Polja forme samo
  * mijenjaju adresu, a promjena adrese učitava podatke.
  */
@@ -33,14 +34,21 @@ export class SearchProductsComponent
 {
   private productsApi = inject(ProductsApiService);
   private categoriesApi = inject(ProductCategoriesApiService);
+  private variantsApi = inject(ProductVariantsApiService);
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   private destroyRef = inject(DestroyRef);
 
   readonly searchControl = new FormControl('', { nonNullable: true });
   readonly categoryControl = new FormControl<number | null>(null);
+  readonly sizeControl = new FormControl<string | null>(null);
+  readonly colorControl = new FormControl<string | null>(null);
+  readonly inStockControl = new FormControl(false, { nonNullable: true });
 
   categories: ListProductCategoriesQueryDto[] = [];
+  /** veličine i boje koje postoje kod aktivnih varijanti (za filtere) */
+  sizes: string[] = [];
+  colors: string[] = [];
 
   /** zahtjev koji je u toku – novi zahtjev ga otkazuje (stariji odgovor ne smije pregaziti noviji) */
   private loadSubscription?: Subscription;
@@ -52,6 +60,7 @@ export class SearchProductsComponent
 
   ngOnInit(): void {
     this.loadCategories();
+    this.loadVariantOptions();
 
     // 1) adresa → filteri → učitavanje
     this.route.queryParamMap
@@ -59,13 +68,22 @@ export class SearchProductsComponent
       .subscribe((params) => {
         const search = params.get('search') ?? '';
         const categoryId = toPositiveInt(params.get('categoryId'));
+        const size = params.get('size') || null;
+        const color = params.get('color') || null;
+        const inStock = params.get('inStock') === 'true';
 
         // emitEvent: false → ne pokreće valueChanges ispod (nema petlje adresa ↔ forma)
         this.searchControl.setValue(search, { emitEvent: false });
         this.categoryControl.setValue(categoryId, { emitEvent: false });
+        this.sizeControl.setValue(size, { emitEvent: false });
+        this.colorControl.setValue(color, { emitEvent: false });
+        this.inStockControl.setValue(inStock, { emitEvent: false });
 
         this.request.search = search || null;
         this.request.categoryId = categoryId;
+        this.request.size = size;
+        this.request.color = color;
+        this.request.inStockOnly = inStock || null;
         this.request.paging.page = 1;
         this.loadPagedData();
       });
@@ -84,6 +102,21 @@ export class SearchProductsComponent
     this.categoryControl.valueChanges
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((categoryId) => this.updateUrl({ categoryId }));
+
+    // 4) veličina, boja, samo na stanju → adresa
+    this.sizeControl.valueChanges
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((size) => this.updateUrl({ size }));
+    this.colorControl.valueChanges
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((color) => this.updateUrl({ color }));
+    this.inStockControl.valueChanges
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((inStock) => this.updateUrl({ inStock: inStock || null }));
+  }
+
+  get hasFilters(): boolean {
+    return !!(this.request.search || this.request.categoryId || this.request.size || this.request.color || this.request.inStockOnly);
   }
 
   protected loadPagedData(): void {
@@ -103,7 +136,7 @@ export class SearchProductsComponent
   }
 
   clearFilters(): void {
-    this.updateUrl({ search: null, categoryId: null });
+    this.updateUrl({ search: null, categoryId: null, size: null, color: null, inStock: null });
   }
 
   private loadCategories(): void {
@@ -115,6 +148,20 @@ export class SearchProductsComponent
         next: (response) => (this.categories = response.items),
         // bez kategorija pretraga i dalje radi – filter samo ostaje prazan
         error: (err) => console.error('Load categories error:', err)
+      });
+  }
+
+  private loadVariantOptions(): void {
+    this.variantsApi
+      .options()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (options) => {
+          this.sizes = options.sizes;
+          this.colors = options.colors;
+        },
+        // bez opcija pretraga i dalje radi – filteri samo ostaju prazni
+        error: (err) => console.error('Load variant options error:', err)
       });
   }
 
