@@ -1,0 +1,40 @@
+@use '../../../admin-page';
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 8px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+/* tri polja u redu (veličina, boja, dimenzija) */
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+
+  &.two {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.error-banner {
+  @include admin-page.error-banner;
+}
+
+.form-error {
+  margin: 0 0 12px;
+  color: #c62828;
+  font-size: 13px;
+}
+
+@media (max-width: 480px) {
+  .row,
+  .row.two {
+    grid-template-columns: 1fr;
+  }
+}

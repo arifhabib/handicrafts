@@ -372,6 +372,18 @@
     "DELETED": "Variant deleted.",
     "DELETE_MESSAGE": "Are you sure you want to delete the variant \"{{name}}\"?",
     "ERROR_LOAD": "Error loading the variant.",
+    "FORM": {
+      "CREATE_TITLE": "New variant",
+      "EDIT_TITLE": "Edit variant",
+      "PRODUCT": "Product",
+      "SIZE": "Size",
+      "COLOR": "Color",
+      "DIMENSION": "Dimension",
+      "PRICE": "Price",
+      "STOCK": "Stock",
+      "SIZE_COLOR_OR_DIMENSION": "Enter a size, color or dimension.",
+      "IS_ENABLED": "Active (visible to customers)"
+    },
     "TABLE": {
       "PRODUCT": "Product",
       "SIZE": "Size",

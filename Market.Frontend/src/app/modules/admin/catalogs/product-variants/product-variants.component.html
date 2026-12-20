@@ -26,6 +26,10 @@
           <mat-option [value]="false">{{ 'PRODUCT_VARIANTS.DISABLED' | translate }}</mat-option>
         </mat-select>
       </mat-form-field>
+            <button mat-raised-button color="primary" type="button" (click)="onCreate()">
+        <mat-icon>add</mat-icon>
+        {{ 'PRODUCT_VARIANTS.NEW' | translate }}
+      </button>
     </div>
   </div>
 
@@ -89,6 +93,9 @@
         <ng-container matColumnDef="actions">
           <th mat-header-cell *matHeaderCellDef>{{ 'COMMON.ACTIONS' | translate }}</th>
           <td mat-cell *matCellDef="let v">
+            <button mat-icon-button color="primary" type="button" (click)="onEdit(v)" [matTooltip]="'COMMON.EDIT' | translate">
+              <mat-icon>edit</mat-icon>
+            </button>
             <!-- (click): poziva metodu iz .ts -->
             <button mat-icon-button color="warn" type="button" (click)="onDelete(v)" [matTooltip]="'COMMON.DELETE' | translate">
               <mat-icon>delete</mat-icon>

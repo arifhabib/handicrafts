@@ -15,7 +15,8 @@ import { getErrorMessage } from '../../../../core/interceptors/error-logging-int
 import { ToasterService } from '../../../../core/services/toaster.service';
 import { DialogHelperService } from '../../../shared/services/dialog-helper.service';
 import { DialogButton } from '../../../shared/models/dialog-config.model';
-
+import { MatDialog } from '@angular/material/dialog';
+import { ProductVariantDialogData, ProductVariantUpsertComponent } from './product-variant-upsert/product-variant-upsert.component';
 /**
  * Varijante proizvoda – lista (/admin/product-variants).
  * Filter po proizvodu i statusu, straničenje, brisanje uz potvrdu.
@@ -37,6 +38,7 @@ export class ProductVariantsComponent
   private toaster = inject(ToasterService);
   private translate = inject(TranslateService);
   private destroyRef = inject(DestroyRef);
+    private dialog = inject(MatDialog);
 
   // kolone tabele, ovim redom (imena se poklapaju sa matColumnDef u HTML-u)
   readonly displayedColumns = ['productName', 'size', 'color', 'dimension', 'price', 'stockQuantity', 'isEnabled', 'actions'];
@@ -101,6 +103,27 @@ export class ProductVariantsComponent
         error: (err) => {
           this.stopLoading();
           this.toaster.error(getErrorMessage(err));
+        }
+      });
+  }
+
+    onCreate(): void {
+    this.openDialog({ mode: 'create', products: this.products }, 'PRODUCT_VARIANTS.CREATED');
+  }
+
+  onEdit(variant: ListProductVariantsQueryDto): void {
+    this.openDialog({ mode: 'edit', id: variant.id, products: this.products }, 'PRODUCT_VARIANTS.UPDATED');
+  }
+
+  /** Otvori dijalog; kad se zatvori sa true (snimljeno) → toast i osvježi listu. */
+  private openDialog(data: ProductVariantDialogData, successKey: string): void {
+    this.dialog
+      .open(ProductVariantUpsertComponent, { width: '600px', maxWidth: '95vw', data })
+      .afterClosed()
+      .subscribe((saved: boolean) => {
+        if (saved) {
+          this.toaster.success(this.translate.instant(successKey));
+          this.loadPagedData();
         }
       });
   }

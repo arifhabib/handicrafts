@@ -372,6 +372,18 @@
     "DELETED": "Varijanta je obrisana.",
     "DELETE_MESSAGE": "Da li ste sigurni da želite obrisati varijantu \"{{name}}\"?",
     "ERROR_LOAD": "Greška pri učitavanju varijante.",
+    "FORM": {
+      "CREATE_TITLE": "Nova varijanta",
+      "EDIT_TITLE": "Uredi varijantu",
+      "PRODUCT": "Proizvod",
+      "SIZE": "Veličina",
+      "COLOR": "Boja",
+      "DIMENSION": "Dimenzija",
+      "PRICE": "Cijena",
+      "STOCK": "Zaliha",
+      "SIZE_COLOR_OR_DIMENSION": "Unesite veličinu, boju ili dimenziju.",
+      "IS_ENABLED": "Aktivna (vidljiva kupcima)"
+    },
     "TABLE": {
       "PRODUCT": "Proizvod",
       "SIZE": "Veličina",

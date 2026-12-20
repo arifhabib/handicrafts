@@ -28,7 +28,7 @@ import {
 import { DesignTemplatesComponent } from './catalogs/design-templates/design-templates.component';
 import { DesignTemplateUpsertComponent } from './catalogs/design-templates/design-template-upsert/design-template-upsert.component';
 import { ProductVariantsComponent } from './catalogs/product-variants/product-variants.component';
-
+import { ProductVariantUpsertComponent } from './catalogs/product-variants/product-variant-upsert/product-variant-upsert.component';
 
 @NgModule({
   declarations: [
@@ -53,6 +53,7 @@ import { ProductVariantsComponent } from './catalogs/product-variants/product-va
     DesignTemplatesComponent,
     DesignTemplateUpsertComponent,
     ProductVariantsComponent,
+    ProductVariantUpsertComponent,
   ],
   imports: [
     AdminRoutingModule,
