@@ -235,7 +235,8 @@
       "PROMOTIONS": "Promocije",
       "EXCHANGE_RATES": "Kursna lista",
       "PERSONALIZATION_TYPES": "Vrste personalizacije",
-      "DESIGN_TEMPLATES": "Gotovi motivi"
+      "DESIGN_TEMPLATES": "Gotovi motivi",
+      "PRODUCT_VARIANTS": "Varijante proizvoda"
     }
   },
   "ADMIN_SETTINGS": {
@@ -357,6 +358,39 @@
       "IMAGE_HINT": "JPG, PNG ili WEBP, najviše {{max}} MB",
       "IMAGE_REQUIRED": "Slika je obavezna.",
       "IS_ENABLED": "Aktivan (vidljiv kupcima)"
+    }
+  },
+  "PRODUCT_VARIANTS": {
+    "TITLE": "Varijante proizvoda",
+    "PRODUCT": "Proizvod",
+    "NEW": "Nova varijanta",
+    "ENABLED": "Aktivna",
+    "DISABLED": "Neaktivna",
+    "NO_DATA": "Nema varijanti za prikaz",
+    "CREATED": "Varijanta je dodana.",
+    "UPDATED": "Varijanta je sačuvana.",
+    "DELETED": "Varijanta je obrisana.",
+    "DELETE_MESSAGE": "Da li ste sigurni da želite obrisati varijantu \"{{name}}\"?",
+    "ERROR_LOAD": "Greška pri učitavanju varijante.",
+    "FORM": {
+      "CREATE_TITLE": "Nova varijanta",
+      "EDIT_TITLE": "Uredi varijantu",
+      "PRODUCT": "Proizvod",
+      "SIZE": "Veličina",
+      "COLOR": "Boja",
+      "DIMENSION": "Dimenzija",
+      "PRICE": "Cijena",
+      "STOCK": "Zaliha",
+      "SIZE_COLOR_OR_DIMENSION": "Unesite veličinu, boju ili dimenziju.",
+      "IS_ENABLED": "Aktivna (vidljiva kupcima)"
+    },
+    "TABLE": {
+      "PRODUCT": "Proizvod",
+      "SIZE": "Veličina",
+      "COLOR": "Boja",
+      "DIMENSION": "Dimenzija",
+      "PRICE": "Cijena",
+      "STOCK": "Zaliha"
     }
   },
   "PRODUCTS": {

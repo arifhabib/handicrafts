@@ -1,0 +1,119 @@
+<div class="container">
+  <!-- Zaglavlje: naslov i filteri -->
+  <div class="header-card">
+    <div class="title-section">
+      <div class="title-icon"><mat-icon>tune</mat-icon></div>
+      <h1>{{ 'PRODUCT_VARIANTS.TITLE' | translate }}</h1>
+    </div>
+
+    <div class="actions">
+      <!-- filter po proizvodu: [formControl] veže dropdown za productControl iz .ts -->
+      <mat-form-field appearance="outline" subscriptSizing="dynamic" class="filter-field">
+        <mat-label>{{ 'PRODUCT_VARIANTS.PRODUCT' | translate }}</mat-label>
+        <mat-select [formControl]="productControl">
+          <mat-option [value]="null">{{ 'COMMON.ALL' | translate }}</mat-option>
+          @for (product of products; track product.id) {
+            <mat-option [value]="product.id">{{ product.name }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" subscriptSizing="dynamic" class="status-field">
+        <mat-label>{{ 'COMMON.STATUS' | translate }}</mat-label>
+        <mat-select [formControl]="enabledControl">
+          <mat-option [value]="null">{{ 'COMMON.ALL' | translate }}</mat-option>
+          <mat-option [value]="true">{{ 'PRODUCT_VARIANTS.ENABLED' | translate }}</mat-option>
+          <mat-option [value]="false">{{ 'PRODUCT_VARIANTS.DISABLED' | translate }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+            <button mat-raised-button color="primary" type="button" (click)="onCreate()">
+        <mat-icon>add</mat-icon>
+        {{ 'PRODUCT_VARIANTS.NEW' | translate }}
+      </button>
+    </div>
+  </div>
+
+  @if (isLoading && items.length === 0) {
+    <app-fit-table-skeleton [rows]="3" [columns]="7" [showActions]="true" />
+  } @else if (errorMessage) {
+    <div class="state">
+      <mat-icon class="error-icon">error_outline</mat-icon>
+      <p>{{ errorMessage }}</p>
+      <button mat-stroked-button color="primary" type="button" (click)="loadPagedData()">
+        <mat-icon>refresh</mat-icon>
+        {{ 'COMMON.RETRY' | translate }}
+      </button>
+    </div>
+  } @else {
+    <div class="table-card">
+      <!-- [dataSource]="items": tabela crta jedan red za svaki element iz items -->
+      <table mat-table [dataSource]="items" [class.loading]="isLoading">
+
+        <ng-container matColumnDef="productName">
+          <th mat-header-cell *matHeaderCellDef>{{ 'PRODUCT_VARIANTS.TABLE.PRODUCT' | translate }}</th>
+          <td mat-cell *matCellDef="let v"><span class="name">{{ v.productName }}</span></td>
+        </ng-container>
+
+        <!-- ?? '–' : ako je null, prikaži crticu -->
+        <ng-container matColumnDef="size">
+          <th mat-header-cell *matHeaderCellDef>{{ 'PRODUCT_VARIANTS.TABLE.SIZE' | translate }}</th>
+          <td mat-cell *matCellDef="let v">{{ v.size ?? '–' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="color">
+          <th mat-header-cell *matHeaderCellDef>{{ 'PRODUCT_VARIANTS.TABLE.COLOR' | translate }}</th>
+          <td mat-cell *matCellDef="let v">{{ v.color ?? '–' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="dimension">
+          <th mat-header-cell *matHeaderCellDef>{{ 'PRODUCT_VARIANTS.TABLE.DIMENSION' | translate }}</th>
+          <td mat-cell *matCellDef="let v">{{ v.dimension ?? '–' }}</td>
+        </ng-container>
+
+        <!-- | number: '1.2-2' : uvijek 2 decimale (25 → 25,00) -->
+        <ng-container matColumnDef="price">
+          <th mat-header-cell *matHeaderCellDef>{{ 'PRODUCT_VARIANTS.TABLE.PRICE' | translate }}</th>
+          <td mat-cell *matCellDef="let v">{{ v.price | number: '1.2-2' }} KM</td>
+        </ng-container>
+
+        <ng-container matColumnDef="stockQuantity">
+          <th mat-header-cell *matHeaderCellDef>{{ 'PRODUCT_VARIANTS.TABLE.STOCK' | translate }}</th>
+          <td mat-cell *matCellDef="let v">{{ v.stockQuantity }} kom </td>
+        </ng-container>
+
+        <ng-container matColumnDef="isEnabled">
+          <th mat-header-cell *matHeaderCellDef>{{ 'COMMON.STATUS' | translate }}</th>
+          <td mat-cell *matCellDef="let v">
+            <mat-icon [class.icon-active]="v.isEnabled" [class.icon-inactive]="!v.isEnabled">
+              {{ v.isEnabled ? 'check_circle' : 'cancel' }}
+            </mat-icon>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef>{{ 'COMMON.ACTIONS' | translate }}</th>
+          <td mat-cell *matCellDef="let v">
+            <button mat-icon-button color="primary" type="button" (click)="onEdit(v)" [matTooltip]="'COMMON.EDIT' | translate">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <!-- (click): poziva metodu iz .ts -->
+            <button mat-icon-button color="warn" type="button" (click)="onDelete(v)" [matTooltip]="'COMMON.DELETE' | translate">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+        <tr class="mat-row" *matNoDataRow>
+          <td class="mat-cell no-data" [attr.colspan]="displayedColumns.length">
+            {{ 'PRODUCT_VARIANTS.NO_DATA' | translate }}
+          </td>
+        </tr>
+      </table>
+
+      <app-fit-paginator-bar [vm]="this" />
+    </div>
+  }
+</div>
