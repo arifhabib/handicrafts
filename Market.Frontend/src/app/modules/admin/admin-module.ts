@@ -27,6 +27,7 @@ import {
 } from './catalogs/personalization-types/personalization-type-upsert/personalization-type-upsert.component';
 import { DesignTemplatesComponent } from './catalogs/design-templates/design-templates.component';
 import { DesignTemplateUpsertComponent } from './catalogs/design-templates/design-template-upsert/design-template-upsert.component';
+import { ProductVariantsComponent } from './catalogs/product-variants/product-variants.component';
 
 
 @NgModule({
@@ -51,6 +52,7 @@ import { DesignTemplateUpsertComponent } from './catalogs/design-templates/desig
     PersonalizationTypeUpsertComponent,
     DesignTemplatesComponent,
     DesignTemplateUpsertComponent,
+    ProductVariantsComponent,
   ],
   imports: [
     AdminRoutingModule,

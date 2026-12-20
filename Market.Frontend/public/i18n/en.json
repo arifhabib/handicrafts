@@ -235,7 +235,8 @@
       "PROMOTIONS": "Promotions",
       "EXCHANGE_RATES": "Exchange rates",
       "PERSONALIZATION_TYPES": "Personalization types",
-      "DESIGN_TEMPLATES": "Design templates"
+      "DESIGN_TEMPLATES": "Design templates",
+      "PRODUCT_VARIANTS": "Product variants"
     }
   },
   "ADMIN_SETTINGS": {
@@ -357,6 +358,27 @@
       "IMAGE_HINT": "JPG, PNG or WEBP, up to {{max}} MB",
       "IMAGE_REQUIRED": "Image is required.",
       "IS_ENABLED": "Active (visible to customers)"
+    }
+  },
+  "PRODUCT_VARIANTS": {
+    "TITLE": "Product variants",
+    "PRODUCT": "Product",
+    "NEW": "New variant",
+    "ENABLED": "Active",
+    "DISABLED": "Inactive",
+    "NO_DATA": "No variants to show",
+    "CREATED": "Variant added.",
+    "UPDATED": "Variant saved.",
+    "DELETED": "Variant deleted.",
+    "DELETE_MESSAGE": "Are you sure you want to delete the variant \"{{name}}\"?",
+    "ERROR_LOAD": "Error loading the variant.",
+    "TABLE": {
+      "PRODUCT": "Product",
+      "SIZE": "Size",
+      "COLOR": "Color",
+      "DIMENSION": "Dimension",
+      "PRICE": "Price",
+      "STOCK": "Stock"
     }
   },
   "PRODUCTS": {
