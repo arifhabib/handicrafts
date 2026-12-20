@@ -25,6 +25,9 @@ public sealed class GetCatalogHomeQueryDtoProduct
 
     /// <summary>Relative image URL (e.g. <c>/uploads/products/{guid}.webp</c>) or null.</summary>
     public required string? ImageUrl { get; init; }
+
+    /// <summary>True when the product has enabled variants (size, color, dimension) to choose from.</summary>
+    public required bool HasVariants { get; init; }
 }
 
 public sealed class GetCatalogHomeQueryDtoPromotion

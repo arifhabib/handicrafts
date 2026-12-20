@@ -10,6 +10,9 @@ public sealed class ListProductsQueryDto
     public required string CategoryName { get; set; } //<-- treba poboljsati
     public required bool IsEnabled { get; init; }
 
+    /// <summary>True when the product has enabled variants (size, color, dimension) to choose from.</summary>
+    public required bool HasVariants { get; init; }
+
     /// <summary>Relative image URL (e.g. <c>/uploads/products/{guid}.webp</c>) or null.</summary>
     public required string? ImageUrl { get; init; }
 }

@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { CartService } from '../../../../core/services/cart/cart.service';
-import { CART_MAX_QUANTITY, CartItem } from '../../../../core/services/cart/cart.models';
+import { CART_MAX_QUANTITY, CartItem, cartItemKey } from '../../../../core/services/cart/cart.models';
 
 /**
  * Lista stavki korpe sa izmjenom količine i uklanjanjem.
@@ -16,28 +16,30 @@ import { CART_MAX_QUANTITY, CartItem } from '../../../../core/services/cart/cart
 export class CartItemsComponent {
   protected cart = inject(CartService);
   protected readonly maxQuantity = CART_MAX_QUANTITY;
+  /** ključ stavke: proizvod + varijanta */
+  protected readonly keyOf = cartItemKey;
 
   increment(item: CartItem): void {
-    this.cart.setQuantity(item.productId, item.quantity + 1);
+    this.cart.setQuantity(cartItemKey(item), item.quantity + 1);
   }
 
   decrement(item: CartItem): void {
-    this.cart.setQuantity(item.productId, item.quantity - 1);
+    this.cart.setQuantity(cartItemKey(item), item.quantity - 1);
   }
 
   /** Upisana količina; servis je ograniči na 1..999. */
   onQuantityChange(item: CartItem, input: HTMLInputElement): void {
     const quantity = input.valueAsNumber; // NaN za prazno polje
     if (Number.isFinite(quantity)) {
-      this.cart.setQuantity(item.productId, quantity);
+      this.cart.setQuantity(cartItemKey(item), quantity);
     }
     // nevažeći unos (prazno, 0, 5000) → polje prikazuje stvarnu količinu iz korpe.
     // Ručno, jer [value] se ne osvježi kad je količina u korpi ostala ista kao prije.
-    const current = this.cart.items().find((i) => i.productId === item.productId);
+    const current = this.cart.items().find((i) => cartItemKey(i) === cartItemKey(item));
     input.value = String(current?.quantity ?? item.quantity);
   }
 
   remove(item: CartItem): void {
-    this.cart.remove(item.productId);
+    this.cart.remove(cartItemKey(item));
   }
 }

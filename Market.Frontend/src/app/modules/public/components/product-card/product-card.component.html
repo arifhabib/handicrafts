@@ -1,16 +1,16 @@
 <mat-card class="product-card" appearance="outlined">
-  <div class="product-image">
+  <a class="product-image" [routerLink]="['/product', product.id]">
     @if (product.imageUrl | apiUrl; as src) {
       <img [src]="src" [alt]="product.name" loading="lazy" />
     } @else {
       <!-- placeholder kad proizvod nema sliku -->
       <mat-icon class="placeholder" aria-hidden="true">inventory_2</mat-icon>
     }
-  </div>
+  </a>
 
   <mat-card-content class="product-body">
     <span class="category">{{ product.categoryName }}</span>
-    <h3 class="name">{{ product.name }}</h3>
+    <h3 class="name"><a [routerLink]="['/product', product.id]">{{ product.name }}</a></h3>
     @if (product.description) {
       <p class="description">{{ product.description }}</p>
     }
@@ -18,7 +18,13 @@
   </mat-card-content>
 
   <mat-card-actions class="product-actions">
-    @if (outOfStock) {
+    @if (product.hasVariants) {
+      <!-- veličinu, boju ili dimenziju kupac bira na stranici proizvoda -->
+      <a mat-stroked-button [routerLink]="['/product', product.id]">
+        <mat-icon>tune</mat-icon>
+        {{ 'PRODUCT_CARD.CHOOSE_OPTIONS' | translate }}
+      </a>
+    } @else if (outOfStock) {
       <span class="out-of-stock">{{ 'PRODUCT_CARD.OUT_OF_STOCK' | translate }}</span>
     } @else {
       <button mat-flat-button type="button" (click)="addToCart()">

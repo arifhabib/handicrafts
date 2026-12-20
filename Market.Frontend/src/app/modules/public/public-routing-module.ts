@@ -7,6 +7,7 @@ import { SearchProductsComponent } from './search-products/search-products.compo
 import { CartPageComponent } from './cart-page/cart-page.component';
 import { CheckoutComponent } from './checkout/checkout.component';
 import { ConverterComponent } from './converter/converter.component';
+import { ProductDetailsComponent } from './product-details/product-details.component';
 import { myAuthData, myAuthGuard } from '../../core/guards/my-auth-guard';
 
 const routes: Routes = [
@@ -28,6 +29,11 @@ const routes: Routes = [
         // Query parametri ostaju (nepoznate pretraga ignoriše); nepoznate rute hvata '**' ispod.
         path: 'products',
         redirectTo: 'search'
+      },
+      {
+        // stranica proizvoda sa izborom varijante
+        path: 'product/:id',
+        component: ProductDetailsComponent
       },
       {
         path: 'cart',

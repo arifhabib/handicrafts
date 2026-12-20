@@ -1,5 +1,5 @@
 <ul class="cart-items">
-  @for (item of cart.items(); track item.productId) {
+  @for (item of cart.items(); track keyOf(item)) {
     <li class="cart-item">
       <div class="thumb">
         @if (item.imageUrl | apiUrl; as src) {
@@ -10,7 +10,10 @@
       </div>
 
       <div class="info">
-        <span class="name">{{ item.name }}</span>
+        <a class="name" [routerLink]="['/product', item.productId]">{{ item.name }}</a>
+        @if (item.variantLabel) {
+          <span class="variant">{{ item.variantLabel }}</span>
+        }
         <span class="unit-price">{{ item.price | money }}</span>
       </div>
 

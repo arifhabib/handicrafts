@@ -125,7 +125,22 @@
     "CTA_TEXT": "Log in to place orders and track them.",
     "CTA_BUTTON": "Log in"
   },
+  "PRODUCT_DETAILS": {
+    "BACK": "Back to search",
+    "NOT_FOUND": "Product not found.",
+    "FROM": "from",
+    "SIZE": "Size",
+    "COLOR": "Color",
+    "DIMENSION": "Dimension",
+    "CHOOSE_OPTIONS": "Choose options to see stock.",
+    "IN_STOCK": "In stock ({{count}} pcs)",
+    "OUT_OF_STOCK": "Out of stock"
+  },
   "SEARCH": {
+    "SIZE_LABEL": "Size",
+    "COLOR_LABEL": "Color",
+    "ALL": "All",
+    "IN_STOCK_ONLY": "In stock only",
     "TITLE": "Product search",
     "SEARCH_LABEL": "Search",
     "SEARCH_PLACEHOLDER": "Product name...",
@@ -136,6 +151,7 @@
     "NO_RESULTS": "No products match your search."
   },
   "PRODUCT_CARD": {
+    "CHOOSE_OPTIONS": "Choose options",
     "ADD_TO_CART": "Add to cart",
     "OUT_OF_STOCK": "Out of stock"
   },

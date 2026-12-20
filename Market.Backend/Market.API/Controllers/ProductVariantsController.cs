@@ -4,6 +4,7 @@ using Market.Application.Modules.Catalog.ProductVariants.Commands.Delete;
 using Market.Application.Modules.Catalog.ProductVariants.Queries.GetById;
 using Market.Application.Modules.Catalog.ProductVariants.Commands.Update;
 using Market.Application.Modules.Catalog.ProductVariants.Queries.List;
+using Market.Application.Modules.Catalog.ProductVariants.Queries.Options;
 
 namespace Market.API.Controllers
 {
@@ -47,5 +48,12 @@ namespace Market.API.Controllers
             return await sender.Send(query, ct);
         }
 
-    }    
+        /// <summary>Sizes and colors for the catalog filters, e.g. <c>GET /ProductVariants/options</c>.</summary>
+        [HttpGet("options")]
+        [AllowAnonymous]
+        public async Task<GetProductVariantOptionsQueryDto> Options(CancellationToken ct)
+        {
+            return await sender.Send(new GetProductVariantOptionsQuery(), ct);
+        }
+    }
 }
