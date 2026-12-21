@@ -16,6 +16,11 @@ import {
 } from '../../../../../api-services/product-categories/product-categories-api.model';
 import {allItemsPaging} from '../../../../../core/models/paging/paging-utils';
 import {applyServerErrors} from '../../../../../core/forms/server-errors';
+import {PersonalizationTypesApiService} from '../../../../../api-services/personalization-types/personalization-types-api.service';
+import {
+  ListPersonalizationTypesQueryDto,
+  ListPersonalizationTypesRequest
+} from '../../../../../api-services/personalization-types/personalization-types-api.model';
 
 @Component({
   selector: 'app-products-add',
@@ -30,6 +35,7 @@ export class ProductsAddComponent
 
   private api = inject(ProductsApiService);
   private categoriesApi = inject(ProductCategoriesApiService);
+  private typesApi = inject(PersonalizationTypesApiService);
   protected formService = inject(ProductFormService);
   private router = inject(Router);
   private toaster = inject(ToasterService);
@@ -37,10 +43,12 @@ export class ProductsAddComponent
   private destroyRef = inject(DestroyRef);
 
   categories: ListProductCategoriesQueryDto[] = [];
+  personalizationTypes: ListPersonalizationTypesQueryDto[] = [];
 
   ngOnInit(): void {
     this.initForm(false); // Add mode
     this.loadCategories();
+    this.loadPersonalizationTypes();
   }
 
   protected loadData(): void {
@@ -61,6 +69,7 @@ export class ProductsAddComponent
       price: value.price ?? 0,
       stockQuantity: value.stockQuantity ?? 0,
       categoryId: value.categoryId ?? 0,
+      personalizationTypeId: value.personalizationTypeId,
       isEnabled: value.isEnabled
     };
 
@@ -92,6 +101,20 @@ export class ProductsAddComponent
           this.toaster.error(this.translate.instant('PRODUCTS.DIALOGS.ERROR_LOAD_CATEGORIES'));
           console.error('Load categories error:', err);
         }
+      });
+  }
+
+  /** Samo aktivne vrste – onemogućena se ne može dodijeliti proizvodu (backend vraća 409). */
+  private loadPersonalizationTypes(): void {
+    const request = new ListPersonalizationTypesRequest();
+    request.onlyEnabled = true;
+    request.paging.pageSize = 100;
+    this.typesApi
+      .list(request)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (response) => (this.personalizationTypes = response.items),
+        error: (err) => console.error('Load personalization types error:', err)
       });
   }
 

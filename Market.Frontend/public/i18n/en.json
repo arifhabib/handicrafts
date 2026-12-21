@@ -126,6 +126,8 @@
     "CTA_BUTTON": "Log in"
   },
   "PRODUCT_DETAILS": {
+    "PERSONALIZE": "Personalize",
+    "PERSONALIZATION_NOTE": "Personalized product ({{type}}): in the next step you add your own text, image or a ready-made design. Production takes {{days}} days after the order is confirmed.",
     "BACK": "Back to search",
     "NOT_FOUND": "Product not found.",
     "FROM": "from",
@@ -135,6 +137,25 @@
     "CHOOSE_OPTIONS": "Choose options to see stock.",
     "IN_STOCK": "In stock ({{count}} pcs)",
     "OUT_OF_STOCK": "Out of stock"
+  },
+  "DESIGNER": {
+    "TITLE": "Personalize: {{name}}",
+    "STEP_OPTIONS": "Product and options",
+    "STEP_DESIGN": "Design",
+    "STEP_REVIEW": "Review",
+    "PRODUCT": "Product",
+    "OPTIONS": "Options",
+    "PERSONALIZATION": "Personalization",
+    "PRODUCTION_DAYS": "production {{days}} days",
+    "CUSTOMER_ADDS": "You add",
+    "TEXT": "text",
+    "IMAGE_OR_TEMPLATE": "an image or a ready-made design",
+    "PRICE": "Price",
+    "CHANGE_OPTIONS": "Change options",
+    "NEXT": "Next",
+    "BACK": "Back",
+    "COMING_SOON": "This step is coming soon.",
+    "NOT_PERSONALIZABLE": "This product is not personalized."
   },
   "SEARCH": {
     "SIZE_LABEL": "Size",
@@ -151,6 +172,7 @@
     "NO_RESULTS": "No products match your search."
   },
   "PRODUCT_CARD": {
+    "PERSONALIZE": "Personalize",
     "CHOOSE_OPTIONS": "Choose options",
     "ADD_TO_CART": "Add to cart",
     "OUT_OF_STOCK": "Out of stock"
@@ -440,6 +462,9 @@
       "LOADING": "Loading product..."
     },
     "FORM": {
+      "PERSONALIZATION_TYPE": "Personalization",
+      "NO_PERSONALIZATION": "No personalization",
+      "PERSONALIZATION_HINT": "Customers order a personalized product through the designer.",
       "NAME": "Product Name",
       "NAME_PLACEHOLDER": "Enter product name",
       "DESCRIPTION": "Description",

@@ -18,7 +18,13 @@
   </mat-card-content>
 
   <mat-card-actions class="product-actions">
-    @if (product.hasVariants) {
+    @if (product.isPersonalizable) {
+      <!-- personalizovani proizvod se ne dodaje direktno: prvo dizajn -->
+      <a mat-flat-button [routerLink]="['/product', product.id]">
+        <mat-icon>brush</mat-icon>
+        {{ 'PRODUCT_CARD.PERSONALIZE' | translate }}
+      </a>
+    } @else if (product.hasVariants) {
       <!-- veličinu, boju ili dimenziju kupac bira na stranici proizvoda -->
       <a mat-stroked-button [routerLink]="['/product', product.id]">
         <mat-icon>tune</mat-icon>

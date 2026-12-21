@@ -40,6 +40,8 @@ export interface GetCatalogHomeQueryDtoProduct {
   imageUrl: string | null;
   /** proizvod ima varijante (veličina, boja, dimenzija) */
   hasVariants: boolean;
+  /** personalizovani proizvod – naručuje se kroz dizajner */
+  isPersonalizable: boolean;
 }
 
 export interface GetCatalogHomeQueryDtoPromotion {

@@ -1,0 +1,105 @@
+<div class="designer-page">
+  @if (isLoading) {
+    <div class="state">
+      <mat-spinner diameter="48"></mat-spinner>
+    </div>
+  } @else if (errorMessage || !product) {
+    <div class="state">
+      <mat-icon class="state-icon error">error_outline</mat-icon>
+      <p>{{ (errorMessage ?? 'PRODUCT_DETAILS.NOT_FOUND') | translate }}</p>
+      <a mat-stroked-button routerLink="/search">
+        <mat-icon>arrow_back</mat-icon>
+        {{ 'PRODUCT_DETAILS.BACK' | translate }}
+      </a>
+    </div>
+  } @else {
+    <h1 class="page-title">
+      <mat-icon>brush</mat-icon>
+      {{ 'DESIGNER.TITLE' | translate: { name: product.name } }}
+    </h1>
+
+    <mat-stepper [linear]="true" #stepper>
+      <!-- KORAK 1: proizvod i opcije -->
+      <mat-step [label]="'DESIGNER.STEP_OPTIONS' | translate" [completed]="true">
+        <div class="step-card">
+          <div class="summary">
+            <div class="thumb">
+              @if (product.imageUrl | apiUrl; as src) {
+                <img [src]="src" [alt]="product.name" />
+              } @else {
+                <mat-icon aria-hidden="true">inventory_2</mat-icon>
+              }
+            </div>
+
+            <dl>
+              <dt>{{ 'DESIGNER.PRODUCT' | translate }}</dt>
+              <dd>{{ product.name }}</dd>
+
+              @if (variantLabel) {
+                <dt>{{ 'DESIGNER.OPTIONS' | translate }}</dt>
+                <dd>{{ variantLabel }}</dd>
+              }
+
+              <dt>{{ 'CART.QUANTITY' | translate }}</dt>
+              <dd>{{ quantity }}</dd>
+
+              <dt>{{ 'DESIGNER.PERSONALIZATION' | translate }}</dt>
+              <dd>
+                {{ personalizationType?.name }}
+                <span class="muted">
+                  ({{ 'DESIGNER.PRODUCTION_DAYS' | translate: { days: personalizationType?.productionDays } }})
+                </span>
+              </dd>
+
+              <dt>{{ 'DESIGNER.CUSTOMER_ADDS' | translate }}</dt>
+              <dd>
+                @if (personalizationType?.allowsText) {
+                  <span class="chip">{{ 'DESIGNER.TEXT' | translate }}</span>
+                }
+                @if (personalizationType?.allowsImage) {
+                  <span class="chip">{{ 'DESIGNER.IMAGE_OR_TEMPLATE' | translate }}</span>
+                }
+              </dd>
+
+              <dt>{{ 'DESIGNER.PRICE' | translate }}</dt>
+              <dd class="price">{{ unitPrice | money }} × {{ quantity }}</dd>
+            </dl>
+          </div>
+
+          <div class="step-actions">
+            <a mat-stroked-button [routerLink]="['/product', product.id]">
+              <mat-icon>edit</mat-icon>
+              {{ 'DESIGNER.CHANGE_OPTIONS' | translate }}
+            </a>
+            <button mat-flat-button type="button" matStepperNext>
+              {{ 'DESIGNER.NEXT' | translate }}
+              <mat-icon iconPositionEnd>arrow_forward</mat-icon>
+            </button>
+          </div>
+        </div>
+      </mat-step>
+
+      <!-- KORAK 2: dizajn (tekst, slika ili gotov motiv) – #10 -->
+      <mat-step [label]="'DESIGNER.STEP_DESIGN' | translate">
+        <div class="step-card placeholder">
+          <mat-icon>design_services</mat-icon>
+          <p>{{ 'DESIGNER.COMING_SOON' | translate }}</p>
+          <div class="step-actions">
+            <button mat-stroked-button type="button" matStepperPrevious>
+              <mat-icon>arrow_back</mat-icon>
+              {{ 'DESIGNER.BACK' | translate }}
+            </button>
+          </div>
+        </div>
+      </mat-step>
+
+      <!-- KORAK 3: pregled i cijena – #10 -->
+      <mat-step [label]="'DESIGNER.STEP_REVIEW' | translate">
+        <div class="step-card placeholder">
+          <mat-icon>visibility</mat-icon>
+          <p>{{ 'DESIGNER.COMING_SOON' | translate }}</p>
+        </div>
+      </mat-step>
+    </mat-stepper>
+  }
+</div>

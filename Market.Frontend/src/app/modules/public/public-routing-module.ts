@@ -8,6 +8,7 @@ import { CartPageComponent } from './cart-page/cart-page.component';
 import { CheckoutComponent } from './checkout/checkout.component';
 import { ConverterComponent } from './converter/converter.component';
 import { ProductDetailsComponent } from './product-details/product-details.component';
+import { DesignerComponent } from './designer/designer.component';
 import { myAuthData, myAuthGuard } from '../../core/guards/my-auth-guard';
 
 const routes: Routes = [
@@ -34,6 +35,11 @@ const routes: Routes = [
         // stranica proizvoda sa izborom varijante
         path: 'product/:id',
         component: ProductDetailsComponent
+      },
+      {
+        // dizajner personalizovanog proizvoda (koraci: opcije → dizajn → pregled)
+        path: 'personalize/:id',
+        component: DesignerComponent
       },
       {
         path: 'cart',

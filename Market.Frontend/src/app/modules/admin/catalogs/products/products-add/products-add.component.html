@@ -88,6 +88,19 @@
         </mat-form-field>
       </div>
 
+      <!-- Personalizacija (opciono): proizvod sa vrstom se naručuje kroz dizajner -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>{{ 'PRODUCTS.FORM.PERSONALIZATION_TYPE' | translate }}</mat-label>
+        <mat-select formControlName="personalizationTypeId">
+          <mat-option [value]="null">{{ 'PRODUCTS.FORM.NO_PERSONALIZATION' | translate }}</mat-option>
+          @for (type of personalizationTypes; track type.id) {
+            <mat-option [value]="type.id">{{ type.name }}</mat-option>
+          }
+        </mat-select>
+        <mat-icon matSuffix>brush</mat-icon>
+        <mat-hint>{{ 'PRODUCTS.FORM.PERSONALIZATION_HINT' | translate }}</mat-hint>
+      </mat-form-field>
+
       <!-- Stock and Enabled Row -->
       <div class="form-row">
         <mat-form-field appearance="outline" class="half-width">

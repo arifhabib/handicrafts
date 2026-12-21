@@ -126,6 +126,8 @@
     "CTA_BUTTON": "Prijavite se"
   },
   "PRODUCT_DETAILS": {
+    "PERSONALIZE": "Personaliziraj",
+    "PERSONALIZATION_NOTE": "Personalizovani proizvod ({{type}}): u sljedećem koraku dodajete svoj tekst, sliku ili gotov motiv. Rok izrade je {{days}} dana od potvrde narudžbe.",
     "BACK": "Nazad na pretragu",
     "NOT_FOUND": "Proizvod nije pronađen.",
     "FROM": "od",
@@ -135,6 +137,25 @@
     "CHOOSE_OPTIONS": "Odaberite opcije da vidite zalihu.",
     "IN_STOCK": "Na stanju ({{count}} kom)",
     "OUT_OF_STOCK": "Nema na stanju"
+  },
+  "DESIGNER": {
+    "TITLE": "Personalizacija: {{name}}",
+    "STEP_OPTIONS": "Proizvod i opcije",
+    "STEP_DESIGN": "Dizajn",
+    "STEP_REVIEW": "Pregled",
+    "PRODUCT": "Proizvod",
+    "OPTIONS": "Opcije",
+    "PERSONALIZATION": "Personalizacija",
+    "PRODUCTION_DAYS": "rok izrade {{days}} dana",
+    "CUSTOMER_ADDS": "Dodajete",
+    "TEXT": "tekst",
+    "IMAGE_OR_TEMPLATE": "sliku ili gotov motiv",
+    "PRICE": "Cijena",
+    "CHANGE_OPTIONS": "Promijeni opcije",
+    "NEXT": "Dalje",
+    "BACK": "Nazad",
+    "COMING_SOON": "Ovaj korak dolazi uskoro.",
+    "NOT_PERSONALIZABLE": "Ovaj proizvod se ne personalizira."
   },
   "SEARCH": {
     "SIZE_LABEL": "Veličina",
@@ -151,6 +172,7 @@
     "NO_RESULTS": "Nema proizvoda koji odgovaraju pretrazi."
   },
   "PRODUCT_CARD": {
+    "PERSONALIZE": "Personaliziraj",
     "CHOOSE_OPTIONS": "Odaberi opcije",
     "ADD_TO_CART": "Dodaj u korpu",
     "OUT_OF_STOCK": "Nema na stanju"
@@ -440,6 +462,9 @@
       "LOADING": "Učitavanje proizvoda..."
     },
     "FORM": {
+      "PERSONALIZATION_TYPE": "Personalizacija",
+      "NO_PERSONALIZATION": "Bez personalizacije",
+      "PERSONALIZATION_HINT": "Personalizovani proizvod kupac naručuje kroz dizajner.",
       "NAME": "Naziv Proizvoda",
       "NAME_PLACEHOLDER": "Unesite naziv proizvoda",
       "DESCRIPTION": "Opis",

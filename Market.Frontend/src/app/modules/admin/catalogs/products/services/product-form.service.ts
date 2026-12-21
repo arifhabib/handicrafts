@@ -12,6 +12,8 @@ export interface ProductForm {
   price: FormControl<number | null>;
   stockQuantity: FormControl<number | null>;
   categoryId: FormControl<number | null>;
+  /** null = obični proizvod (bez personalizacije) */
+  personalizationTypeId: FormControl<number | null>;
   isEnabled: FormControl<boolean>;
 }
 
@@ -61,6 +63,7 @@ export class ProductFormService {
       categoryId: new FormControl<number | null>(product?.categoryId ?? null, [
         Validators.required
       ]),
+      personalizationTypeId: new FormControl<number | null>(product?.personalizationTypeId ?? null),
       isEnabled: new FormControl(product?.isEnabled ?? true, { nonNullable: true })
     });
   }

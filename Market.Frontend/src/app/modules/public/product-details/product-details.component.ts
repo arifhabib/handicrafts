@@ -1,6 +1,6 @@
 import { Component, DestroyRef, inject, OnInit } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { forkJoin } from 'rxjs';
 import { ProductsApiService } from '../../../api-services/products/products-api.service';
@@ -34,6 +34,7 @@ type Attribute = 'size' | 'color' | 'dimension';
 })
 export class ProductDetailsComponent implements OnInit {
   private route = inject(ActivatedRoute);
+  private router = inject(Router);
   private productsApi = inject(ProductsApiService);
   private variantsApi = inject(ProductVariantsApiService);
   private cart = inject(CartService);
@@ -165,6 +166,21 @@ export class ProductDetailsComponent implements OnInit {
       variant ? { id: variant.id, label: this.label(variant), price: variant.price } : null
     );
     this.toaster.success(this.translate.instant('CART.ADDED', { name: this.product.name }), 2000);
+  }
+
+  /** personalizovani proizvod: ne ide direktno u korpu, nego kroz dizajner */
+  get isPersonalizable(): boolean {
+    return !!this.product?.personalizationTypeId;
+  }
+
+  /** U dizajner sa odabranom varijantom i količinom (u adresi, da refresh ne izgubi izbor). */
+  personalize(): void {
+    if (!this.product || !this.canAddToCart) {
+      return;
+    }
+    this.router.navigate(['/personalize', this.product.id], {
+      queryParams: { variantId: this.selectedVariant?.id ?? null, quantity: this.quantity }
+    });
   }
 
   /** "M / crna" ili "20 x 30 cm" */
