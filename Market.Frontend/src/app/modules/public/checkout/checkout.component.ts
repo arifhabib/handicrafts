@@ -86,6 +86,12 @@ export class CheckoutComponent extends BaseComponent implements OnInit {
     if (this.cart.isEmpty() || this.isLoading) {
       return;
     }
+    // Narudžba za sad šalje samo proizvod i količinu – dizajn bi se izgubio.
+    // Personalizovane stavke stižu u narudžbu u #11.
+    if (this.cart.hasPersonalized()) {
+      this.errorMessage = this.translate.instant('CHECKOUT.PERSONALIZED_NOT_YET');
+      return;
+    }
     if (this.detailsForm.invalid) {
       this.detailsForm.markAllAsTouched();
       return;

@@ -17,6 +17,11 @@ import {
 } from '../../../../../api-services/product-categories/product-categories-api.model';
 import {allItemsPaging} from '../../../../../core/models/paging/paging-utils';
 import {applyServerErrors} from '../../../../../core/forms/server-errors';
+import {PersonalizationTypesApiService} from '../../../../../api-services/personalization-types/personalization-types-api.service';
+import {
+  ListPersonalizationTypesQueryDto,
+  ListPersonalizationTypesRequest
+} from '../../../../../api-services/personalization-types/personalization-types-api.model';
 
 
 @Component({
@@ -32,6 +37,7 @@ export class ProductsEditComponent
 
   private api = inject(ProductsApiService);
   private categoriesApi = inject(ProductCategoriesApiService);
+  private typesApi = inject(PersonalizationTypesApiService);
   protected formService = inject(ProductFormService);
   private route = inject(ActivatedRoute);
   private router = inject(Router);
@@ -41,6 +47,7 @@ export class ProductsEditComponent
 
   productId!: number;
   categories: ListProductCategoriesQueryDto[] = [];
+  personalizationTypes: ListPersonalizationTypesQueryDto[] = [];
   /** slika se mijenja odvojeno od forme (ProductImageComponent) */
   imageUrl: string | null = null;
 
@@ -52,15 +59,22 @@ export class ProductsEditComponent
   protected loadData(): void {
     this.startLoading();
 
-    // Load product and categories in parallel
+    // aktivne vrste personalizacije za dropdown
+    const typesRequest = new ListPersonalizationTypesRequest();
+    typesRequest.onlyEnabled = true;
+    typesRequest.paging.pageSize = 100;
+
+    // Load product, categories and personalization types in parallel
     forkJoin({
       product: this.api.getById(this.productId),
       // dropdown treba SVE kategorije → allItemsPaging (default paging je 10 po stranici)
-      categories: this.categoriesApi.list({ onlyEnabled: true, paging: allItemsPaging })
+      categories: this.categoriesApi.list({ onlyEnabled: true, paging: allItemsPaging }),
+      types: this.typesApi.list(typesRequest)
     })
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
-        next: ({ product, categories }) => {
+        next: ({ product, categories, types }) => {
+          this.personalizationTypes = types.items;
           this.model = product;
           this.imageUrl = product.imageUrl;
           this.categories = categories.items;
@@ -91,6 +105,7 @@ export class ProductsEditComponent
       // PUT traži oba polja (bez njih 400)
       stockQuantity: value.stockQuantity ?? 0,
       categoryId: value.categoryId ?? 0,
+      personalizationTypeId: value.personalizationTypeId,
       isEnabled: value.isEnabled
     };
 

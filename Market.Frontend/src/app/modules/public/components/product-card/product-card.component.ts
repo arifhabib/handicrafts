@@ -18,6 +18,8 @@ export interface ProductCardItem {
   stockQuantity?: number;
   /** ima varijante → umjesto "Dodaj u korpu" ide na stranicu proizvoda da se izabere opcija */
   hasVariants?: boolean;
+  /** personalizovani proizvod → ide na stranicu proizvoda pa u dizajner */
+  isPersonalizable?: boolean;
 }
 
 /**
@@ -39,7 +41,7 @@ export class ProductCardComponent {
 
   get outOfStock(): boolean {
     // proizvod sa varijantama ima zalihu po varijanti – to se vidi na stranici proizvoda
-    return !this.product.hasVariants && this.product.stockQuantity !== undefined && this.product.stockQuantity <= 0;
+    return !this.product.hasVariants && !this.product.isPersonalizable && this.product.stockQuantity !== undefined && this.product.stockQuantity <= 0;
   }
 
   addToCart(): void {

@@ -42,6 +42,15 @@
           <p class="description">{{ product.description }}</p>
         }
 
+        @if (isPersonalizable) {
+          <div class="personalization-note">
+            <mat-icon>brush</mat-icon>
+            <span>
+              {{ 'PRODUCT_DETAILS.PERSONALIZATION_NOTE' | translate: { type: product.personalizationTypeName, days: product.personalizationProductionDays } }}
+            </span>
+          </div>
+        }
+
         <!-- izbor varijante: jedan red dugmadi po obilježju -->
         @for (attribute of attributes; track attribute.key) {
           <div class="attribute">
@@ -94,10 +103,17 @@
             />
           </mat-form-field>
 
-          <button mat-flat-button type="button" [disabled]="!canAddToCart" (click)="addToCart()">
-            <mat-icon>add_shopping_cart</mat-icon>
-            {{ 'PRODUCT_CARD.ADD_TO_CART' | translate }}
-          </button>
+          @if (isPersonalizable) {
+            <button mat-flat-button type="button" [disabled]="!canAddToCart" (click)="personalize()">
+              <mat-icon>brush</mat-icon>
+              {{ 'PRODUCT_DETAILS.PERSONALIZE' | translate }}
+            </button>
+          } @else {
+            <button mat-flat-button type="button" [disabled]="!canAddToCart" (click)="addToCart()">
+              <mat-icon>add_shopping_cart</mat-icon>
+              {{ 'PRODUCT_CARD.ADD_TO_CART' | translate }}
+            </button>
+          }
         </div>
       </div>
     </div>

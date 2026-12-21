@@ -37,6 +37,8 @@ export interface ListProductsQueryDto {
   isEnabled: boolean;
   /** proizvod ima varijante (veličina, boja, dimenzija) – bira se na stranici proizvoda */
   hasVariants: boolean;
+  /** personalizovani proizvod – naručuje se kroz dizajner */
+  isPersonalizable: boolean;
   /** relativna putanja, npr. "/uploads/products/{guid}.webp" (prikaz: pipe apiUrl) ili null */
   imageUrl: string | null;
 }
@@ -56,6 +58,11 @@ export interface GetProductByIdQueryDto {
   isEnabled: boolean;
   /** relativna putanja ili null */
   imageUrl: string | null;
+  /** vrsta personalizacije (npr. Bakrorez) ili null za običan proizvod */
+  personalizationTypeId: number | null;
+  personalizationTypeName: string | null;
+  /** rok izrade personalizacije u danima */
+  personalizationProductionDays: number | null;
 }
 
 /**
@@ -102,6 +109,8 @@ export interface CreateProductCommand {
   /** cijeli broj ≥ 0 */
   stockQuantity: number;
   categoryId: number;
+  /** vrsta personalizacije ili null */
+  personalizationTypeId: number | null;
   isEnabled: boolean;
 }
 
@@ -116,5 +125,7 @@ export interface UpdateProductCommand {
   /** cijeli broj ≥ 0 */
   stockQuantity: number;
   categoryId: number;
+  /** vrsta personalizacije ili null */
+  personalizationTypeId: number | null;
   isEnabled: boolean;
 }

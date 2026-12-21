@@ -126,6 +126,8 @@
     "CTA_BUTTON": "Log in"
   },
   "PRODUCT_DETAILS": {
+    "PERSONALIZE": "Personalize",
+    "PERSONALIZATION_NOTE": "Personalized product ({{type}}): in the next step you add your own text, image or a ready-made design. Production takes {{days}} days after the order is confirmed.",
     "BACK": "Back to search",
     "NOT_FOUND": "Product not found.",
     "FROM": "from",
@@ -135,6 +137,50 @@
     "CHOOSE_OPTIONS": "Choose options to see stock.",
     "IN_STOCK": "In stock ({{count}} pcs)",
     "OUT_OF_STOCK": "Out of stock"
+  },
+  "DESIGNER": {
+    "TITLE": "Personalize: {{name}}",
+    "STEP_OPTIONS": "Product and options",
+    "STEP_DESIGN": "Design",
+    "STEP_REVIEW": "Review",
+    "PRODUCT": "Product",
+    "OPTIONS": "Options",
+    "PERSONALIZATION": "Personalization",
+    "PRODUCTION_DAYS": "production {{days}} days",
+    "CUSTOMER_ADDS": "You add",
+    "TEXT": "text",
+    "IMAGE_OR_TEMPLATE": "an image or a ready-made design",
+    "PRICE": "Price",
+    "CHANGE_OPTIONS": "Change options",
+    "NEXT": "Next",
+    "BACK": "Back",
+    "NOT_PERSONALIZABLE": "This product is not personalized.",
+    "TEXT_TITLE": "Text",
+    "TEXT_LABEL": "Your text",
+    "TEXT_PLACEHOLDER": "e.g. Mostar 2026, a name or a dedication",
+    "IMAGE_TITLE": "Image",
+    "SOURCE_NONE": "No image",
+    "SOURCE_TEMPLATE": "Ready-made design",
+    "SOURCE_IMAGE": "Own image",
+    "LOGIN_FOR_IMAGE": "Sign in to upload your own image. Your design is kept.",
+    "LOGIN": "Sign in",
+    "OWN_IMAGE": "Your image",
+    "CHOOSE_IMAGE": "Choose image",
+    "CHANGE_IMAGE": "Change image",
+    "REMOVE_IMAGE": "Remove",
+    "IMAGE_HINT": "JPEG, PNG or WEBP, up to {{mb}} MB, at least {{min}} px wide.",
+    "IMAGE_FORMAT": "Allowed image formats are JPEG, PNG and WEBP.",
+    "IMAGE_TOO_LARGE": "The image can be at most {{mb}} MB.",
+    "IMAGE_TOO_SMALL": "The image is {{width}} px wide and needs at least {{min}} px. Please send a larger image for good quality.",
+    "DESIGN_REQUIRED": "Add text or an image.",
+    "TEMPLATE_REQUIRED": "Choose a design.",
+    "IMAGE_REQUIRED": "Upload an image or choose another option.",
+    "PREVIEW": "Design preview",
+    "PRODUCT_PRICE": "Product price",
+    "UNIT_PRICE": "Price per item",
+    "TOTAL": "Total",
+    "PRODUCTION": "Production",
+    "PRICE_NOTE": "The shop confirms the final price when you order."
   },
   "SEARCH": {
     "SIZE_LABEL": "Size",
@@ -151,6 +197,7 @@
     "NO_RESULTS": "No products match your search."
   },
   "PRODUCT_CARD": {
+    "PERSONALIZE": "Personalize",
     "CHOOSE_OPTIONS": "Choose options",
     "ADD_TO_CART": "Add to cart",
     "OUT_OF_STOCK": "Out of stock"
@@ -170,7 +217,9 @@
     "ITEMS_COUNT": "Items",
     "TOTAL_QUANTITY": "Total quantity",
     "TOTAL": "Total",
-    "PRICE_NOTE": "Cart prices are for information only; the final amount (with discounts) is calculated when you order."
+    "PRICE_NOTE": "Cart prices are for information only; the final amount (with discounts) is calculated when you order.",
+    "TEMPLATE": "design",
+    "OWN_IMAGE": "own image"
   },
   "CHECKOUT": {
     "TITLE": "Checkout",
@@ -191,7 +240,8 @@
     "DELIVERY_ADDRESS": "Delivery address",
     "ADDRESS_MISSING": "Address or city is missing.",
     "ADD_ADDRESS": "Add them in your profile",
-    "ADDRESS_NOTE": "The order is delivered to the address in your profile (My profile)."
+    "ADDRESS_NOTE": "The order is delivered to the address in your profile (My profile).",
+    "PERSONALIZED_NOT_YET": "Ordering personalized products is not available yet. Remove them from the cart to order the rest."
   },
   "CURRENCY": {
     "SELECT": "Currency for prices",
@@ -440,6 +490,9 @@
       "LOADING": "Loading product..."
     },
     "FORM": {
+      "PERSONALIZATION_TYPE": "Personalization",
+      "NO_PERSONALIZATION": "No personalization",
+      "PERSONALIZATION_HINT": "Customers order a personalized product through the designer.",
       "NAME": "Product Name",
       "NAME_PLACEHOLDER": "Enter product name",
       "DESCRIPTION": "Description",
