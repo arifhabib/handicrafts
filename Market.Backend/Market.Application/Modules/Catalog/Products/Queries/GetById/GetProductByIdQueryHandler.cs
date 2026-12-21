@@ -26,7 +26,10 @@ public class GetProductByIdQueryHandler(IAppDbContext context, IAppCurrentUser c
                 StockQuantity = x.StockQuantity,
                 CategoryName = x.Category!.Name,
                 CategoryId = x.CategoryId,
-                ImageUrl = x.ImageUrl
+                ImageUrl = x.ImageUrl,
+                PersonalizationTypeId = x.PersonalizationTypeId,
+                PersonalizationTypeName = x.PersonalizationType != null ? x.PersonalizationType.Name : null,
+                PersonalizationProductionDays = x.PersonalizationType != null ? x.PersonalizationType.ProductionDays : null
             })
             .FirstOrDefaultAsync(cancellationToken);
 

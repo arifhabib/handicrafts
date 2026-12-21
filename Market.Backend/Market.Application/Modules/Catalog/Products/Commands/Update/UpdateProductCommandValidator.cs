@@ -23,5 +23,9 @@ public sealed class UpdateProductCommandValidator : AbstractValidator<UpdateProd
 
         RuleFor(x => x.CategoryId)
             .GreaterThan(0).WithMessage("Kategorija je obavezna.");
+
+        RuleFor(x => x.PersonalizationTypeId)
+            .GreaterThan(0).WithMessage("Neispravna vrsta personalizacije.")
+            .When(x => x.PersonalizationTypeId is not null);
     }
 }

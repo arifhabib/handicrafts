@@ -181,6 +181,9 @@ namespace Market.Infrastructure.Migrations
                         .HasMaxLength(150)
                         .HasColumnType("nvarchar(150)");
 
+                    b.Property<int?>("PersonalizationTypeId")
+                        .HasColumnType("int");
+
                     b.Property<decimal>("Price")
                         .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
@@ -195,6 +198,8 @@ namespace Market.Infrastructure.Migrations
                     b.HasIndex("Name")
                         .IsUnique()
                         .HasFilter("[IsDeleted] = 0");
+
+                    b.HasIndex("PersonalizationTypeId");
 
                     b.ToTable("Products", (string)null);
                 });
@@ -802,7 +807,14 @@ namespace Market.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("Market.Domain.Entities.Catalog.PersonalizationTypeEntity", "PersonalizationType")
+                        .WithMany()
+                        .HasForeignKey("PersonalizationTypeId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.Navigation("Category");
+
+                    b.Navigation("PersonalizationType");
                 });
 
             modelBuilder.Entity("Market.Domain.Entities.Catalog.ProductVariantEntity", b =>

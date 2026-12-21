@@ -46,5 +46,11 @@ public class ProductConfiguration : IEntityTypeConfiguration<ProductEntity>
             // Soft delete (IsDeleted = true) is an UPDATE and never reaches this FK rule,
             // so the same rule is also checked in DeleteProductCategoryCommandHandler.
             .OnDelete(DeleteBehavior.Restrict);
+
+        builder
+            .HasOne(x => x.PersonalizationType)
+            .WithMany()
+            .HasForeignKey(x => x.PersonalizationTypeId)
+            .OnDelete(DeleteBehavior.Restrict);
     }
 }

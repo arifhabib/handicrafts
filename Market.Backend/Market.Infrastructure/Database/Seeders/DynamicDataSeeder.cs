@@ -37,6 +37,7 @@ public static class DynamicDataSeeder
         await SeedPersonalizationTypesAsync(context);
         await SeedDesignTemplatesAsync(context);
         await SeedProductVariantsAsync(context);
+        await LinkPersonalizedProductsAsync(context);
         await SeedExchangeRatesAsync(context);
     }
 
@@ -178,6 +179,41 @@ public static class DynamicDataSeeder
         context.ProductVariants.AddRange(variants);
         await context.SaveChangesAsync();
         Console.WriteLine("✅ Dynamic seed: product variants added.");
+    }
+
+    /// <summary>
+    /// Personalizovani proizvodi dobiju svoju vrstu personalizacije (proizvod → vrsta po nazivu).
+    /// Radi samo dok nijedan proizvod nema vrstu – tako popuni i bazu napravljenu prije ove veze,
+    /// a ne dira ono što je admin kasnije promijenio.
+    /// </summary>
+    private static async Task LinkPersonalizedProductsAsync(DatabaseContext context)
+    {
+        if (await context.Products.AnyAsync(x => x.PersonalizationTypeId != null))
+            return;
+
+        var types = await context.PersonalizationTypes.ToDictionaryAsync(x => x.Name, x => x.Id);
+        var links = new Dictionary<string, string>
+        {
+            ["Personalizovani bakrorez"] = "Bakrorez",
+            ["Majica s vlastitim printom"] = "Štampa na majicu",
+            ["Šolja s vlastitim printom"] = "Štampa na šolju"
+        };
+
+        var products = await context.Products
+            .Where(x => links.Keys.Contains(x.Name))
+            .ToListAsync();
+
+        foreach (var product in products)
+        {
+            if (types.TryGetValue(links[product.Name], out var typeId))
+                product.PersonalizationTypeId = typeId;
+        }
+
+        if (products.Count > 0)
+        {
+            await context.SaveChangesAsync();
+            Console.WriteLine("✅ Dynamic seed: personalized products linked to personalization types.");
+        }
     }
 
     private static async Task SeedProductCategoriesAsync(DatabaseContext context)

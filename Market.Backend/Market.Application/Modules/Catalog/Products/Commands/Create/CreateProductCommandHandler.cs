@@ -23,6 +23,20 @@ public class CreateProductCommandHandler(IAppDbContext ctx)
                 $"Kategorija {productCategory.Name} je onemogućena i ne može se dodijeliti proizvodu.");
         }
 
+        // Personalization type is optional; when given it must exist (404) and be enabled (409).
+        if (request.PersonalizationTypeId is not null)
+        {
+            var personalizationType = await ctx.PersonalizationTypes
+                .FirstOrDefaultAsync(x => x.Id == request.PersonalizationTypeId, ct);
+
+            if (personalizationType is null)
+                throw new MarketNotFoundException($"Vrsta personalizacije (ID={request.PersonalizationTypeId}) nije pronađena.");
+
+            if (!personalizationType.IsEnabled)
+                throw new MarketBusinessRuleException("product.personalizationType.disabled",
+                    $"Vrsta personalizacije {personalizationType.Name} je onemogućena i ne može se dodijeliti proizvodu.");
+        }
+
         // Case-insensitive, like the unique index (default SQL Server collation); soft-deleted products
         // are skipped by the global query filter. The unique index stays as the last guard (DbUpdateException → 409).
         var name = request.Name.Trim();
@@ -39,6 +53,7 @@ public class CreateProductCommandHandler(IAppDbContext ctx)
             Price = request.Price,
             StockQuantity = request.StockQuantity,
             CategoryId = request.CategoryId,
+            PersonalizationTypeId = request.PersonalizationTypeId,
             IsEnabled = request.IsEnabled
         };
 
