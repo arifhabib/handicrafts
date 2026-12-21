@@ -13,6 +13,9 @@ public sealed class ListProductsQueryDto
     /// <summary>True when the product has enabled variants (size, color, dimension) to choose from.</summary>
     public required bool HasVariants { get; init; }
 
+    /// <summary>True when customers personalize the product (it is ordered through the designer).</summary>
+    public required bool IsPersonalizable { get; init; }
+
     /// <summary>Relative image URL (e.g. <c>/uploads/products/{guid}.webp</c>) or null.</summary>
     public required string? ImageUrl { get; init; }
 }

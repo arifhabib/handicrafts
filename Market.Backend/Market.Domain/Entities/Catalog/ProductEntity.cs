@@ -39,6 +39,11 @@ public class ProductEntity : BaseEntity
     public ProductCategoryEntity? Category { get; set; }
 
     /// <summary>
+    /// Vrsta personalizacije (npr. Bakrorez) ako se proizvod može personalizirati; inače null.
+    /// </summary>
+    public int? PersonalizationTypeId { get; set; }
+    public PersonalizationTypeEntity? PersonalizationType { get; set; }
+    /// <summary>
     /// IsEnabled
     /// </summary>
     public bool IsEnabled { get; set; }

@@ -37,11 +37,26 @@ public sealed class UpdateProductCommandHandler(IAppDbContext ctx)
                 $"Kategorija {productCategory.Name} je onemogućena i ne može se dodijeliti proizvodu.");
         }
 
+        // Personalization type is optional; when given it must exist (404) and be enabled (409).
+        if (request.PersonalizationTypeId is not null)
+        {
+            var personalizationType = await ctx.PersonalizationTypes
+                .FirstOrDefaultAsync(x => x.Id == request.PersonalizationTypeId, ct);
+
+            if (personalizationType is null)
+                throw new MarketNotFoundException($"Vrsta personalizacije (ID={request.PersonalizationTypeId}) nije pronađena.");
+
+            if (!personalizationType.IsEnabled)
+                throw new MarketBusinessRuleException("product.personalizationType.disabled",
+                    $"Vrsta personalizacije {personalizationType.Name} je onemogućena i ne može se dodijeliti proizvodu.");
+        }
+
         entity.Name = name;
         entity.Description = request.Description?.Trim();
         entity.Price = request.Price;
         entity.StockQuantity = request.StockQuantity;
         entity.CategoryId = request.CategoryId;
+        entity.PersonalizationTypeId = request.PersonalizationTypeId;
         entity.IsEnabled = request.IsEnabled;
 
         await ctx.SaveChangesAsync(ct);

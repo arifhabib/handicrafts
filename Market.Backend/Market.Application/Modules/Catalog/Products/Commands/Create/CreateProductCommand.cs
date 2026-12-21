@@ -8,6 +8,9 @@ public class CreateProductCommand : IRequest<int>
     public int StockQuantity { get; set; }
     public int CategoryId { get; set; }
 
+    /// <summary>Personalization type (e.g. copper engraving) if customers personalize this product; null otherwise.</summary>
+    public int? PersonalizationTypeId { get; set; }
+
     /// <summary>
     /// New products are enabled unless the client sends <c>false</c>.
     /// </summary>

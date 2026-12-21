@@ -14,9 +14,15 @@ public sealed class DeletePersonalizationTypeCommandHandler(IAppDbContext ctx, I
         if (entity is null)
             throw new MarketNotFoundException($"Vrsta personalizacije (ID={request.Id}) nije pronađena.");
 
+        // A type that products or design templates still use cannot be deleted (409), as a category with products.
+        // Soft delete is an UPDATE and never reaches the database's Restrict rule, so it is checked here.
+        if (await ctx.Products.AnyAsync(x => x.PersonalizationTypeId == request.Id, ct))
+            throw new MarketConflictException($"Vrstu personalizacije {entity.Name} koriste proizvodi. Prvo im promijenite vrstu personalizacije.");
+
+        if (await ctx.DesignTemplates.AnyAsync(x => x.PersonalizationTypeId == request.Id, ct))
+            throw new MarketConflictException($"Vrsta personalizacije {entity.Name} ima gotove motive. Prvo obrišite motive.");
+
         // Soft delete (DatabaseContext sets IsDeleted instead of deleting the row).
-        // When products and orders start using personalization types (#9, #11),
-        // a type that is still in use will be blocked here, as a category with products is.
         ctx.PersonalizationTypes.Remove(entity);
         await ctx.SaveChangesAsync(ct);
 

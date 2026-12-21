@@ -63,7 +63,8 @@ public sealed class ListProductsQueryHandler(IAppDbContext ctx, IAppCurrentUser 
                 StockQuantity = x.StockQuantity,
                 CategoryName = x.Category!.Name,
                 ImageUrl = x.ImageUrl,
-                HasVariants = ctx.ProductVariants.Any(v => v.ProductId == x.Id && v.IsEnabled)
+                HasVariants = ctx.ProductVariants.Any(v => v.ProductId == x.Id && v.IsEnabled),
+                IsPersonalizable = x.PersonalizationTypeId != null
             });
 
         return await PageResult<ListProductsQueryDto>.FromQueryableAsync(projectedQuery, request.Paging, ct);

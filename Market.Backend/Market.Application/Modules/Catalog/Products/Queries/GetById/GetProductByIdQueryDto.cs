@@ -11,6 +11,13 @@ public class GetProductByIdQueryDto
     public required int CategoryId { get; set; } //<-- treba poboljsati
     public required bool IsEnabled { get; init; }
 
+    /// <summary>Personalization type if the product is personalized (e.g. copper engraving); null otherwise.</summary>
+    public required int? PersonalizationTypeId { get; init; }
+    public required string? PersonalizationTypeName { get; init; }
+
+    /// <summary>Working days the shop needs to make a personalized item; null for regular products.</summary>
+    public required int? PersonalizationProductionDays { get; init; }
+
     /// <summary>Relative image URL (e.g. <c>/uploads/products/{guid}.webp</c>) or null.</summary>
     public required string? ImageUrl { get; init; }
 }
