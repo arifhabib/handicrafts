@@ -154,8 +154,33 @@
     "CHANGE_OPTIONS": "Change options",
     "NEXT": "Next",
     "BACK": "Back",
-    "COMING_SOON": "This step is coming soon.",
-    "NOT_PERSONALIZABLE": "This product is not personalized."
+    "NOT_PERSONALIZABLE": "This product is not personalized.",
+    "TEXT_TITLE": "Text",
+    "TEXT_LABEL": "Your text",
+    "TEXT_PLACEHOLDER": "e.g. Mostar 2026, a name or a dedication",
+    "IMAGE_TITLE": "Image",
+    "SOURCE_NONE": "No image",
+    "SOURCE_TEMPLATE": "Ready-made design",
+    "SOURCE_IMAGE": "Own image",
+    "LOGIN_FOR_IMAGE": "Sign in to upload your own image. Your design is kept.",
+    "LOGIN": "Sign in",
+    "OWN_IMAGE": "Your image",
+    "CHOOSE_IMAGE": "Choose image",
+    "CHANGE_IMAGE": "Change image",
+    "REMOVE_IMAGE": "Remove",
+    "IMAGE_HINT": "JPEG, PNG or WEBP, up to {{mb}} MB, at least {{min}} px wide.",
+    "IMAGE_FORMAT": "Allowed image formats are JPEG, PNG and WEBP.",
+    "IMAGE_TOO_LARGE": "The image can be at most {{mb}} MB.",
+    "IMAGE_TOO_SMALL": "The image is {{width}} px wide and needs at least {{min}} px. Please send a larger image for good quality.",
+    "DESIGN_REQUIRED": "Add text or an image.",
+    "TEMPLATE_REQUIRED": "Choose a design.",
+    "IMAGE_REQUIRED": "Upload an image or choose another option.",
+    "PREVIEW": "Design preview",
+    "PRODUCT_PRICE": "Product price",
+    "UNIT_PRICE": "Price per item",
+    "TOTAL": "Total",
+    "PRODUCTION": "Production",
+    "PRICE_NOTE": "The shop confirms the final price when you order."
   },
   "SEARCH": {
     "SIZE_LABEL": "Size",
@@ -192,7 +217,9 @@
     "ITEMS_COUNT": "Items",
     "TOTAL_QUANTITY": "Total quantity",
     "TOTAL": "Total",
-    "PRICE_NOTE": "Cart prices are for information only; the final amount (with discounts) is calculated when you order."
+    "PRICE_NOTE": "Cart prices are for information only; the final amount (with discounts) is calculated when you order.",
+    "TEMPLATE": "design",
+    "OWN_IMAGE": "own image"
   },
   "CHECKOUT": {
     "TITLE": "Checkout",
@@ -213,7 +240,8 @@
     "DELIVERY_ADDRESS": "Delivery address",
     "ADDRESS_MISSING": "Address or city is missing.",
     "ADD_ADDRESS": "Add them in your profile",
-    "ADDRESS_NOTE": "The order is delivered to the address in your profile (My profile)."
+    "ADDRESS_NOTE": "The order is delivered to the address in your profile (My profile).",
+    "PERSONALIZED_NOT_YET": "Ordering personalized products is not available yet. Remove them from the cart to order the rest."
   },
   "CURRENCY": {
     "SELECT": "Currency for prices",

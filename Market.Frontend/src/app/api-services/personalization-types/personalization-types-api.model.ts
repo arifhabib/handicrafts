@@ -50,6 +50,16 @@ export interface GetPersonalizationTypeByIdQueryDto {
   isEnabled: boolean;
 }
 
+/**
+ * Response for POST /PersonalizationTypes/{id}/image (slika kupca u dizajneru)
+ * Corresponds to: UploadPersonalizationImageCommandDto.cs
+ */
+export interface UploadPersonalizationImageResponse {
+  imageUrl: string;
+  /** širina slike u px, pročitana na serveru */
+  widthPx: number;
+}
+
 export type ListPersonalizationTypesResponse = PageResult<ListPersonalizationTypesQueryDto>;
 
 // === COMMANDS (WRITE) ===

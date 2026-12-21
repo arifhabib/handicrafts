@@ -14,6 +14,23 @@
         @if (item.variantLabel) {
           <span class="variant">{{ item.variantLabel }}</span>
         }
+        @if (item.personalization; as p) {
+          <span class="personalization">
+            <mat-icon aria-hidden="true">brush</mat-icon>
+            <span>
+              {{ p.typeName }}
+              @if (p.text) {
+                · „{{ p.text }}“
+              }
+              @if (p.designTemplateName) {
+                · {{ 'CART.TEMPLATE' | translate }}: {{ p.designTemplateName }}
+              }
+              @if (p.imageUrl) {
+                · {{ 'CART.OWN_IMAGE' | translate }}
+              }
+            </span>
+          </span>
+        }
         <span class="unit-price">{{ item.price | money }}</span>
       </div>
 

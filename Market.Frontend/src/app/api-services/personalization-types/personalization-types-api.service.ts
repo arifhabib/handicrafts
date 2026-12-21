@@ -6,6 +6,7 @@ import {
   GetPersonalizationTypeByIdQueryDto,
   ListPersonalizationTypesRequest,
   ListPersonalizationTypesResponse,
+  UploadPersonalizationImageResponse,
   UpsertPersonalizationTypeCommand
 } from './personalization-types-api.model';
 import { buildHttpParams } from '../../core/models/build-http-params';
@@ -46,5 +47,18 @@ export class PersonalizationTypesApiService {
   /** DELETE /PersonalizationTypes/{id} (soft delete na backendu) */
   delete(id: number): Observable<void> {
     return this.http.delete<void>(`${this.baseUrl}/${id}`);
+  }
+
+  /**
+   * POST /PersonalizationTypes/{id}/image (multipart/form-data, polje "file") → { imageUrl, widthPx }
+   * Slika kupca u dizajneru. Traži prijavu; server provjerava format, veličinu i minimalnu širinu.
+   */
+  uploadImage(personalizationTypeId: number, file: File): Observable<UploadPersonalizationImageResponse> {
+    const formData = new FormData();
+    formData.append('file', file, file.name);
+    return this.http.post<UploadPersonalizationImageResponse>(
+      `${this.baseUrl}/${personalizationTypeId}/image`,
+      formData
+    );
   }
 }

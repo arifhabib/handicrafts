@@ -3,7 +3,7 @@
     <div class="state">
       <mat-spinner diameter="48"></mat-spinner>
     </div>
-  } @else if (errorMessage || !product) {
+  } @else if (errorMessage || !product || !personalizationType) {
     <div class="state">
       <mat-icon class="state-icon error">error_outline</mat-icon>
       <p>{{ (errorMessage ?? 'PRODUCT_DETAILS.NOT_FOUND') | translate }}</p>
@@ -45,24 +45,24 @@
 
               <dt>{{ 'DESIGNER.PERSONALIZATION' | translate }}</dt>
               <dd>
-                {{ personalizationType?.name }}
+                {{ personalizationType.name }}
                 <span class="muted">
-                  ({{ 'DESIGNER.PRODUCTION_DAYS' | translate: { days: personalizationType?.productionDays } }})
+                  ({{ 'DESIGNER.PRODUCTION_DAYS' | translate: { days: personalizationType.productionDays } }})
                 </span>
               </dd>
 
               <dt>{{ 'DESIGNER.CUSTOMER_ADDS' | translate }}</dt>
               <dd>
-                @if (personalizationType?.allowsText) {
+                @if (allowsText) {
                   <span class="chip">{{ 'DESIGNER.TEXT' | translate }}</span>
                 }
-                @if (personalizationType?.allowsImage) {
+                @if (allowsImage || templates.length) {
                   <span class="chip">{{ 'DESIGNER.IMAGE_OR_TEMPLATE' | translate }}</span>
                 }
               </dd>
 
               <dt>{{ 'DESIGNER.PRICE' | translate }}</dt>
-              <dd class="price">{{ unitPrice | money }} × {{ quantity }}</dd>
+              <dd class="price">{{ basePrice | money }} × {{ quantity }}</dd>
             </dl>
           </div>
 
@@ -79,25 +79,200 @@
         </div>
       </mat-step>
 
-      <!-- KORAK 2: dizajn (tekst, slika ili gotov motiv) – #10 -->
-      <mat-step [label]="'DESIGNER.STEP_DESIGN' | translate">
-        <div class="step-card placeholder">
-          <mat-icon>design_services</mat-icon>
-          <p>{{ 'DESIGNER.COMING_SOON' | translate }}</p>
+      <!-- KORAK 2: dizajn -->
+      <mat-step [label]="'DESIGNER.STEP_DESIGN' | translate" [stepControl]="designForm">
+        <form class="step-card design-form" [formGroup]="designForm">
+          <!-- Tekst -->
+          @if (allowsText) {
+            <section>
+              <h2>{{ 'DESIGNER.TEXT_TITLE' | translate }}</h2>
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>{{ 'DESIGNER.TEXT_LABEL' | translate }}</mat-label>
+                <textarea
+                  matInput
+                  formControlName="text"
+                  rows="2"
+                  [attr.maxlength]="maxTextLength || null"
+                  [placeholder]="'DESIGNER.TEXT_PLACEHOLDER' | translate"
+                ></textarea>
+                @if (maxTextLength) {
+                  <mat-hint align="end">{{ designForm.controls.text.value.length }}/{{ maxTextLength }}</mat-hint>
+                }
+                <mat-error><app-fit-field-error [control]="designForm.controls.text" /></mat-error>
+              </mat-form-field>
+            </section>
+          }
+
+          <!-- Slika: bez slike / gotov motiv / vlastita slika -->
+          @if (templates.length || allowsImage) {
+            <section>
+              <h2>{{ 'DESIGNER.IMAGE_TITLE' | translate }}</h2>
+              <mat-button-toggle-group formControlName="source" class="source-toggle">
+                <mat-button-toggle value="none">{{ 'DESIGNER.SOURCE_NONE' | translate }}</mat-button-toggle>
+                @if (templates.length) {
+                  <mat-button-toggle value="template">{{ 'DESIGNER.SOURCE_TEMPLATE' | translate }}</mat-button-toggle>
+                }
+                @if (allowsImage) {
+                  <mat-button-toggle value="image">{{ 'DESIGNER.SOURCE_IMAGE' | translate }}</mat-button-toggle>
+                }
+              </mat-button-toggle-group>
+
+              @switch (designForm.controls.source.value) {
+                @case ('template') {
+                  <div class="templates">
+                    @for (template of templates; track template.id) {
+                      <button
+                        type="button"
+                        class="template"
+                        [class.selected]="designForm.controls.designTemplateId.value === template.id"
+                        (click)="selectTemplate(template)"
+                      >
+                        <img [src]="template.imageUrl | apiUrl" [alt]="template.name" />
+                        <span>{{ template.name }}</span>
+                        @if (designForm.controls.designTemplateId.value === template.id) {
+                          <mat-icon class="check">check_circle</mat-icon>
+                        }
+                      </button>
+                    }
+                  </div>
+                }
+                @case ('image') {
+                  @if (!auth.isAuthenticated()) {
+                    <div class="note">
+                      <mat-icon>lock</mat-icon>
+                      <span>{{ 'DESIGNER.LOGIN_FOR_IMAGE' | translate }}</span>
+                      <a mat-stroked-button routerLink="/auth/login" [queryParams]="loginQueryParams">
+                        {{ 'DESIGNER.LOGIN' | translate }}
+                      </a>
+                    </div>
+                  } @else {
+                    <div class="upload">
+                      @if (designForm.controls.imageUrl.value | apiUrl; as src) {
+                        <img class="uploaded" [src]="src" [alt]="'DESIGNER.OWN_IMAGE' | translate" />
+                      }
+                      <div class="upload-actions">
+                        <input
+                          #fileInput
+                          type="file"
+                          accept="image/jpeg,image/png,image/webp"
+                          hidden
+                          (change)="onImageSelected(fileInput)"
+                        />
+                        <button mat-stroked-button type="button" [disabled]="isUploading" (click)="fileInput.click()">
+                          <mat-icon>upload</mat-icon>
+                          {{ (designForm.controls.imageUrl.value ? 'DESIGNER.CHANGE_IMAGE' : 'DESIGNER.CHOOSE_IMAGE') | translate }}
+                        </button>
+                        @if (designForm.controls.imageUrl.value) {
+                          <button mat-button type="button" color="warn" (click)="removeImage()">
+                            <mat-icon>delete</mat-icon>
+                            {{ 'DESIGNER.REMOVE_IMAGE' | translate }}
+                          </button>
+                        }
+                      </div>
+                      <p class="hint">
+                        {{ 'DESIGNER.IMAGE_HINT' | translate: { mb: maxImageMb, min: personalizationType.minImageWidthPx } }}
+                      </p>
+                      @if (isUploading) {
+                        <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+                      }
+                      @if (uploadError) {
+                        <p class="error">{{ uploadError }}</p>
+                      }
+                    </div>
+                  }
+                }
+              }
+            </section>
+          }
+
+          <!-- greška cijelog dizajna (nakon pokušaja da se ide dalje) -->
+          @if (designForm.touched && designForm.errors; as errors) {
+            <p class="error">
+              @if (errors['designRequired']) {
+                {{ 'DESIGNER.DESIGN_REQUIRED' | translate }}
+              } @else if (errors['templateRequired']) {
+                {{ 'DESIGNER.TEMPLATE_REQUIRED' | translate }}
+              } @else if (errors['imageRequired']) {
+                {{ 'DESIGNER.IMAGE_REQUIRED' | translate }}
+              }
+            </p>
+          }
+
           <div class="step-actions">
             <button mat-stroked-button type="button" matStepperPrevious>
               <mat-icon>arrow_back</mat-icon>
               {{ 'DESIGNER.BACK' | translate }}
             </button>
+            <button
+              mat-flat-button
+              type="button"
+              matStepperNext
+              [disabled]="isUploading"
+              (click)="designForm.markAllAsTouched()"
+            >
+              {{ 'DESIGNER.NEXT' | translate }}
+              <mat-icon iconPositionEnd>arrow_forward</mat-icon>
+            </button>
           </div>
-        </div>
+        </form>
       </mat-step>
 
-      <!-- KORAK 3: pregled i cijena – #10 -->
+      <!-- KORAK 3: pregled i cijena -->
       <mat-step [label]="'DESIGNER.STEP_REVIEW' | translate">
-        <div class="step-card placeholder">
-          <mat-icon>visibility</mat-icon>
-          <p>{{ 'DESIGNER.COMING_SOON' | translate }}</p>
+        <div class="step-card">
+          <div class="review">
+            <!-- pregled dizajna -->
+            <div class="preview">
+              @if (previewImageUrl | apiUrl; as src) {
+                <img [src]="src" [alt]="'DESIGNER.PREVIEW' | translate" />
+              }
+              @if (previewText) {
+                <p class="preview-text">{{ previewText }}</p>
+              }
+            </div>
+
+            <!-- cijena -->
+            <dl>
+              <dt>{{ 'DESIGNER.PRODUCT' | translate }}</dt>
+              <dd>
+                {{ product.name }}
+                @if (variantLabel) {
+                  <span class="muted">({{ variantLabel }})</span>
+                }
+              </dd>
+
+              <dt>{{ 'DESIGNER.PRODUCT_PRICE' | translate }}</dt>
+              <dd>{{ basePrice | money }}</dd>
+
+              <dt>{{ personalizationType.name }}</dt>
+              <dd>+ {{ personalizationPrice | money }}</dd>
+
+              <dt>{{ 'DESIGNER.UNIT_PRICE' | translate }}</dt>
+              <dd>{{ unitPrice | money }}</dd>
+
+              <dt>{{ 'CART.QUANTITY' | translate }}</dt>
+              <dd>{{ quantity }}</dd>
+
+              <dt>{{ 'DESIGNER.TOTAL' | translate }}</dt>
+              <dd class="price">{{ totalPrice | money }}</dd>
+
+              <dt>{{ 'DESIGNER.PRODUCTION' | translate }}</dt>
+              <dd>{{ 'DESIGNER.PRODUCTION_DAYS' | translate: { days: personalizationType.productionDays } }}</dd>
+            </dl>
+          </div>
+
+          <p class="hint">{{ 'DESIGNER.PRICE_NOTE' | translate }}</p>
+
+          <div class="step-actions">
+            <button mat-stroked-button type="button" matStepperPrevious>
+              <mat-icon>arrow_back</mat-icon>
+              {{ 'DESIGNER.BACK' | translate }}
+            </button>
+            <button mat-flat-button type="button" [disabled]="designForm.invalid" (click)="addToCart()">
+              <mat-icon>add_shopping_cart</mat-icon>
+              {{ 'PRODUCT_CARD.ADD_TO_CART' | translate }}
+            </button>
+          </div>
         </div>
       </mat-step>
     </mat-stepper>

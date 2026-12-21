@@ -154,8 +154,33 @@
     "CHANGE_OPTIONS": "Promijeni opcije",
     "NEXT": "Dalje",
     "BACK": "Nazad",
-    "COMING_SOON": "Ovaj korak dolazi uskoro.",
-    "NOT_PERSONALIZABLE": "Ovaj proizvod se ne personalizira."
+    "NOT_PERSONALIZABLE": "Ovaj proizvod se ne personalizira.",
+    "TEXT_TITLE": "Tekst",
+    "TEXT_LABEL": "Vaš tekst",
+    "TEXT_PLACEHOLDER": "npr. Mostar 2026, ime ili posveta",
+    "IMAGE_TITLE": "Slika",
+    "SOURCE_NONE": "Bez slike",
+    "SOURCE_TEMPLATE": "Gotov motiv",
+    "SOURCE_IMAGE": "Vlastita slika",
+    "LOGIN_FOR_IMAGE": "Za slanje vlastite slike potrebna je prijava. Vaš dizajn ostaje sačuvan.",
+    "LOGIN": "Prijava",
+    "OWN_IMAGE": "Vaša slika",
+    "CHOOSE_IMAGE": "Odaberi sliku",
+    "CHANGE_IMAGE": "Promijeni sliku",
+    "REMOVE_IMAGE": "Ukloni",
+    "IMAGE_HINT": "JPEG, PNG ili WEBP, do {{mb}} MB, najmanje {{min}} px širine.",
+    "IMAGE_FORMAT": "Dozvoljeni formati slike su JPEG, PNG i WEBP.",
+    "IMAGE_TOO_LARGE": "Slika može imati najviše {{mb}} MB.",
+    "IMAGE_TOO_SMALL": "Slika je široka {{width}} px, a treba najmanje {{min}} px. Pošaljite veću sliku da izrada bude kvalitetna.",
+    "DESIGN_REQUIRED": "Dodajte tekst ili sliku.",
+    "TEMPLATE_REQUIRED": "Odaberite motiv.",
+    "IMAGE_REQUIRED": "Pošaljite sliku ili odaberite drugu opciju.",
+    "PREVIEW": "Pregled dizajna",
+    "PRODUCT_PRICE": "Cijena proizvoda",
+    "UNIT_PRICE": "Cijena po komadu",
+    "TOTAL": "Ukupno",
+    "PRODUCTION": "Izrada",
+    "PRICE_NOTE": "Konačnu cijenu potvrđuje prodavnica pri narudžbi."
   },
   "SEARCH": {
     "SIZE_LABEL": "Veličina",
@@ -192,7 +217,9 @@
     "ITEMS_COUNT": "Broj artikala",
     "TOTAL_QUANTITY": "Ukupna količina",
     "TOTAL": "Ukupno",
-    "PRICE_NOTE": "Cijene u korpi su informativne; konačan iznos (sa popustima) računa se pri narudžbi."
+    "PRICE_NOTE": "Cijene u korpi su informativne; konačan iznos (sa popustima) računa se pri narudžbi.",
+    "TEMPLATE": "motiv",
+    "OWN_IMAGE": "vlastita slika"
   },
   "CHECKOUT": {
     "TITLE": "Narudžba",
@@ -213,7 +240,8 @@
     "DELIVERY_ADDRESS": "Adresa za dostavu",
     "ADDRESS_MISSING": "Adresa ili grad nisu uneseni.",
     "ADD_ADDRESS": "Unesite ih u profilu",
-    "ADDRESS_NOTE": "Narudžba se dostavlja na adresu iz vašeg profila (Moj profil)."
+    "ADDRESS_NOTE": "Narudžba se dostavlja na adresu iz vašeg profila (Moj profil).",
+    "PERSONALIZED_NOT_YET": "Narudžba personalizovanih proizvoda još nije omogućena. Uklonite ih iz korpe da naručite ostalo."
   },
   "CURRENCY": {
     "SELECT": "Valuta za prikaz cijena",
