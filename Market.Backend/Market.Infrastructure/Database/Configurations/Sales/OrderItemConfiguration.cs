@@ -26,5 +26,36 @@ public class OrderItemConfiguration : IEntityTypeConfiguration<OrderItemEntity>
             // Cascade — a hard DELETE of an order also deletes its items in the database.
             // Soft delete of an order does NOT soft-delete its items automatically.
             .OnDelete(DeleteBehavior.Cascade);
+
+
+        builder
+            .HasOne(x => x.ProductVariant)
+            .WithMany()
+            .HasForeignKey(x => x.ProductVariantId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        builder
+            .HasOne(x => x.PersonalizationType)
+            .WithMany()
+            .HasForeignKey(x => x.PersonalizationTypeId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        builder
+            .HasOne(x => x.DesignTemplate)
+                 .WithMany()
+                 .HasForeignKey(x => x.DesignTemplateId)
+                 .OnDelete(DeleteBehavior.Restrict);
+
+        builder
+            .Property(x => x.PersonalizationText)
+            .HasMaxLength(OrderItemEntity.Constraints.PersonalizationTextMaxLength);
+
+        builder
+            .Property(x => x.PersonalizationImageUrl)
+            .HasMaxLength(OrderItemEntity.Constraints.PersonalizationImageUrlMaxLength);
+
+        builder
+            .Property(x => x.PersonalizationPrice)
+            .HasPrecision(18,2);
     }
 }

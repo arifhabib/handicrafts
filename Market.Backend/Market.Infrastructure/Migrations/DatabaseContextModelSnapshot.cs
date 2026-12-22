@@ -743,6 +743,9 @@ namespace Market.Infrastructure.Migrations
                     b.Property<DateTime>("CreatedAtUtc")
                         .HasColumnType("datetime2");
 
+                    b.Property<int?>("DesignTemplateId")
+                        .HasColumnType("int");
+
                     b.Property<decimal?>("DiscountAmount")
                         .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
@@ -760,7 +763,25 @@ namespace Market.Infrastructure.Migrations
                     b.Property<int>("OrderId")
                         .HasColumnType("int");
 
+                    b.Property<string>("PersonalizationImageUrl")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<decimal?>("PersonalizationPrice")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("PersonalizationText")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<int?>("PersonalizationTypeId")
+                        .HasColumnType("int");
+
                     b.Property<int>("ProductId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("ProductVariantId")
                         .HasColumnType("int");
 
                     b.Property<decimal>("Quantity")
@@ -781,9 +802,15 @@ namespace Market.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("DesignTemplateId");
+
                     b.HasIndex("OrderId");
 
+                    b.HasIndex("PersonalizationTypeId");
+
                     b.HasIndex("ProductId");
+
+                    b.HasIndex("ProductVariantId");
 
                     b.ToTable("OrderItems", (string)null);
                 });
@@ -893,11 +920,21 @@ namespace Market.Infrastructure.Migrations
 
             modelBuilder.Entity("Market.Domain.Entities.Sales.OrderItemEntity", b =>
                 {
+                    b.HasOne("Market.Domain.Entities.Catalog.DesignTemplateEntity", "DesignTemplate")
+                        .WithMany()
+                        .HasForeignKey("DesignTemplateId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("Market.Domain.Entities.Sales.OrderEntity", "Order")
                         .WithMany("Items")
                         .HasForeignKey("OrderId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.HasOne("Market.Domain.Entities.Catalog.PersonalizationTypeEntity", "PersonalizationType")
+                        .WithMany()
+                        .HasForeignKey("PersonalizationTypeId")
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("Market.Domain.Entities.Catalog.ProductEntity", "Product")
                         .WithMany()
@@ -905,9 +942,20 @@ namespace Market.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("Market.Domain.Entities.Catalog.ProductVariantEntity", "ProductVariant")
+                        .WithMany()
+                        .HasForeignKey("ProductVariantId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("DesignTemplate");
+
                     b.Navigation("Order");
 
+                    b.Navigation("PersonalizationType");
+
                     b.Navigation("Product");
+
+                    b.Navigation("ProductVariant");
                 });
 
             modelBuilder.Entity("Market.Domain.Entities.Catalog.ProductCategoryEntity", b =>
