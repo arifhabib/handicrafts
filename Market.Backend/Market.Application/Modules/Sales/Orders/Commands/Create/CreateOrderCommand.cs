@@ -11,4 +11,10 @@ public class CreateOrderCommandItem
 {
     public int ProductId { get; set; }
     public decimal Quantity { get; set; }
+
+    public int? ProductVariantId { get; set; }
+    public int? PersonalizationTypeId { get; set; }
+    public string? PersonalizationText  { get; set; }
+    public string? PersonalizationImageUrl { get; set; }
+    public int? DesignTemplateId { get; set; }
 }

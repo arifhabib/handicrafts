@@ -84,7 +84,15 @@
         <div formArrayName="items" class="items">
           @for (item of items.controls; track item; let i = $index) {
             <div class="item-row" [formGroupName]="i">
-              <app-product-autocomplete class="product-cell" [control]="item.controls.product" />
+              <div class="product-cell">
+                <app-product-autocomplete [control]="item.controls.product" />
+                @if (optionsLabel(item); as label) {
+                  <span class="options-note">
+                    <mat-icon aria-hidden="true">lock</mat-icon>
+                    {{ label }} – {{ 'ORDERS.EDIT.OPTIONS_LOCKED' | translate }}
+                  </span>
+                }
+              </div>
 
               <mat-form-field appearance="outline" class="quantity-cell">
                 <mat-label>{{ 'ORDERS.DETAILS.QUANTITY' | translate }}</mat-label>

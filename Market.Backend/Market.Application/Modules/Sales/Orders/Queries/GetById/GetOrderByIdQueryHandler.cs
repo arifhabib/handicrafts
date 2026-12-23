@@ -46,7 +46,26 @@ public sealed class GetOrderByIdQueryHandler(IAppDbContext ctx, IAppCurrentUser 
                     Subtotal = i.Subtotal,
                     DiscountAmount = i.DiscountAmount,
                     DiscountPercent = i.DiscountPercent,
-                    Total = i.Total
+                    Total = i.Total,
+                    VariantLabel = i.ProductVariant == null
+                        ? null
+                        : (i.ProductVariant.Size ?? "")
+                          + (i.ProductVariant.Size != null && i.ProductVariant.Color != null ? " / " : "")
+                          + (i.ProductVariant.Color ?? "")
+                          + ((i.ProductVariant.Size != null || i.ProductVariant.Color != null) && i.ProductVariant.Dimension != null ? " / " : "")
+                          + (i.ProductVariant.Dimension ?? ""),
+                    Personalization = i.PersonalizationTypeId == null
+                        ? null
+                        : new GetByIdOrderQueryDtoItemPersonalization
+                        {
+                            PersonalizationTypeId = i.PersonalizationTypeId.Value,
+                            TypeName = i.PersonalizationType!.Name,
+                            Text = i.PersonalizationText,
+                            ImageUrl = i.PersonalizationImageUrl,
+                            DesignTemplateName = i.DesignTemplate != null ? i.DesignTemplate.Name : null,
+                            DesignTemplateImageUrl = i.DesignTemplate != null ? i.DesignTemplate.ImageUrl : null,
+                            Price = i.PersonalizationPrice
+                        }
                 }).ToList()
             }).FirstOrDefaultAsync(ct);
 

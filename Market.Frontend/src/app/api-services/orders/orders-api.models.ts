@@ -159,6 +159,26 @@ export interface GetByIdOrderQueryDtoItem {
   discountAmount: number | null;
   subtotal: number;
   total: number;
+  /** "M / crna" ili null za proizvod bez varijanti */
+  variantLabel: string | null;
+  /** dizajn personalizovane stavke ili null */
+  personalization: GetByIdOrderQueryDtoItemPersonalization | null;
+}
+
+/**
+ * Dizajn personalizovane stavke (GetById)
+ * Corresponds to: GetByIdOrderQueryDtoItemPersonalization
+ */
+export interface GetByIdOrderQueryDtoItemPersonalization {
+  personalizationTypeId: number;
+  typeName: string;
+  text: string | null;
+  /** vlastita slika kupca (/uploads/personalizations/...) */
+  imageUrl: string | null;
+  designTemplateName: string | null;
+  designTemplateImageUrl: string | null;
+  /** cijena personalizacije po komadu u trenutku narudžbe (već u unitPrice) */
+  price: number | null;
 }
 
 /**
@@ -195,6 +215,13 @@ export type ListOrdersWithItemsResponse = PageResult<ListOrdersWithItemsQueryDto
 export interface CreateOrderCommandItem {
   productId: number;
   quantity: number;
+  /** obavezna za proizvod s varijantama */
+  productVariantId?: number | null;
+  /** personalizacija – obavezna za personalizovani proizvod (vrsta + tekst, slika ili motiv) */
+  personalizationTypeId?: number | null;
+  personalizationText?: string | null;
+  personalizationImageUrl?: string | null;
+  designTemplateId?: number | null;
 }
 
 /**
@@ -203,7 +230,7 @@ export interface CreateOrderCommandItem {
  */
 export interface CreateOrderCommand {
   note?: string | null;
-  /** bar jedna stavka, bez ponavljanja istog proizvoda */
+  /** bar jedna stavka; ista obična stavka (proizvod + varijanta) samo jednom, personalizovane uvijek posebno */
   items: CreateOrderCommandItem[];
 }
 

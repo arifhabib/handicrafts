@@ -86,12 +86,6 @@ export class CheckoutComponent extends BaseComponent implements OnInit {
     if (this.cart.isEmpty() || this.isLoading) {
       return;
     }
-    // Narudžba za sad šalje samo proizvod i količinu – dizajn bi se izgubio.
-    // Personalizovane stavke stižu u narudžbu u #11.
-    if (this.cart.hasPersonalized()) {
-      this.errorMessage = this.translate.instant('CHECKOUT.PERSONALIZED_NOT_YET');
-      return;
-    }
     if (this.detailsForm.invalid) {
       this.detailsForm.markAllAsTouched();
       return;
@@ -101,10 +95,15 @@ export class CheckoutComponent extends BaseComponent implements OnInit {
 
     const payload: CreateOrderCommand = {
       note: this.detailsForm.controls.note.value.trim() || null,
-      // šaljemo samo proizvod i količinu – cijene i popuste računa server
+      // šaljemo proizvod, varijantu, količinu i dizajn – cijene i popuste računa server
       items: this.cart.items().map((item) => ({
         productId: item.productId,
-        quantity: item.quantity
+        quantity: item.quantity,
+        productVariantId: item.variantId,
+        personalizationTypeId: item.personalization?.personalizationTypeId ?? null,
+        personalizationText: item.personalization?.text ?? null,
+        personalizationImageUrl: item.personalization?.imageUrl ?? null,
+        designTemplateId: item.personalization?.designTemplateId ?? null
       }))
     };
 

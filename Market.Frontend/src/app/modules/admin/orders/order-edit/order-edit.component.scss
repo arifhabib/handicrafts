@@ -116,3 +116,19 @@
   pointer-events: none;
   opacity: 0.5;
 }
+
+// stavka s opcijom ili dizajnom: napomena ispod zaključanog proizvoda
+.options-note {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: -12px;
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.6);
+
+  mat-icon {
+    font-size: 14px;
+    width: 14px;
+    height: 14px;
+  }
+}

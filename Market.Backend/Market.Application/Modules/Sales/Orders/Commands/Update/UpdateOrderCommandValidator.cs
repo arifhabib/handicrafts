@@ -9,10 +9,8 @@ public sealed class UpdateOrderCommandValidator : AbstractValidator<UpdateOrderC
         RuleFor(x => x.Items)
             .NotEmpty().WithMessage("Narudžba mora imati bar jednu stavku.");
 
-        RuleFor(x => x.Items)
-            .Must(items => items.Select(i => i.ProductId).Distinct().Count() == items.Count)
-            .WithMessage("Isti proizvod se ne može pojaviti više puta u narudžbi.")
-            .When(x => x.Items is not null);
+        // "Isti proizvod samo jednom" provjerava handler: stavke s opcijom ili dizajnom (dvije personalizovane
+        // šolje) smiju imati isti proizvod, a to se vidi tek iz postojećih stavki u bazi.
 
         RuleForEach(x => x.Items).ChildRules(item =>
         {

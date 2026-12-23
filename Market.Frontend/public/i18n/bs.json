@@ -240,8 +240,7 @@
     "DELIVERY_ADDRESS": "Adresa za dostavu",
     "ADDRESS_MISSING": "Adresa ili grad nisu uneseni.",
     "ADD_ADDRESS": "Unesite ih u profilu",
-    "ADDRESS_NOTE": "Narudžba se dostavlja na adresu iz vašeg profila (Moj profil).",
-    "PERSONALIZED_NOT_YET": "Narudžba personalizovanih proizvoda još nije omogućena. Uklonite ih iz korpe da naručite ostalo."
+    "ADDRESS_NOTE": "Narudžba se dostavlja na adresu iz vašeg profila (Moj profil)."
   },
   "CURRENCY": {
     "SELECT": "Valuta za prikaz cijena",
@@ -659,7 +658,8 @@
       "TOTALS_HINT": "Cijene, popuste i konačan iznos računa server pri snimanju; iznosi u formi su samo procjena.",
       "SAVED": "Narudžba je sačuvana.",
       "NOT_DRAFT": "Narudžba nije u statusu Nacrt i ne može se mijenjati.",
-      "BACK_TO_LIST": "Nazad na narudžbe"
+      "BACK_TO_LIST": "Nazad na narudžbe",
+      "OPTIONS_LOCKED": "samo količina se mijenja"
     }
   },
   "EXCHANGE_RATES": {

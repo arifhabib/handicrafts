@@ -33,6 +33,8 @@ public class GetByIdOrderQueryDtoItem
     public required decimal? DiscountAmount { get; set; }
     public required decimal? DiscountPercent { get; set; }
     public required decimal Total { get; set; }
+    public required string? VariantLabel { get; set; }
+    public required GetByIdOrderQueryDtoItemPersonalization? Personalization { get; set; }
 
 }
 
@@ -41,5 +43,18 @@ public class GetByIdOrderQueryDtoItemProduct
     public required int ProductId { get; set; }
     public required string ProductName { get; set; }
     public required string ProductCategoryName { get; set; }
+
+}
+
+public class GetByIdOrderQueryDtoItemPersonalization
+{
+    public required int PersonalizationTypeId { get; set; }
+    public required string TypeName { get; set; }
+    public required string ? Text { get; set; }
+    public required string? ImageUrl { get; set; }
+    public required string? DesignTemplateName { get; set; }
+    public required string ? DesignTemplateImageUrl { get; set; }
+    public required decimal? Price { get; set; }
+
 
 }

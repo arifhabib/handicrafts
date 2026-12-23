@@ -57,4 +57,31 @@ public class OrderItemEntity : BaseEntity
     /// Final total for this item (Subtotal - Discount).
     /// </summary>
     public required decimal Total { get; set; }
+
+    public int? ProductVariantId { get; set; }
+
+    public ProductVariantEntity? ProductVariant { get; set; }
+
+    public int? PersonalizationTypeId { get; set; }
+
+    public PersonalizationTypeEntity? PersonalizationType { get; set; }
+
+    
+    public string? PersonalizationText { get; set; }
+
+    public string? PersonalizationImageUrl { get; set; }
+
+
+    public int? DesignTemplateId { get; set; }
+
+    public DesignTemplateEntity? DesignTemplate { get; set; }
+
+ 
+    public decimal? PersonalizationPrice { get; set; }
+
+    public static class Constraints
+    {
+        public const int PersonalizationTextMaxLength = 200;
+        public const int PersonalizationImageUrlMaxLength = 500;
+    }
 }
