@@ -82,6 +82,20 @@
   font-weight: 600;
 }
 
+.item-option {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: client-page.$text-light;
+
+  mat-icon {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+  }
+}
+
 .product-category,
 .discount-percent {
   font-size: 13px;

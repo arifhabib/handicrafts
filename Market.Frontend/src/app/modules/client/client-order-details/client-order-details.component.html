@@ -71,6 +71,24 @@
                 <td>
                   <span class="product-name">{{ item.product.productName }}</span>
                   <span class="product-category">{{ item.product.productCategoryName }}</span>
+                  @if (item.variantLabel) {
+                    <span class="item-option">{{ item.variantLabel }}</span>
+                  }
+                  @if (item.personalization; as p) {
+                    <span class="item-option">
+                      <mat-icon aria-hidden="true">brush</mat-icon>
+                      {{ p.typeName }}
+                      @if (p.text) {
+                        · „{{ p.text }}“
+                      }
+                      @if (p.designTemplateName) {
+                        · {{ 'CART.TEMPLATE' | translate }}: {{ p.designTemplateName }}
+                      }
+                      @if (p.imageUrl) {
+                        · <a [href]="p.imageUrl | apiUrl" target="_blank" rel="noopener">{{ 'CART.OWN_IMAGE' | translate }}</a>
+                      }
+                    </span>
+                  }
                 </td>
                 <td class="text-right">{{ item.unitPrice | money }}</td>
                 <td class="text-right">{{ item.quantity }}</td>

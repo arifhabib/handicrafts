@@ -240,8 +240,7 @@
     "DELIVERY_ADDRESS": "Delivery address",
     "ADDRESS_MISSING": "Address or city is missing.",
     "ADD_ADDRESS": "Add them in your profile",
-    "ADDRESS_NOTE": "The order is delivered to the address in your profile (My profile).",
-    "PERSONALIZED_NOT_YET": "Ordering personalized products is not available yet. Remove them from the cart to order the rest."
+    "ADDRESS_NOTE": "The order is delivered to the address in your profile (My profile)."
   },
   "CURRENCY": {
     "SELECT": "Currency for prices",
@@ -659,7 +658,8 @@
       "TOTALS_HINT": "Prices, discounts and the final amount are calculated by the server on save; amounts in the form are only an estimate.",
       "SAVED": "The order was saved.",
       "NOT_DRAFT": "The order is not in Draft status and cannot be changed.",
-      "BACK_TO_LIST": "Back to orders"
+      "BACK_TO_LIST": "Back to orders",
+      "OPTIONS_LOCKED": "only the quantity can be changed"
     }
   },
   "EXCHANGE_RATES": {

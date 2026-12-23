@@ -48,6 +48,8 @@ interface OrderEditForm {
 /**
  * Validator na FormArray-u (cross-row): isti proizvod ne smije biti u dvije stavke
  * (backend to isto odbija). Greška je na nizu: { duplicateProduct: true }.
+ * Stavke s opcijom ili dizajnom imaju onemogućen proizvod (disabled kontrola nije u .value),
+ * pa se ne broje – dvije personalizovane šolje smiju biti u istoj narudžbi.
  */
 function uniqueProductsValidator(control: AbstractControl): ValidationErrors | null {
   const ids = (control.value as { product: ProductPickerValue }[])
@@ -167,6 +169,23 @@ export class OrderEditComponent extends BaseComponent implements OnInit, HasUnsa
    * Iznos stavke sa servera (zadnje snimanje) – samo za snimljenu stavku kojoj proizvod nije
    * promijenjen. Ako je izabran drugi proizvod, snimljeni iznos se odnosi na stari proizvod.
    */
+  /**
+   * Opcija i dizajn snimljene stavke ("M / crna · Bakrorez „Mostar 2026“"), ili null za običnu stavku.
+   * Takvoj stavci admin mijenja samo količinu – proizvod je zaključan (backend to isto traži).
+   */
+  optionsLabel(item: FormGroup<OrderItemForm>): string | null {
+    const id = item.controls.id.value;
+    const saved = id > 0 ? this.order?.items.find((i) => i.id === id) : undefined;
+    if (!saved || (!saved.variantLabel && !saved.personalization)) {
+      return null;
+    }
+    const p = saved.personalization;
+    const design = p
+      ? [p.typeName, p.text ? `„${p.text}“` : null, p.designTemplateName].filter((x) => !!x).join(' ')
+      : null;
+    return [saved.variantLabel, design].filter((x) => !!x).join(' · ');
+  }
+
   serverItem(item: FormGroup<OrderItemForm>): GetByIdOrderQueryDtoItem | undefined {
     const id = item.controls.id.value;
     const saved = id > 0 ? this.order?.items.find((i) => i.id === id) : undefined;
@@ -262,12 +281,15 @@ export class OrderEditComponent extends BaseComponent implements OnInit, HasUnsa
         }
       : null;
 
+    // stavka s opcijom (varijantom) ili dizajnom: proizvod se ne mijenja, samo količina
+    const hasOptions = !!item && (!!item.variantLabel || !!item.personalization);
+
     return new FormGroup<OrderItemForm>({
       id: new FormControl(item?.id ?? 0, { nonNullable: true }),
-      product: new FormControl<ProductPickerValue>(product, [
-        Validators.required,
-        productSelectedValidator
-      ]),
+      product: new FormControl<ProductPickerValue>(
+        { value: product, disabled: hasOptions },
+        [Validators.required, productSelectedValidator]
+      ),
       quantity: new FormControl<number | null>(item?.quantity ?? 1, [
         Validators.required,
         Validators.min(1),
