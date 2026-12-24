@@ -144,9 +144,11 @@ export class OrderStatusHelper {
   static getNextStatuses(currentStatus: OrderStatusType): OrderStatusType[] {
     switch (currentStatus) {
       case OrderStatusType.Draft:
-        return [OrderStatusType.Confirmed, OrderStatusType.Cancelled];
+        // na čekanju: potvrda (s rokom) ili odbijanje (s razlogom) u detaljima narudžbe
+        return [];
       case OrderStatusType.Confirmed:
-        return [OrderStatusType.Paid, OrderStatusType.Cancelled];
+        // odbijanje potvrđene narudžbe također ide uz razlog, u detaljima
+        return [OrderStatusType.Paid];
       case OrderStatusType.Paid:
         return [OrderStatusType.Completed, OrderStatusType.Cancelled];
       case OrderStatusType.Completed:

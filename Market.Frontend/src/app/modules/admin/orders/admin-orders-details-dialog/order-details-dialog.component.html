@@ -157,6 +157,99 @@
         <p class="note-text">{{ order.note }}</p>
       </mat-card-content>
     </mat-card>
+
+    <!-- Rok, razlog odbijanja i historija statusa -->
+    <mat-card class="info-card" *ngIf="order.readyByDate || order.rejectionReason || order.statusHistory.length">
+      <mat-card-header>
+        <mat-icon mat-card-avatar>history</mat-icon>
+        <mat-card-title>{{ 'ORDERS.HISTORY.TITLE' | translate }}</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <p class="decision-line" *ngIf="order.readyByDate">
+          <mat-icon>event_available</mat-icon>
+          {{ 'ORDERS.HISTORY.READY_BY' | translate }}: <strong>{{ order.readyByDate | date:'dd.MM.yyyy' }}</strong>
+        </p>
+        <p class="decision-line rejected" *ngIf="order.rejectionReason">
+          <mat-icon>block</mat-icon>
+          {{ 'ORDERS.HISTORY.REJECTION_REASON' | translate }}: {{ order.rejectionReason }}
+        </p>
+        <ol class="history-list">
+          <li *ngFor="let h of order.statusHistory">
+            <span class="history-date">{{ h.changedAtUtc | date:'dd.MM.yyyy HH:mm' }}</span>
+            <span>
+              <ng-container *ngIf="h.fromStatus !== null">{{ getStatusLabel(h.fromStatus) | translate }} → </ng-container>
+              <strong>{{ getStatusLabel(h.toStatus) | translate }}</strong>
+              <span class="history-by" *ngIf="h.changedByName"> · {{ h.changedByName }}</span>
+            </span>
+            <span class="history-note" *ngIf="h.note">{{ h.note }}</span>
+          </li>
+        </ol>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Odluka radnje: potvrda s rokom ili odbijanje uz razlog -->
+    <mat-card class="info-card decision-card" *ngIf="canReject">
+      <mat-card-header>
+        <mat-icon mat-card-avatar>gavel</mat-icon>
+        <mat-card-title>{{ 'ORDERS.DECISION.TITLE' | translate }}</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="decision-buttons" *ngIf="action === 'none'">
+          <button mat-flat-button color="primary" type="button" *ngIf="isPending" (click)="openConfirm()">
+            <mat-icon>check_circle</mat-icon>
+            {{ 'ORDERS.DECISION.CONFIRM' | translate }}
+          </button>
+          <button mat-stroked-button color="warn" type="button" (click)="openReject()">
+            <mat-icon>block</mat-icon>
+            {{ 'ORDERS.DECISION.REJECT' | translate }}
+          </button>
+        </div>
+
+        <form *ngIf="action === 'confirm'" [formGroup]="confirmForm" (ngSubmit)="submitConfirm()" class="decision-form">
+          <p class="decision-hint" *ngIf="order.maxProductionDays > 0">
+            {{ 'ORDERS.DECISION.MIN_DATE_HINT' | translate: { days: order.maxProductionDays } }}
+          </p>
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'ORDERS.HISTORY.READY_BY' | translate }}</mat-label>
+            <input matInput [matDatepicker]="readyPicker" formControlName="readyByDate" [min]="minReadyDate" />
+            <mat-datepicker-toggle matIconSuffix [for]="readyPicker"></mat-datepicker-toggle>
+            <mat-datepicker #readyPicker></mat-datepicker>
+            <mat-error><app-fit-field-error [control]="confirmForm.controls.readyByDate" /></mat-error>
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'ORDERS.DECISION.NOTE' | translate }}</mat-label>
+            <textarea matInput formControlName="note" rows="2" maxlength="500"></textarea>
+            <mat-error><app-fit-field-error [control]="confirmForm.controls.note" /></mat-error>
+          </mat-form-field>
+          <p class="action-error" *ngIf="actionError">{{ actionError }}</p>
+          <div class="decision-buttons">
+            <button mat-button type="button" (click)="cancelAction()" [disabled]="isSaving">{{ 'COMMON.CANCEL' | translate }}</button>
+            <button mat-flat-button color="primary" type="submit" [disabled]="isSaving">
+              <mat-icon>check_circle</mat-icon>
+              {{ 'ORDERS.DECISION.CONFIRM' | translate }}
+            </button>
+          </div>
+        </form>
+
+        <form *ngIf="action === 'reject'" [formGroup]="rejectForm" (ngSubmit)="submitReject()" class="decision-form">
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'ORDERS.HISTORY.REJECTION_REASON' | translate }}</mat-label>
+            <textarea matInput formControlName="reason" rows="3" maxlength="500"
+                      [placeholder]="'ORDERS.DECISION.REASON_PLACEHOLDER' | translate"></textarea>
+            <mat-hint align="end">{{ rejectForm.controls.reason.value.length }}/500</mat-hint>
+            <mat-error><app-fit-field-error [control]="rejectForm.controls.reason" /></mat-error>
+          </mat-form-field>
+          <p class="action-error" *ngIf="actionError">{{ actionError }}</p>
+          <div class="decision-buttons">
+            <button mat-button type="button" (click)="cancelAction()" [disabled]="isSaving">{{ 'COMMON.CANCEL' | translate }}</button>
+            <button mat-flat-button color="warn" type="submit" [disabled]="isSaving">
+              <mat-icon>block</mat-icon>
+              {{ 'ORDERS.DECISION.REJECT' | translate }}
+            </button>
+          </div>
+        </form>
+      </mat-card-content>
+    </mat-card>
   </div>
 
   <!-- Actions -->

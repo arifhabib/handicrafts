@@ -20,8 +20,20 @@ public class ChangeOrderStatusCommandHandler(IAppDbContext db, IAppCurrentUser c
         // Validate status transition
         ValidateStatusTransition(order.Status, request.NewStatus);
 
+        var oldStatus = order.Status;
+
         // Update status
         order.Status = request.NewStatus;
+
+        // svaka promjena statusa ide u historiju (ko, kad, iz kojeg u koji)
+        db.OrderStatusHistory.Add(new OrderStatusHistoryEntity
+        {
+            OrderId = order.Id,
+            FromStatus = oldStatus,
+            ToStatus = request.NewStatus,
+            ChangedAtUtc = DateTime.UtcNow,
+            ChangedByUserId = currentUser.UserId
+        });
 
         // If marking as paid, set paid date
         if (request.NewStatus == OrderStatusType.Paid && !order.PaidAtUtc.HasValue)
@@ -34,11 +46,25 @@ public class ChangeOrderStatusCommandHandler(IAppDbContext db, IAppCurrentUser c
 
     private static void ValidateStatusTransition(OrderStatusType current, OrderStatusType next)
     {
+        // Narudžba na čekanju se potvrđuje (PUT /Orders/{id}/confirm, s rokom izrade) ili odbija
+        // (PUT /Orders/{id}/reject, s razlogom) – ne ovdje, jer ovdje nema roka ni razloga.
+        if (current == OrderStatusType.Draft)
+        {
+            throw new MarketBusinessRuleException("order.status.useConfirmOrReject",
+                "Narudžba na čekanju se potvrđuje s rokom izrade ili odbija uz razlog.");
+        }
+
+        if (current == OrderStatusType.Confirmed && next == OrderStatusType.Cancelled)
+        {
+            throw new MarketBusinessRuleException("order.status.useReject",
+                "Potvrđena narudžba se odbija uz razlog.");
+        }
+
         // Define valid transitions
         var validTransitions = new Dictionary<OrderStatusType, OrderStatusType[]>
         {
-            { OrderStatusType.Draft, new[] { OrderStatusType.Confirmed, OrderStatusType.Cancelled } },
-            { OrderStatusType.Confirmed, new[] { OrderStatusType.Paid, OrderStatusType.Cancelled } },
+            { OrderStatusType.Draft, Array.Empty<OrderStatusType>() },
+            { OrderStatusType.Confirmed, new[] { OrderStatusType.Paid } },
             { OrderStatusType.Paid, new[] { OrderStatusType.Completed, OrderStatusType.Cancelled } },
             { OrderStatusType.Completed, Array.Empty<OrderStatusType>() },
             { OrderStatusType.Cancelled, Array.Empty<OrderStatusType>() }

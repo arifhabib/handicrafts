@@ -277,7 +277,8 @@
     },
     "ORDER_DETAILS": {
       "TITLE": "Order {{reference}}",
-      "BACK": "Back to orders"
+      "BACK": "Back to orders",
+      "PENDING_NOTE": "The order is waiting for the shop to confirm it. We will let you know the ready date."
     }
   },
   "ADMIN_PANEL": {
@@ -581,7 +582,7 @@
     "NO_DATA": "No orders found",
     "NO_DATA_FILTER": "No orders match your filters",
     "STATUS": {
-      "DRAFT": "Draft",
+      "DRAFT": "Pending",
       "CONFIRMED": "Confirmed",
       "PAID": "Paid",
       "COMPLETED": "Completed",
@@ -660,6 +661,21 @@
       "NOT_DRAFT": "The order is not in Draft status and cannot be changed.",
       "BACK_TO_LIST": "Back to orders",
       "OPTIONS_LOCKED": "only the quantity can be changed"
+    },
+    "HISTORY": {
+      "TITLE": "Deadline and history",
+      "READY_BY": "Ready by",
+      "REJECTION_REASON": "Rejection reason"
+    },
+    "DECISION": {
+      "TITLE": "Shop decision",
+      "CONFIRM": "Confirm",
+      "REJECT": "Reject",
+      "NOTE": "Note for the customer (optional)",
+      "REASON_PLACEHOLDER": "e.g. The image is too blurry for copper engraving, please send a sharper one",
+      "MIN_DATE_HINT": "Personalization takes {{days}} days, so the date cannot be earlier.",
+      "CONFIRMED": "The order is confirmed.",
+      "REJECTED": "The order is rejected."
     }
   },
   "EXCHANGE_RATES": {

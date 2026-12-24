@@ -47,7 +47,25 @@
           <dt>{{ 'ORDERS.DETAILS.NOTE' | translate }}</dt>
           <dd class="note">{{ order.note }}</dd>
         }
+        @if (order.readyByDate) {
+          <dt>{{ 'ORDERS.HISTORY.READY_BY' | translate }}</dt>
+          <dd><strong>{{ order.readyByDate | date: 'dd.MM.yyyy' }}</strong></dd>
+        }
       </dl>
+
+      <!-- kupac vidi status narudžbe na čekanju i razlog ako je odbijena -->
+      @if (order.status === statusType.Draft) {
+        <p class="status-note">
+          <mat-icon>hourglass_top</mat-icon>
+          {{ 'CLIENT.ORDER_DETAILS.PENDING_NOTE' | translate }}
+        </p>
+      }
+      @if (order.rejectionReason) {
+        <p class="status-note rejected">
+          <mat-icon>block</mat-icon>
+          {{ 'ORDERS.HISTORY.REJECTION_REASON' | translate }}: {{ order.rejectionReason }}
+        </p>
+      }
     </mat-card>
 
     <mat-card appearance="outlined" class="items-card">
@@ -122,5 +140,26 @@
         }
       </mat-card-content>
     </mat-card>
+
+    @if (order.statusHistory.length) {
+      <mat-card appearance="outlined" class="items-card">
+        <mat-card-header>
+          <mat-card-title>{{ 'ORDERS.HISTORY.TITLE' | translate }}</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <ol class="history-list">
+            @for (h of order.statusHistory; track $index) {
+              <li>
+                <span class="history-date">{{ h.changedAtUtc | date: 'dd.MM.yyyy HH:mm' }}</span>
+                <strong>{{ statusHelper.getLabel(h.toStatus) | translate }}</strong>
+                @if (h.note) {
+                  <span class="history-note">{{ h.note }}</span>
+                }
+              </li>
+            }
+          </ol>
+        </mat-card-content>
+      </mat-card>
+    }
   }
 </div>

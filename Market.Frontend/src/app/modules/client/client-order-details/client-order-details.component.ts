@@ -4,6 +4,7 @@ import { ActivatedRoute } from '@angular/router';
 import { OrdersApiService } from '../../../api-services/orders/orders-api.service';
 import { GetOrderByIdQueryDto } from '../../../api-services/orders/orders-api.models';
 import { OrderStatusHelper } from '../../../api-services/orders/order-status.helper';
+import { OrderStatusType } from '../../../api-services/orders/orders-api.models';
 import { BaseComponent } from '../../../core/components/base-classes/base-component';
 import { CurrencyService } from '../../../core/services/currency/currency.service';
 import { getErrorMessage } from '../../../core/interceptors/error-logging-interceptor.service';
@@ -24,6 +25,7 @@ export class ClientOrderDetailsComponent extends BaseComponent implements OnInit
   protected currency = inject(CurrencyService);
 
   protected readonly statusHelper = OrderStatusHelper;
+  protected readonly statusType = OrderStatusType;
 
   order: GetOrderByIdQueryDto | null = null;
 

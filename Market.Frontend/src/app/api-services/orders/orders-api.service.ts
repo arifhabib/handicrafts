@@ -10,7 +10,9 @@ import {
   GetOrderByIdQueryDto,
   CreateOrderCommand,
   UpdateOrderCommand,
-  OrderStatusType
+  OrderStatusType,
+  ConfirmOrderCommand,
+  RejectOrderCommand
 } from './orders-api.models';
 import { buildHttpParams } from '../../core/models/build-http-params';
 import { CreatedResponse } from '../../core/models/created-response';
@@ -83,5 +85,19 @@ export class OrdersApiService {
     return this.http.put<void>(`${this.baseUrl}/${id}/change-status`, {
       newStatus: newStatus
     });
+  }
+
+  /**
+   * PUT /Orders/{id}/confirm (admin) – narudžba na čekanju → Confirmed, s obećanim rokom izrade.
+   */
+  confirm(id: number, payload: ConfirmOrderCommand): Observable<void> {
+    return this.http.put<void>(`${this.baseUrl}/${id}/confirm`, payload);
+  }
+
+  /**
+   * PUT /Orders/{id}/reject (admin) – neplaćena narudžba → Cancelled, uz razlog za kupca.
+   */
+  reject(id: number, payload: RejectOrderCommand): Observable<void> {
+    return this.http.put<void>(`${this.baseUrl}/${id}/reject`, payload);
   }
 }

@@ -24,6 +24,16 @@ public class CreateOrderCommandHandler(IAppDbContext ctx, IAppCurrentUser curren
             Note = request.Note
         };
         ctx.Orders.Add(order);
+
+        // prvi zapis u historiji: narudžba je kreirana i čeka potvrdu radnje
+        ctx.OrderStatusHistory.Add(new OrderStatusHistoryEntity
+        {
+            Order = order,
+            FromStatus = null,
+            ToStatus = OrderStatusType.Draft,
+            ChangedAtUtc = nowUtc,
+            ChangedByUserId = userId
+        });
         #endregion
 
         #region Load products from database and prepare a map
