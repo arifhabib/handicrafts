@@ -7,6 +7,7 @@ using Market.Application.Modules.Sales.Orders.Queries.List;
 using Market.Application.Modules.Sales.Orders.Queries.ListWithItems;
 using Market.Domain.Entities.Sales;
 using Market.Shared.Constants;
+using Market.Application.Modules.Sales.Orders.Commands.Reject;
 
 namespace Market.API.Controllers;
 
@@ -62,6 +63,13 @@ public class OrdersController(ISender sender) : ControllerBase
     [HttpPut("{id:int}/confirm")]
     [Authorize(Policy = PolicyNames.Admin)]
     public async Task Confirm(int id, ConfirmOrderCommand command, CancellationToken ct)
+    {
+        command.Id = id;
+        await sender.Send(command, ct);
+    }
+    [HttpPut("{id:int}/reject")]
+    [Authorize(Policy = PolicyNames.Admin)]
+    public async Task Reject(int id, RejectOrderCommand command, CancellationToken ct)
     {
         command.Id = id;
         await sender.Send(command, ct);
