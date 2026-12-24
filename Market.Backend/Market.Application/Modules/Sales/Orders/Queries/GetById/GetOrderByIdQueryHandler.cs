@@ -31,6 +31,22 @@ public sealed class GetOrderByIdQueryHandler(IAppDbContext ctx, IAppCurrentUser 
                 Status = x.Status,
                 TotalAmount = x.TotalAmount,
                 Note = x.Note,
+                ReadyByDate = x.ReadyByDate,
+                RejectionReason = x.RejectionReason,
+                MaxProductionDays = x.Items
+                    .Where(i => i.PersonalizationType != null)
+                    .Max(i => (int?)i.PersonalizationType!.ProductionDays) ?? 0,
+                StatusHistory = x.StatusHistory
+                    .OrderBy(h => h.ChangedAtUtc)
+                    .Select(h => new GetByIdOrderQueryDtoStatusChange
+                    {
+                        FromStatus = h.FromStatus,
+                        ToStatus = h.ToStatus,
+                        ChangedAtUtc = h.ChangedAtUtc,
+                        ChangedByName = h.ChangedByUser != null ? h.ChangedByUser.Firstname + " " + h.ChangedByUser.Lastname : null,
+                        Note = h.Note
+                    })
+                    .ToList(),
                 //"x.Items" ili "ctx.OrderItems.Where(x => x.OrderId == x.Id)"
                 Items = x.Items.Select(i => new GetByIdOrderQueryDtoItem
                 {

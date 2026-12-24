@@ -277,7 +277,8 @@
     },
     "ORDER_DETAILS": {
       "TITLE": "Narudžba {{reference}}",
-      "BACK": "Nazad na narudžbe"
+      "BACK": "Nazad na narudžbe",
+      "PENDING_NOTE": "Narudžba čeka potvrdu radnje. Javit ćemo vam rok izrade."
     }
   },
   "ADMIN_PANEL": {
@@ -581,7 +582,7 @@
     "NO_DATA": "Nema narudžbi",
     "NO_DATA_FILTER": "Nema narudžbi koje odgovaraju filterima",
     "STATUS": {
-      "DRAFT": "Nacrt",
+      "DRAFT": "Na čekanju",
       "CONFIRMED": "Potvrđena",
       "PAID": "Plaćena",
       "COMPLETED": "Završena",
@@ -660,6 +661,21 @@
       "NOT_DRAFT": "Narudžba nije u statusu Nacrt i ne može se mijenjati.",
       "BACK_TO_LIST": "Nazad na narudžbe",
       "OPTIONS_LOCKED": "samo količina se mijenja"
+    },
+    "HISTORY": {
+      "TITLE": "Rok i historija",
+      "READY_BY": "Rok izrade",
+      "REJECTION_REASON": "Razlog odbijanja"
+    },
+    "DECISION": {
+      "TITLE": "Odluka radnje",
+      "CONFIRM": "Potvrdi",
+      "REJECT": "Odbij",
+      "NOTE": "Napomena za kupca (opciono)",
+      "REASON_PLACEHOLDER": "npr. Slika je premutna za bakrorez, pošaljite oštriju",
+      "MIN_DATE_HINT": "Personalizacija traje {{days}} dana, pa rok ne može biti raniji.",
+      "CONFIRMED": "Narudžba je potvrđena.",
+      "REJECTED": "Narudžba je odbijena."
     }
   },
   "EXCHANGE_RATES": {

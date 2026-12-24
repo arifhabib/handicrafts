@@ -14,6 +14,26 @@ public sealed class GetOrderByIdQueryDto
     public required string? Note { get; set; }
     public required List<GetByIdOrderQueryDtoItem> Items { get; set; }
 
+    /// <summary>Date the shop promised the order will be ready (set on confirmation).</summary>
+    public required DateTime? ReadyByDate { get; set; }
+
+    /// <summary>Reason the shop gave when it rejected the order.</summary>
+    public required string? RejectionReason { get; set; }
+
+    /// <summary>Longest production time of the personalized items (0 if none) – the earliest possible ready date is today + this.</summary>
+    public required int MaxProductionDays { get; set; }
+
+    /// <summary>Status changes, oldest first.</summary>
+    public required List<GetByIdOrderQueryDtoStatusChange> StatusHistory { get; set; }
+}
+
+public sealed class GetByIdOrderQueryDtoStatusChange
+{
+    public required OrderStatusType? FromStatus { get; set; }
+    public required OrderStatusType ToStatus { get; set; }
+    public required DateTime ChangedAtUtc { get; set; }
+    public required string? ChangedByName { get; set; }
+    public required string? Note { get; set; }
 }
 public sealed class GetByIdOrderQueryDtoUser
 {

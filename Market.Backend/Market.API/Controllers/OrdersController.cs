@@ -1,10 +1,13 @@
+using Market.Application.Modules.Sales.Orders.Commands.Confirm;
 using Market.Application.Modules.Sales.Orders.Commands.Create;
 using Market.Application.Modules.Sales.Orders.Commands.Status;
 using Market.Application.Modules.Sales.Orders.Commands.Update;
 using Market.Application.Modules.Sales.Orders.Queries.GetById;
 using Market.Application.Modules.Sales.Orders.Queries.List;
 using Market.Application.Modules.Sales.Orders.Queries.ListWithItems;
+using Market.Domain.Entities.Sales;
 using Market.Shared.Constants;
+using Market.Application.Modules.Sales.Orders.Commands.Reject;
 
 namespace Market.API.Controllers;
 
@@ -56,5 +59,19 @@ public class OrdersController(ISender sender) : ControllerBase
         command.Id = id;
         await sender.Send(command, ct);
         // no return -> 204 No Content
+    }
+    [HttpPut("{id:int}/confirm")]
+    [Authorize(Policy = PolicyNames.Admin)]
+    public async Task Confirm(int id, ConfirmOrderCommand command, CancellationToken ct)
+    {
+        command.Id = id;
+        await sender.Send(command, ct);
+    }
+    [HttpPut("{id:int}/reject")]
+    [Authorize(Policy = PolicyNames.Admin)]
+    public async Task Reject(int id, RejectOrderCommand command, CancellationToken ct)
+    {
+        command.Id = id;
+        await sender.Send(command, ct);
     }
 }

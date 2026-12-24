@@ -56,13 +56,14 @@ public class OrderEntity : BaseEntity
     ///// </summary>
     public IReadOnlyCollection<OrderItemEntity> Items { get; set; } = new List<OrderItemEntity>();
 
-    /// <summary>
-    /// Single source of truth for technical/business constraints.
-    /// Used in validators and EF configuration.
-    /// </summary>
+    public DateTime? ReadyByDate { get; set; }
+    public string? RejectionReason { get; set; }
+
+    public IReadOnlyCollection<OrderStatusHistoryEntity> StatusHistory { get; set; } = new List<OrderStatusHistoryEntity>();
     public static class Constraints
     {
         public const int ReferenceMaxLength = 30;
+        public const int RejectionReasonMaxLength = 500;
     }
 }
 

@@ -195,6 +195,26 @@ export interface GetOrderByIdQueryDto {
   totalAmount: number;
   note: string | null;
   items: GetByIdOrderQueryDtoItem[];
+  /** obećani rok izrade (ISO), postavlja se pri potvrdi */
+  readyByDate: string | null;
+  /** razlog odbijanja koji je radnja dala kupcu */
+  rejectionReason: string | null;
+  /** najduži rok izrade personalizacije u danima (0 = nema personalizacije); najraniji rok = danas + ovo */
+  maxProductionDays: number;
+  /** promjene statusa, najstarija prva */
+  statusHistory: GetByIdOrderQueryDtoStatusChange[];
+}
+
+/**
+ * Jedna promjena statusa narudžbe (GetById)
+ */
+export interface GetByIdOrderQueryDtoStatusChange {
+  /** null za prvi zapis (narudžba kreirana) */
+  fromStatus: OrderStatusType | null;
+  toStatus: OrderStatusType;
+  changedAtUtc: string;
+  changedByName: string | null;
+  note: string | null;
 }
 
 /**
@@ -232,6 +252,22 @@ export interface CreateOrderCommand {
   note?: string | null;
   /** bar jedna stavka; ista obična stavka (proizvod + varijanta) samo jednom, personalizovane uvijek posebno */
   items: CreateOrderCommandItem[];
+}
+
+/**
+ * Command for PUT /Orders/{id}/confirm – radnja potvrđuje narudžbu na čekanju
+ */
+export interface ConfirmOrderCommand {
+  /** datum (YYYY-MM-DD); ne prije danas + maxProductionDays */
+  readyByDate: string;
+  note?: string | null;
+}
+
+/**
+ * Command for PUT /Orders/{id}/reject – radnja odbija narudžbu uz razlog (10–500 znakova)
+ */
+export interface RejectOrderCommand {
+  reason: string;
 }
 
 /**

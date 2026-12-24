@@ -532,3 +532,72 @@ $hover-bg: rgba(73, 118, 181, 0.04);
     grid-template-columns: 1fr !important;
   }
 }
+
+// === Rok, historija i odluka (Z12) ===
+.decision-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 8px;
+
+  mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+  }
+
+  &.rejected {
+    color: #c62828;
+  }
+}
+
+.history-list {
+  margin: 0;
+  padding-left: 20px;
+
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    padding: 4px 0;
+  }
+
+  .history-date,
+  .history-by {
+    color: rgba(0, 0, 0, 0.6);
+    font-size: 13px;
+  }
+
+  .history-note {
+    flex-basis: 100%;
+    font-size: 13px;
+    font-style: italic;
+  }
+}
+
+.decision-form {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  mat-form-field {
+    width: 100%;
+  }
+}
+
+.decision-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.decision-hint {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.action-error {
+  margin: 0;
+  color: #c62828;
+}

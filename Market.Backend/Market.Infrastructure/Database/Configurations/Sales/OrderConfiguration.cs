@@ -22,5 +22,8 @@ public class OrderConfiguration : IEntityTypeConfiguration<OrderEntity>
           // Soft delete (IsDeleted = true) is an UPDATE and never reaches this FK rule.
           .OnDelete(DeleteBehavior.Restrict);
 
+        builder
+    .Property(x => x.RejectionReason)
+    .HasMaxLength(OrderEntity.Constraints.RejectionReasonMaxLength);
     }
 }
