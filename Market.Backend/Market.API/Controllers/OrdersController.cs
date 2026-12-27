@@ -8,6 +8,7 @@ using Market.Application.Modules.Sales.Orders.Queries.ListWithItems;
 using Market.Domain.Entities.Sales;
 using Market.Shared.Constants;
 using Market.Application.Modules.Sales.Orders.Commands.Reject;
+using Market.Application.Modules.Sales.Orders.Commands.Cancel;
 
 namespace Market.API.Controllers;
 
@@ -74,4 +75,12 @@ public class OrdersController(ISender sender) : ControllerBase
         command.Id = id;
         await sender.Send(command, ct);
     }
+
+    // bez Admin politike: otkazuje kupac (handler pazi da je narudžba njegova)
+    [HttpPut("{id:int}/cancel")]
+    public async Task Cancel(int id, CancellationToken ct)
+    {
+        await sender.Send(new CancelMyOrderCommand { Id = id }, ct);
+    }
+
 }
