@@ -1,4 +1,5 @@
-﻿using Market.Domain.Entities.Sales;
+﻿using Market.Application.Modules.Sales.Orders.Common;
+using Market.Domain.Entities.Sales;
 
 namespace Market.Application.Modules.Sales.Orders.Commands.Confirm;
 
@@ -31,6 +32,9 @@ public sealed class ConfirmOrderCommandHandler(IAppDbContext ctx, IAppCurrentUse
             throw new MarketBusinessRuleException("order.confirm.readyTooSoon",
                 $"Rok ne može biti prije {earliest:dd.MM.yyyy.}: izrada personalizacije traje {productionDays} dana.");
         }
+
+        // potvrdom se roba rezerviše za kupca: zalihe se skidaju (409 ako ih više nema dovoljno)
+        await OrderStock.ReserveAsync(ctx, order.Id, ct);
 
         var oldStatus = order.Status;
 

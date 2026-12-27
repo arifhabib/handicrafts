@@ -1,4 +1,5 @@
-﻿using Market.Domain.Entities.Sales;
+﻿using Market.Application.Modules.Sales.Orders.Common;
+using Market.Domain.Entities.Sales;
 
 namespace Market.Application.Modules.Sales.Orders.Commands.Status;
 
@@ -21,6 +22,12 @@ public class ChangeOrderStatusCommandHandler(IAppDbContext db, IAppCurrentUser c
         ValidateStatusTransition(order.Status, request.NewStatus);
 
         var oldStatus = order.Status;
+
+        // otkazana plaćena narudžba vraća zalihe (povrat novca dolazi u #15)
+        if (request.NewStatus == OrderStatusType.Cancelled && OrderStock.IsReserved(oldStatus))
+        {
+            await OrderStock.ReleaseAsync(db, order.Id, ct);
+        }
 
         // Update status
         order.Status = request.NewStatus;

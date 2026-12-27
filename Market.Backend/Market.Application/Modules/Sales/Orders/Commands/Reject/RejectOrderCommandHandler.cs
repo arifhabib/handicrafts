@@ -1,4 +1,5 @@
-﻿using Market.Domain.Entities.Sales;
+﻿using Market.Application.Modules.Sales.Orders.Common;
+using Market.Domain.Entities.Sales;
 
 namespace Market.Application.Modules.Sales.Orders.Commands.Reject;
 
@@ -21,6 +22,12 @@ public sealed class RejectOrderCommandHandler(IAppDbContext ctx, IAppCurrentUser
 
         string reason = request.Reason.Trim();
         var oldStatus = order.Status;
+
+        // potvrđena narudžba je već skinula zalihe – vraćaju se
+        if (OrderStock.IsReserved(oldStatus))
+        {
+            await OrderStock.ReleaseAsync(ctx, order.Id, ct);
+        }
 
         order.Status = OrderStatusType.Cancelled;
         order.RejectionReason = reason;
