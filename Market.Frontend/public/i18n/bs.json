@@ -273,7 +273,13 @@
       "NEW_ORDER": "Nova kupovina",
       "EMPTY_TITLE": "Još nemate narudžbi",
       "EMPTY_TEXT": "Kad naručite proizvode, narudžbe će se pojaviti ovdje.",
-      "START_SHOPPING": "Započnite kupovinu"
+      "START_SHOPPING": "Započnite kupovinu",
+      "FILTER_STATUS": "Status",
+    "ALL_STATUSES": "Svi statusi",
+    "CANCEL": "Otkaži narudžbu",
+    "CANCEL_TITLE": "Otkazivanje narudžbe",
+    "CANCEL_MESSAGE": "Da li sigurno želite otkazati narudžbu {{number}}? Ovo se ne može poništiti.",
+    "CANCELLED": "Narudžba je otkazana."
     },
     "ORDER_DETAILS": {
       "TITLE": "Narudžba {{reference}}",

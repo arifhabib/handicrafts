@@ -135,6 +135,11 @@ export class OrderStatusHelper {
       status === OrderStatusType.Paid;
   }
 
+
+  static canCustomerCancel(status:OrderStatusType):boolean{
+    return status===OrderStatusType.Draft ||status ===OrderStatusType.Confirmed;
+  }
+
   /**
    * Get next possible status transitions
    *

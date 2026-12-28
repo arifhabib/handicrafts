@@ -58,3 +58,11 @@ table {
 .km-note {
   @include client-page.km-note;
 }
+
+.filters {
+  margin-bottom: 16px;
+
+  mat-form-field {
+    width: 240px;
+  }
+}

@@ -100,4 +100,9 @@ export class OrdersApiService {
   reject(id: number, payload: RejectOrderCommand): Observable<void> {
     return this.http.put<void>(`${this.baseUrl}/${id}/reject`, payload);
   }
+
+  cancel(id:number):Observable<void>
+  {
+    return this.http.put<void>(`${this.baseUrl}/${id}/cancel`,{});
+  }
 }

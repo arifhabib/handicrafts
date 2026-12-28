@@ -273,7 +273,13 @@
       "NEW_ORDER": "Shop now",
       "EMPTY_TITLE": "You have no orders yet",
       "EMPTY_TEXT": "Once you order products, your orders will appear here.",
-      "START_SHOPPING": "Start shopping"
+      "START_SHOPPING": "Start shopping",
+      "FILTER_STATUS": "Status",
+    "ALL_STATUSES": "All statuses",
+    "CANCEL": "Cancel order",
+    "CANCEL_TITLE": "Cancel order",
+    "CANCEL_MESSAGE": "Do you really want to cancel order {{number}}? This cannot be undone.",
+    "CANCELLED": "The order is cancelled."
     },
     "ORDER_DETAILS": {
       "TITLE": "Order {{reference}}",
