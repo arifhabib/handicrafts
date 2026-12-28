@@ -4,13 +4,13 @@ using Market.Domain.Entities.Sales;
 namespace Market.Application.Modules.Sales.Orders.Commands.Cancel;
 
 public sealed class CancelMyOrderCommandHandler(IAppDbContext ctx, IAppCurrentUser currentUser)
-:IRequestHandler<CancelMyOrderCommand>
+: IRequestHandler<CancelMyOrderCommand>
 {
-    public async Task Handle(CancelMyOrderCommand request,CancellationToken ct)
+    public async Task Handle(CancelMyOrderCommand request, CancellationToken ct)
     {
-        var order=await ctx.Orders
-            .FirstOrDefaultAsync(o=>o.Id==request.Id && o.MarketUserId==currentUser.UserId, ct)
-            ??throw new MarketNotFoundException($"Narudzba (ID= {request.Id} nije pronađena. ");
+        var order = await ctx.Orders
+            .FirstOrDefaultAsync(o => o.Id == request.Id && o.MarketUserId == currentUser.UserId, ct)
+            ?? throw new MarketNotFoundException($"Narudzba (ID= {request.Id}) nije pronađena. ");
 
         if (order.Status != OrderStatusType.Draft && order.Status != OrderStatusType.Confirmed)
         {
@@ -18,9 +18,9 @@ public sealed class CancelMyOrderCommandHandler(IAppDbContext ctx, IAppCurrentUs
                 $"Narudzba u statusu {order.Status} se vise ne moze otkazati. Javite se radnji.");
         }
         var oldStatus = order.Status;
-        if(OrderStock.IsReserved(oldStatus))
+        if (OrderStock.IsReserved(oldStatus))
         {
-            await OrderStock.ReleaseAsync(ctx,order.Id, ct);
+            await OrderStock.ReleaseAsync(ctx, order.Id, ct);
         }
         order.Status = OrderStatusType.Cancelled;
         order.ReadyByDate = null;
@@ -38,7 +38,7 @@ public sealed class CancelMyOrderCommandHandler(IAppDbContext ctx, IAppCurrentUs
 
         });
         await ctx.SaveChangesAsync(ct);
-    } 
+    }
 
 
 }
